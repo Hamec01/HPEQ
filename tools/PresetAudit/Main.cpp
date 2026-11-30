@@ -118,6 +118,8 @@ int main(int argc, char* argv[])
         layout.inputBuses.getReference(0) = juce::AudioChannelSet::stereo();
     if (!layout.outputBuses.isEmpty())
         layout.outputBuses.getReference(0) = juce::AudioChannelSet::stereo();
+    if (layout.inputBuses.size() > 1) // a sidechain: the key (Kick-0.wav) goes there, for external-key presets
+        layout.inputBuses.getReference(1) = juce::AudioChannelSet::stereo();
     plugin->setBusesLayout(layout);
     PlayHead head;
     plugin->setPlayHead(&head);
@@ -141,8 +143,9 @@ int main(int argc, char* argv[])
             map[cells[0].getIntValue()].add(cells[1]);
     }
     std::map<juce::String, juce::AudioBuffer<float>> clips;
+    const auto key = readClip(materialDir.getChildFile("Kick-0.wav"), seconds);
 
-    juce::String out = "program\tname\tclip\tlatency\tchange_db\tlevel_db\tpeak_dbfs\tring_db\tring_hz\ttail_db\n";
+    juce::String out = "program\tname\tclip\tlatency\tchange_db\tlevel_db\tpeak_dbfs\tring_db\tring_hz\ttail_db\tlate_tail_dbfs\n";
     const int channels = std::max(plugin->getTotalNumInputChannels(), plugin->getTotalNumOutputChannels());
     for (const auto& [program, clipNames] : map)
     {
@@ -158,8 +161,9 @@ int main(int argc, char* argv[])
             plugin->setCurrentProgram(program);
             plugin->reset();
             const int warm = static_cast<int>(0.25 * kRate), tail = static_cast<int>(2.0 * kRate);
-            const int latency = plugin->getLatencySamples();
-            const int total = warm + clip.getNumSamples() + tail + latency;
+            // the latency is read after the run: a plug-in may change it when the program switches its engine
+            const int margin = static_cast<int>(0.1 * kRate);
+            const int total = warm + clip.getNumSamples() + tail + margin;
             juce::AudioBuffer<float> io(channels, kBlock), result(2, total);
             juce::MidiBuffer midi;
             head.samples = 0;
@@ -173,12 +177,15 @@ int main(int argc, char* argv[])
                     {
                         const int k = at + i - warm;
                         io.setSample(c, i, k >= 0 && k < clip.getNumSamples() ? clip.getSample(c, k) : 0.0f);
+                        if (channels >= 4)
+                            io.setSample(c + 2, i, k >= 0 && k < key.getNumSamples() ? key.getSample(c, k) : 0.0f);
                     }
                 plugin->processBlock(io, midi);
                 head.samples += n;
                 for (int c = 0; c < 2; ++c)
                     result.copyFrom(c, at, io, std::min(c, io.getNumChannels() - 1), 0, n);
             }
+            const int latency = std::min(plugin->getLatencySamples(), margin);
             // aligned: output sample warm + latency + k  <->  input sample k
             juce::AudioBuffer<float> dry(2, clip.getNumSamples() + tail), wet(2, clip.getNumSamples() + tail);
             dry.clear();
@@ -187,7 +194,21 @@ int main(int argc, char* argv[])
                 dry.copyFrom(c, 0, clip, c, 0, clip.getNumSamples());
                 wet.copyFrom(c, 0, result, c, warm + latency, clip.getNumSamples() + tail);
             }
-            double dryE = 0, wetE = 0, resE = 0, tailE = 0, peak = 0;
+            // PRESET_AUDIT_DUMP=<dir>: also write each aligned output as <program>_<clip> (float WAV), for listening
+            if (const auto dump = juce::SystemStats::getEnvironmentVariable("PRESET_AUDIT_DUMP", {}); dump.isNotEmpty())
+            {
+                const juce::File file = juce::File(dump).getChildFile(juce::String(program) + "_" + clipName);
+                file.deleteFile();
+                juce::WavAudioFormat wav;
+                if (auto stream = std::unique_ptr<juce::OutputStream>(file.createOutputStream()))
+                    if (auto writer = std::unique_ptr<juce::AudioFormatWriter>(wav.createWriterFor(stream.get(), kRate, 2, 32, {}, 0)))
+                    {
+                        stream.release();
+                        writer->writeFromAudioSampleBuffer(wet, 0, wet.getNumSamples());
+                    }
+            }
+            double dryE = 0, wetE = 0, resE = 0, tailE = 0, peak = 0, lateE = 0;
+            const int lateFrom = clip.getNumSamples() + static_cast<int>(0.5 * kRate); // 0.5 .. 2 s after the clip
             for (int c = 0; c < 2; ++c)
                 for (int i = 0; i < wet.getNumSamples(); ++i)
                 {
@@ -200,7 +221,11 @@ int main(int argc, char* argv[])
                         resE += (y - x) * (y - x);
                     }
                     else
+                    {
                         tailE += y * y;
+                        if (i >= lateFrom)
+                            lateE += y * y;
+                    }
                 }
             const auto pin = spectrum(dry, 0, dry.getNumSamples()), pout = spectrum(wet, 0, wet.getNumSamples());
             const double binHz = kRate / 4096.0;
@@ -225,6 +250,12 @@ int main(int argc, char* argv[])
                         around.push_back(ratio[j]);
                 if (around.size() < 5)
                     continue;
+                std::vector<double> level;
+                for (size_t j = static_cast<size_t>(std::floor(k / 1.26)); j <= std::min(pin.size() - 1, static_cast<size_t>(std::ceil(k * 1.26))); ++j)
+                    level.push_back(pin[j]);
+                std::nth_element(level.begin(), level.begin() + static_cast<long>(level.size() / 2), level.end());
+                if (pin[k] < 0.1 * level[level.size() / 2]) // input 10 dB under its 1/3-octave median: a dip, not a ring
+                    continue;
                 std::nth_element(around.begin(), around.begin() + static_cast<long>(around.size() / 2), around.end());
                 const double excess = ratio[k] - around[around.size() / 2];
                 if (excess > ring)
@@ -236,7 +267,8 @@ int main(int argc, char* argv[])
             out << program << "\t" << plugin->getProgramName(program) << "\t" << clipName << "\t" << latency << "\t"
                 << juce::String(db(resE / dryE), 2) << "\t" << juce::String(db(wetE / dryE), 2) << "\t"
                 << juce::String(20.0 * std::log10(std::max(peak, 1e-9)), 2) << "\t" << juce::String(ring, 2) << "\t"
-                << juce::String(juce::roundToInt(ringHz)) << "\t" << juce::String(db(tailE / std::max(wetE, 1e-30)), 2) << "\n";
+                << juce::String(juce::roundToInt(ringHz)) << "\t" << juce::String(db(tailE / std::max(wetE, 1e-30)), 2) << "\t"
+                << juce::String(db(lateE / std::max(1, 2 * (wet.getNumSamples() - lateFrom))), 2) << "\n";
         }
     }
     plugin->releaseResources();

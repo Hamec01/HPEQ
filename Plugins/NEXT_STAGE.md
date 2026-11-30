@@ -1,3 +1,37 @@
+# Owner session / 2026-11-30, second PC: the five open items re-checked
+
+Owner answers in this session: a level change of a preset is fine as long as the output does not go over the
+threshold (distortion); a noise tail is fine when it is natural and quiet, otherwise it must fade with the sound,
+never be cut like a gate; metallic / ringing rooms are bad; Zastava must do its job from minimal to extreme.
+
+`material-v2` is not on this PC, so `tools/PresetAudit` ran on substitute clips built from the owner's sample packs
+(same file names, `out/rack-complete/material-v2`, local). The tool got a sidechain key, a dip-aware ring and an
+absolute late-tail column before the "before" run; all of it is disclosed in `tools/PresetAudit/README.md`
+("Second pass"), results in `tools/PresetAudit/results/m2/`.
+
+1. Level jumps (Comp / Mag / RedWall / Udarnik / Fader): no preset goes over 0 dBFS. Nothing changed (owner rule).
+2. Shirota overs were real (5 drum-bus rows over 0 dBFS, worst +3.83). Fixed: the V2 output passes a -0.3 dBFS
+   peak ceiling (`Source/DSP/V2Integrated.cpp`). No look-ahead, because the V2 path already uses the whole fixed
+   2.5 ms PDC and a changing latency breaks the fixed-latency rule: the linked gain drops on the first sample over
+   and recovers over 60 ms; below the ceiling the output is untouched. Latency unchanged, Legacy untouched
+   (V2Compat 160 / 160 bit-exact against `E:/HPM/HamloShirota/out/s1/reference`), tests 2462 / 0 (one FIR test
+   now uses a 0.25 impulse, disclosed in the test; a new ceiling test checks peak and 1 / 64 / 127 / 4096 blocks).
+   PresetAudit before / after: 393 of 400 rows identical; the 7 that peaked over -0.3 dBFS now peak at -0.30, level
+   down by 1.33 dB at most (Trap Memphis Break Panorama).
+3. Mag noise tail: the first clips were cut mid-note; with clips that ring out, the worst preset is -56 dB right
+   after the sound and -99 dBFS from 0.5 s on. Nothing changed.
+4. Verb: the 7 kHz "metal" was a dip of the first Snare clip. Left: Kick Room +6..7 dB narrow at 2 kHz and Reverse
+   Break +7..9 dB at 8..10 kHz on drums (Verb drum median 2.3 dB); impulse responses are flat within +-2 dB in
+   1..8 kHz bands. Not changed: owner listening decides whether these two rooms need denser early reflections.
+5. Zastava: Duck presets work once a key is fed (64 / 64); Clean lowers vocal pauses by 6..8 / 14..15 / 27..29 dB
+   (Gentle / Medium / Strong) with the phrases at +0.00 dB. Nothing changed.
+
+Open: owner listening of Shirota wide drum-bus presets (Break Panorama, Scatter Fill, Moving Break) for the ceiling;
+HamloRack pins in `Assets/Presets/HamloRack/Design/native-contract.json` still name the previous Shirota tree, so the
+rack needs a rebuild and new `source_tree` pins before it carries the ceiling. The installed VST3 was not replaced.
+
+---
+
 # Owner session / 2026-11-30 (continue on another PC)
 
 Owner rules for every Hamlo mixing plug-in (FL Studio feedback): SIMPLE first (few big knobs, fast audible
