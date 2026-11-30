@@ -2,9 +2,9 @@
   "format": "HamloRackCalibration",
   "version": 3,
   "status": "numerically_calibrated; current DSP verified; owner audition pending",
-  "dsp_source_sha256": "1c5f3358f8331e4a6f820282b44b97ef9ce5b66a29d2ddf6d3bb5ef6fc2b2d3a",
+  "dsp_source_sha256": "4bb49315256007b9aa17445732ff41439b18965f43e6196136748660bf951168",
   "verification_executable_sha256": [
-    "5d8b1cf98006c6c6840c8de080952d1a36f815e63420f0192784a7d3da3567db"
+    "284476544c71b785adf38e42e376adde13586910040da1075145fc32b2abeda8"
   ],
   "bank_sha256": "4f0e19304f3b17bc61c47f17532c601ce76958508684349404b273c981b4c356",
   "material_manifest_sha256": "f4a02353b3b92b59f49a18d617dca5ddb102bd5e2e8dc8a7730f65390c995979",

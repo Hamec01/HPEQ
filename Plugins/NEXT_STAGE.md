@@ -1,3 +1,20 @@
+# HamloRack task presets did not load / 2026-11-30 evening
+
+Owner report: the preset library shows "Could not load preset" for task presets (e.g. Studio Mix Dynamic Mud).
+
+- Cause: `87116ff` and `8d761ca` pinned new plug-in trees in `native-contract.json`. That file is part of the DSP
+  identity (`scripts/hamlorack/dsp_identity.py`), so `HPEQ_RACK_DSP_SOURCE_SHA256` moved 1c5f… -> e11c… -> 4bb4….
+  `calibration.json` still named 1c5f…, and `rack::makeProject` refuses a stale calibration, so all 250 calibrated
+  task presets failed in the 13:06 build. The 20 Rack Power presets were not affected.
+- Check: `HPEQ_RackBank verify-external` (current DSP, `out/recal-20261130`) replayed the 250 calibration records
+  against material-v4: **250 / 250 sample-exact** to the recorded outputs. The pinned plug-in changes do not reach
+  any calibrated preset's audio, so no recalibration of values was needed.
+- Fix: `finish_bank.py --embed` on those proofs. `calibration.json` entries are byte-equal to before; only
+  `dsp_source_sha256` (4bb4…) and the verifier hash changed. `RACK_BANK_RECEIPT.json` updated. The old
+  calibration, receipt and report are archived in `out/recal-20261130/archive` (local).
+- Any later change to a hashed input (Source/DSP, Source/Rack, native-contract.json, ...) needs the same replay and
+  embed before the rack ships, or the task presets stop loading again.
+
 # Owner session / 2026-11-30, second PC: the five open items re-checked
 
 Owner answers in this session: a level change of a preset is fine as long as the output does not go over the
