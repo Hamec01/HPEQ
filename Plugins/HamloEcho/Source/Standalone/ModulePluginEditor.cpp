@@ -67,6 +67,7 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
     modeLink=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(processor.valueTreeState(),"echoMode",modeSelector);
     addAndMakeVisible(modeSelector);
     // Hamlo line (2026-10-29): the preset screen top left, as on HamloComp / HamloUdarnik / HamloRedWall / HamloMag
+    processor.startKeepDryIfFresh();
     presets = std::make_unique<ui::PresetScreen>();
     {
         std::vector<ui::PresetScreen::Entry> entries;

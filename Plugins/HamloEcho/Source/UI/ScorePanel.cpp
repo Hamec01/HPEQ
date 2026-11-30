@@ -58,7 +58,7 @@ ScorePanel::ScorePanel(standalone::ModulePluginProcessor& p):processor(p),canvas
         for(int t=0;t<8;++t){auto* p=processor.parameter("tap"+juce::String(t+1)+"Note");p->beginChangeGesture();processor.setParameterValue(p->paramID,juce::jlimit(0,127,first+t*step));p->endChangeGesture();}};
     add("scoreMix",-1,{45,805,150,130});add("scoreOutput",-1,{230,805,150,130});
     add("scoreWidth",-1,{415,805,150,130});add("scoreDuck",-1,{600,805,150,130});
-    add("scoreFreeze",-1,{800,818,145,55});add("scoreRouting",-1,{800,880,145,55});add("scoreMixLock",-1,{975,818,150,55});
+    add("scoreFreeze",-1,{800,818,145,55});add("scoreRouting",-1,{800,880,145,55});add("scoreMixLock",-1,{975,818,150,55});add("scoreKeepDry",-1,{975,880,150,55});
     const char* fields[]{"On","Note","Time","Sync","Gain","Pan","Shape"};
     const int y[]{313,353,413,480,523,591,651},heights[]{50,55,61,50,61,55,50};
     for(int t=0;t<8;++t)
@@ -179,6 +179,7 @@ juce::String ScorePanel::help(const juce::String& id) const
     if(id=="scoreOctaves")return "Labels only: FL Studio C5 = MIDI 60; Standard C4 = MIDI 60. Stored MIDI notes and audio do not change.";
     if(id.endsWith("Note"))return "Type a note such as C5, F#4, Db4 or a MIDI number. Supported interval is +/-24 semitones from SOURCE. Out-of-range reflections are muted and marked red.";
     if(id=="scoreMix")return "Ordinary Insert dry/wet balance. Send is wet-only and retains this Insert value for your return to Insert.";
+    if(id=="scoreKeepDry")return "Insert: keep the original at full level and add MIX times the echoes. Off: MIX crossfades from dry to echoes.";
     if(id=="scoreMixLock")return "Keep the current Mix when loading factory presets. Loading a project restores its complete saved state.";
     if(id=="scoreFeedbackPitch")return "One pitch step per feedback round. A -12 step descends one octave each time; 0 repeats at the same pitch. Independent of the initial reflection notes.";
     if(id=="scoreSwing")return "Delay synced reflections 2, 4, 6 and 8 by this fraction of a sixteenth note. Free-time reflections are unchanged.";
@@ -195,7 +196,7 @@ juce::String ScorePanel::help(const juce::String& id) const
 void ScorePanel::showPage(int next)
 {
     page=next;
-    for(auto& c:controls){const bool common=c->page<0&&(page!=5||c->id=="scoreFreeze"||c->id=="scoreRouting"||c->id=="scoreMixLock");const bool visible=common||(c->page==page&&(page!=4||c->tap<0||c->tap==selectedTap));c->caption.setVisible(visible);if(c->slider)c->slider->setVisible(visible);if(c->combo)c->combo->setVisible(visible);}
+    for(auto& c:controls){const bool common=c->page<0&&(page!=5||c->id=="scoreFreeze"||c->id=="scoreRouting"||c->id=="scoreMixLock"||c->id=="scoreKeepDry");const bool visible=common||(c->page==page&&(page!=4||c->tap<0||c->tap==selectedTap));c->caption.setVisible(visible);if(c->slider)c->slider->setVisible(visible);if(c->combo)c->combo->setVisible(visible);}
     for(int i=0;i<6;++i)tabs[static_cast<size_t>(i)].setToggleState(i==page,juce::dontSendNotification);
     for(int i=0;i<8;++i){auto& b=quickMoves[static_cast<size_t>(i)];b.setVisible(page==5);b.setToggleState(i==juce::roundToInt(processor.parameterValue("quickStyle")),juce::dontSendNotification);}expandQuick.setVisible(page==5);
     for(auto& b:categories)b.setVisible(page!=5);

@@ -65,7 +65,7 @@ constexpr float kToggleY = 474.0f;
 constexpr float kLargeY = 598.0f, kLargeLabelY = 532.0f, kLargeReadoutY = 666.0f;
 constexpr float kSmallY = 748.0f, kSmallLabelY = 702.0f, kSmallReadoutY = 790.0f;
 // the v2 strip
-constexpr float kStripTop = 834.0f, kStripKnobY = 884.0f, kSamplerX = 200.0f;
+constexpr float kStripTop = 826.0f, kStripKnobY = 870.0f, kSamplerX = 200.0f;
 constexpr std::array<float, 3> kStripKnobX { 480.0f, 650.0f, 820.0f };
 const juce::Point<float> kMatchToggle { 980.0f, kStripKnobY }, kDeltaToggle { 1070.0f, kStripKnobY };
 float samplerOptionX(int i) { return kSamplerX + 72.0f * (static_cast<float>(i) - 1.5f); }
@@ -330,49 +330,6 @@ void HamloMagPanel::renderStatic(juce::Graphics& g) const
     nameplate(g, kPlate, "HamloMag", juce::String::fromUTF8("MODEL \xd0\x9c\xd0\x90\xd0\x93-4"), juce::String::fromUTF8("\xe2\x84\x96 0422"));
     lcdWindow(g, kLcd);
 
-    // reel wells: a dark recess under each reel and the spindle plates
-    for (auto c : { kReelL, kReelR })
-    {
-        g.setColour(juce::Colours::black.withAlpha(0.55f));
-        g.fillEllipse(c.x - kReelRadius - 6.0f, c.y - kReelRadius + 4.0f, 2.0f * kReelRadius + 12.0f, 2.0f * kReelRadius + 12.0f);
-        g.setColour(juce::Colour(0xff0b0b0a));
-        g.fillEllipse(c.x - kReelRadius - 4.0f, c.y - kReelRadius - 4.0f, 2.0f * kReelRadius + 8.0f, 2.0f * kReelRadius + 8.0f);
-    }
-    // head block: brushed steel cover with the erase / record / play heads
-    {
-        const auto b = kHeads;
-        g.setColour(juce::Colours::black.withAlpha(0.7f));
-        g.fillRoundedRectangle(b.translated(0, 6).expanded(2), 6.0f);
-        juce::ColourGradient cover(juce::Colour(0xffb9b9b2), b.getX(), b.getY(), juce::Colour(0xff5d5d58), b.getX(), b.getBottom(), false);
-        cover.addColour(0.45, juce::Colour(0xff8e8e88));
-        g.setGradientFill(cover);
-        g.fillRoundedRectangle(b, 5.0f);
-        g.setColour(juce::Colours::white.withAlpha(0.06f));
-        for (float x = b.getX(); x < b.getRight(); x += 2.0f)
-            g.drawVerticalLine(juce::roundToInt(x), b.getY() + 1, b.getBottom() - 1);
-        for (int i = 0; i < 3; ++i)
-        {
-            const float x = b.getX() + 30.0f + 40.0f * static_cast<float>(i);
-            juce::ColourGradient head(juce::Colour(0xff2b2b28), x - 8, b.getBottom() - 16, juce::Colour(0xff0b0b0a), x + 8, b.getBottom(), false);
-            g.setGradientFill(head);
-            g.fillRoundedRectangle(x - 9.0f, b.getBottom() - 16.0f, 18.0f, 14.0f, 3.0f);
-            g.setColour(juce::Colour(0xffc9b26a));
-            g.fillRect(x - 0.6f, b.getBottom() - 15.0f, 1.2f, 12.0f);
-        }
-        g.setFont(stencilFont(10.0f).withKerningFactor(0.2f));
-        g.setColour(juce::Colour(0xff2a2926));
-        g.drawText(juce::String::fromUTF8("\xd0\xa1\xd0\xa2  \xd0\x97\xd0\x9f  \xd0\x92\xd0\x9e\xd0\xa1\xd0\x9f"), b.withHeight(18.0f).translated(0, 3.0f),
-                   juce::Justification::centred); // СТ  ЗП  ВОСП (erase, record, play)
-    }
-    // guide rollers
-    for (auto c : { kRollerL, kRollerR })
-    {
-        hexagon(g, c, 26.0f, 26.0f, juce::Colour(0xff8e8e88), juce::Colour(0xff1c1c1a));
-        juce::ColourGradient roller(juce::Colour(0xffeeeee6), c.x - 3, c.y - 4, juce::Colour(0xff4d4d48), c.x + 6, c.y + 6, true);
-        g.setGradientFill(roller);
-        g.fillEllipse(c.x - 8.0f, c.y - 8.0f, 16.0f, 16.0f);
-    }
-
     // lever labels
     engraved(g, "SPEED", juce::Rectangle<float>(kSpeedX - 60.0f, kSpeedTop - 14.0f, 120.0f, 20.0f), 14.0f);
     engraved(g, "OVERSAMPLE", juce::Rectangle<float>(kOsX - 60.0f, kLeverTop - 14.0f, 120.0f, 20.0f), 14.0f);
@@ -632,7 +589,7 @@ void HamloMagPanel::drawStrip(juce::Graphics& g) const
         g.setColour(i == selected ? juce::Colour(0xfffff6d0) : stencilDim);
         g.drawText(names[static_cast<size_t>(i)], r, juce::Justification::centred);
     }
-    lever(g, { kSamplerX, kStripTop + 80.0f }, (-40.0f + 80.0f / 3.0f * static_cast<float>(selected)) * kPi / 180.0f, 0.8f);
+    lever(g, { kSamplerX, kStripKnobY + 6.0f }, (-40.0f + 80.0f / 3.0f * static_cast<float>(selected)) * kPi / 180.0f, 0.8f);
     for (const auto& [where, which] : { std::pair { kMatchToggle, Match }, std::pair { kDeltaToggle, Delta } })
     {
         const bool on = values.switches[which] > 0;
@@ -770,9 +727,6 @@ void HamloMagPanel::paint(juce::Graphics& g)
     if (staticLayer.isValid())
         g.drawImageAt(staticLayer, 0, 0);
     g.addTransform(toScreen());
-    drawReel(g, kReelL, 82.0f, static_cast<float>(reelLeft));
-    drawReel(g, kReelR, 52.0f, static_cast<float>(reelRight));
-    drawTape(g);
     drawCrt(g);
     drawLevers(g);
     drawSelector(g);

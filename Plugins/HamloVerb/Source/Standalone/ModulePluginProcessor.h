@@ -57,7 +57,14 @@ public:
 
     bool getMixLock() const noexcept { return mixLocked.load(); }
     void setMixLock(bool value) noexcept { mixLocked.store(value); }
+private:
+    std::atomic<bool> freshInstance { false };
+    std::atomic<int> defaultEngine { 0 }; // what Default means for MODIFIED: 1 after a fresh CLEAN start
+public:
     bool isProgramModified() const;
+    // owner 2026-11-30: a new instance (no project state, no program chosen) starts on CLEAN instead of Legacy;
+    // projects and programs keep their own engine. Called by the editor; true when it switched.
+    bool startModernIfFresh();
     double getTankEnergy() const noexcept { return modern.energy(); }
 private:
     dsp::FxSlotParams currentSlot(bool active) const noexcept;

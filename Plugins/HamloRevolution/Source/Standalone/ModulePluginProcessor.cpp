@@ -142,6 +142,46 @@ void ModulePluginProcessor::generateSimple(bool newSeed, bool expressive)
     simpleResult = result;
 }
 
+void ModulePluginProcessor::generateAdvanced()
+{
+    // owner 2026-11-30: ADVANCED's GENERATE / NEW SEED run SIMPLE's generator, so both pages give the same result:
+    // all seven lanes (SHAPE A / B and THROW A / B too) and their knobs. What ADVANCED locked is kept: locked steps,
+    // and for a fully locked TIME / GLITCH / MOTION lane its knobs as well.
+    const auto before = getRevolutionState();
+    static constexpr const char* prefixes[revolution::kEngines] { "time", "glitch", "motion" };
+    std::vector<std::pair<juce::String, double>> kept;
+    for (int e = 0; e < revolution::kEngines; ++e)
+        if (before.pattern.locks[static_cast<size_t>(e)] == 0xffff)
+            for (auto* parameter : getParameters())
+                if (auto* withId = dynamic_cast<juce::AudioProcessorParameterWithID*>(parameter))
+                    if (withId->paramID.startsWith(prefixes[e]))
+                        kept.emplace_back(withId->paramID, parameterValue(withId->paramID));
+    generateSimple(true);
+    auto state = getRevolutionState();
+    for (int e = 0; e < revolution::kEngines; ++e)
+    {
+        const auto locks = before.pattern.locks[static_cast<size_t>(e)];
+        for (int st = 0; st < revolution::kSteps; ++st)
+            if (((locks >> st) & 1) != 0)
+                state.pattern.steps[static_cast<size_t>(e)][static_cast<size_t>(st)] = before.pattern.steps[static_cast<size_t>(e)][static_cast<size_t>(st)];
+    }
+    state.pattern.locks = before.pattern.locks;
+    state.pattern.allow = before.pattern.allow;
+    // TIME / GLITCH / MOTION lane edits made on ADVANCED (length, rate, steps 17 .. 32, probability) stay; SHAPE /
+    // THROW take the generated steps and keep their band, as their own GEN does
+    for (int lane = 0; lane < revolution::kLanes; ++lane)
+    {
+        auto& l = state.lanes[static_cast<size_t>(lane)];
+        if (lane < revolution::kEngines)
+            l = before.lanes[static_cast<size_t>(lane)];
+        else
+            l.band = before.lanes[static_cast<size_t>(lane)].band;
+    }
+    setRevolutionState(state);
+    for (const auto& [id, value] : kept)
+        setParameterValue(id, value);
+}
+
 std::uint64_t ModulePluginProcessor::sampleRevision() const noexcept
 {
     return editRevision.load(std::memory_order_relaxed)^revolution::mix64(static_cast<std::uint64_t>(getHostBpm()*1000000))

@@ -315,11 +315,14 @@ public:
             expectEquals(static_cast<int>(s.lanes[rev::Motion].probability[30]), 5);
             expectEquals(static_cast<int>(s.lanes[rev::Glitch].extra[2]), 1);
             expect(s.pattern == patternBefore, "steps 1 .. 16 untouched");
-            page->pressGenerate(); // GENERATE keeps the lanes
-            expect(p->getRevolutionState().lanes == s.lanes, "lanes kept by GENERATE");
+            page->pressGenerate(); // GENERATE keeps the TIME / GLITCH / MOTION lane edits (owner 2026-11-30: and
+                                   // generates SHAPE / THROW like SIMPLE)
+            const auto generated = p->getRevolutionState().lanes;
+            for (int lane = 0; lane < rev::kEngines; ++lane)
+                expect(generated[static_cast<size_t>(lane)] == s.lanes[static_cast<size_t>(lane)], "engine lanes kept by GENERATE");
             page->selectScene(2);
             expectEquals(p->currentScene(), 2);
-            expect(p->getRevolutionState().lanes == s.lanes, "scene 3 (unedited) shows scene 1");
+            expect(p->getRevolutionState().lanes == generated, "scene 3 (unedited) shows scene 1");
             page->setLaneLength(rev::Time, 5); // editing scene 3 makes it its own
             expect(p->isSceneUsed(2) && p->getScene(0).lanes[rev::Time].length == 0, "scene 1 unchanged");
         }

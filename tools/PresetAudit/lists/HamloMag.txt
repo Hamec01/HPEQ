@@ -1,0 +1,208 @@
+0	Default
+1	Tape Warmth
+2	Tube Glow
+3	Iron Weight
+4	Germanium Fuzz
+5	Vinyl Dust
+6	Cassette Lo-Fi
+7	Parallel Grit
+8	Boom Bap / Kick / Classic SP Knock
+9	Boom Bap / Kick / Dusty Tape Thump
+10	Boom Bap / Kick / Jazzy Warm Kick
+11	Boom Bap / Kick / Gold Iron Punch
+12	Boom Bap / Kick / Underground Grit Kick
+13	Boom Bap / Kick / Lofi Vinyl Kick
+14	Boom Bap / Snare / Clap / Classic SP Crack
+15	Boom Bap / Snare / Clap / Dusty Fat Snare
+16	Boom Bap / Snare / Clap / Jazzy Brush Warmth
+17	Boom Bap / Snare / Clap / Gold Iron Snap
+18	Boom Bap / Snare / Clap / Underground Dirt Snare
+19	Boom Bap / Snare / Clap / Lofi S950 Snare
+20	Boom Bap / Hats / Cymbals / Classic Hat Shine
+21	Boom Bap / Hats / Cymbals / Dusty Hat Dull
+22	Boom Bap / Hats / Cymbals / Jazzy Ride Air
+23	Boom Bap / Hats / Cymbals / Gold Hat Grit
+24	Boom Bap / Hats / Cymbals / Lofi SP Hats
+25	Boom Bap / Percussion / Classic Perc Tape
+26	Boom Bap / Percussion / Dusty Bongo Warm
+27	Boom Bap / Percussion / Jazzy Shaker Soft
+28	Boom Bap / Percussion / Underground Perc Crunch
+29	Boom Bap / Drum Bus / Classic SP Bus
+30	Boom Bap / Drum Bus / Dusty Tape Bus
+31	Boom Bap / Drum Bus / Jazzy Bus Glow
+32	Boom Bap / Drum Bus / Gold Iron Bus
+33	Boom Bap / Drum Bus / Underground Crush Bus
+34	Boom Bap / Drum Bus / Lofi Vinyl Bus
+35	Boom Bap / Drum Bus / Knock MPC Bus
+36	Boom Bap / 808 / Bass / Classic Bass Tape
+37	Boom Bap / 808 / Bass / Dusty Upright Tube
+38	Boom Bap / 808 / Bass / Jazzy Bass Warm
+39	Boom Bap / 808 / Bass / Gold Iron Bass
+40	Boom Bap / 808 / Bass / Underground Sub Grit
+41	Boom Bap / Vocals / Classic Rap Tape
+42	Boom Bap / Vocals / Dusty Vocal Tube
+43	Boom Bap / Vocals / Jazzy Vocal Iron
+44	Boom Bap / Vocals / Gold Adlib Grit
+45	Boom Bap / Vocals / Lofi Phone Vocal
+46	Boom Bap / Keys / Piano / Classic Rhodes Tape
+47	Boom Bap / Keys / Piano / Dusty Piano Vinyl
+48	Boom Bap / Keys / Piano / Jazzy Keys Tube
+49	Boom Bap / Keys / Piano / Gold Keys S950
+50	Boom Bap / Samples / Melody / Classic Soul Chop SP
+51	Boom Bap / Samples / Melody / Dusty Vinyl Sample
+52	Boom Bap / Samples / Melody / Jazzy Loop Warmth
+53	Boom Bap / Samples / Melody / Lofi Cassette Loop
+54	Boom Bap / Master / Classic Boom Bap Master
+55	Boom Bap / Master / Dusty Tape Master
+56	Boom Bap / Master / Gold Iron Master
+57	Boom Bap / Master / Lofi Vinyl Master
+58	Trap / Kick / ATL Kick Click
+59	Trap / Kick / Dark Kick Weight
+60	Trap / Kick / Cloud Kick Soft
+61	Trap / Kick / Rage Kick Distort
+62	Trap / Kick / Memphis MPC Kick
+63	Trap / Kick / Luxury Kick Polish
+64	Trap / Snare / Clap / ATL Clap Bite
+65	Trap / Snare / Clap / Dark Snare Body
+66	Trap / Snare / Clap / Cloud Clap Air
+67	Trap / Snare / Clap / Rage Snare Smash
+68	Trap / Snare / Clap / Memphis Rim Dirt
+69	Trap / Snare / Clap / Luxury Clap Shine
+70	Trap / Hats / Cymbals / ATL Hat Crisp
+71	Trap / Hats / Cymbals / Dark Hat Tape
+72	Trap / Hats / Cymbals / Rage Hat Fizz
+73	Trap / Hats / Cymbals / Memphis Hat MPC
+74	Trap / Hats / Cymbals / Luxury Hat Silk
+75	Trap / Percussion / ATL Perc Pop
+76	Trap / Percussion / Dark Perc Tape
+77	Trap / Percussion / Rage Perc Crunch
+78	Trap / Percussion / Luxury Perc Glow
+79	Trap / Drum Bus / ATL Drum Glue
+80	Trap / Drum Bus / Dark Bus Weight
+81	Trap / Drum Bus / Cloud Bus Haze
+82	Trap / Drum Bus / Rage Bus Distort
+83	Trap / Drum Bus / Memphis Bus Dirt
+84	Trap / Drum Bus / Luxury Bus Polish
+85	Trap / Drum Bus / Dark Parallel Smash
+86	Trap / 808 / Bass / ATL 808 Phone
+87	Trap / 808 / Bass / Dark 808 Weight
+88	Trap / 808 / Bass / Rage 808 Distort
+89	Trap / 808 / Bass / Memphis 808 Grit
+90	Trap / 808 / Bass / Luxury Sub Clean
+91	Trap / Vocals / ATL Vocal Edge
+92	Trap / Vocals / Dark Vocal Tape
+93	Trap / Vocals / Cloud Vocal Air
+94	Trap / Vocals / Rage Vocal Distort
+95	Trap / Vocals / Luxury Adlib Shine
+96	Trap / Keys / Piano / ATL Piano Warm
+97	Trap / Keys / Piano / Dark Keys Tube
+98	Trap / Keys / Piano / Cloud Pad Tape
+99	Trap / Keys / Piano / Luxury Bell Iron
+100	Trap / Samples / Melody / ATL Loop Glue
+101	Trap / Samples / Melody / Dark Melody Vinyl
+102	Trap / Samples / Melody / Cloud Guitar Tape
+103	Trap / Samples / Melody / Rage Synth Fuzz
+104	Trap / Master / ATL Trap Master
+105	Trap / Master / Dark Master Weight
+106	Trap / Master / Rage Loud Master
+107	Trap / Master / Luxury Clean Master
+108	Techno / Kick / Peak Kick Drive
+109	Techno / Kick / Hypnotic Kick Tape
+110	Techno / Kick / Minimal Kick Click
+111	Techno / Kick / Detroit Kick Warm
+112	Techno / Kick / Hard Kick Distort
+113	Techno / Kick / Dub Kick Round
+114	Techno / Snare / Clap / Peak Clap Drive
+115	Techno / Snare / Clap / Minimal Clap Tick
+116	Techno / Snare / Clap / Detroit Clap Tape
+117	Techno / Snare / Clap / Acid Clap Fuzz
+118	Techno / Snare / Clap / Hard Clap Smash
+119	Techno / Snare / Clap / Dub Snare Space
+120	Techno / Hats / Cymbals / Peak Hat Drive
+121	Techno / Hats / Cymbals / Hypnotic Hat Tape
+122	Techno / Hats / Cymbals / Minimal Hat Air
+123	Techno / Hats / Cymbals / Acid Hat Fizz
+124	Techno / Hats / Cymbals / Hard Ride Grit
+125	Techno / Percussion / Peak Perc Iron
+126	Techno / Percussion / Hypnotic Perc Loop
+127	Techno / Percussion / Minimal Click Shine
+128	Techno / Percussion / Detroit Conga Warm
+129	Techno / Drum Bus / Peak Drum Drive
+130	Techno / Drum Bus / Hypnotic Bus Tape
+131	Techno / Drum Bus / Minimal Bus Clean
+132	Techno / Drum Bus / Detroit Bus Tape
+133	Techno / Drum Bus / Hard Bus Distort
+134	Techno / Drum Bus / Dub Rumble Group
+135	Techno / Drum Bus / Hard Parallel Iron
+136	Techno / 808 / Bass / Peak Bass Drive
+137	Techno / 808 / Bass / Hypnotic Rumble Tape
+138	Techno / 808 / Bass / Acid 303 Fuzz
+139	Techno / 808 / Bass / Detroit Bass Warm
+140	Techno / 808 / Bass / Minimal Sub Phone
+141	Techno / Vocals / Peak Vocal Chop Iron
+142	Techno / Vocals / Hypnotic Whisper Tape
+143	Techno / Vocals / Detroit Soul Tube
+144	Techno / Vocals / Dub Vocal Tape
+145	Techno / Vocals / Hard Shout Distort
+146	Techno / Keys / Piano / Detroit Chord Tape
+147	Techno / Keys / Piano / Dub Chord Warm
+148	Techno / Keys / Piano / Peak Stab Iron
+149	Techno / Keys / Piano / Minimal Keys Clean
+150	Techno / Samples / Melody / Acid Lead Fuzz
+151	Techno / Samples / Melody / Hypnotic Loop Tape
+152	Techno / Samples / Melody / Peak Synth Iron
+153	Techno / Samples / Melody / Hard Noise Crush
+154	Techno / Master / Peak Club Master
+155	Techno / Master / Hypnotic Tape Master
+156	Techno / Master / Detroit Warm Master
+157	Techno / Master / Hard Loud Master
+158	DnB / Kick / Modern Kick Drive
+159	DnB / Kick / Roller Kick Tape
+160	DnB / Kick / Liquid Kick Warm
+161	DnB / Kick / Neuro Kick Distort
+162	DnB / Kick / Jump-Up Kick Iron
+163	DnB / Kick / Break SP Kick
+164	DnB / Snare / Clap / Modern Snare Crack
+165	DnB / Snare / Clap / Roller Snare Tape
+166	DnB / Snare / Clap / Liquid Snare Silk
+167	DnB / Snare / Clap / Neuro Snare Smash
+168	DnB / Snare / Clap / Jump-Up Snare Bite
+169	DnB / Snare / Clap / Amen SP Snare
+170	DnB / Hats / Cymbals / Modern Shuffle Iron
+171	DnB / Hats / Cymbals / Roller Hat Tape
+172	DnB / Hats / Cymbals / Liquid Ride Silk
+173	DnB / Hats / Cymbals / Neuro Hat Fizz
+174	DnB / Hats / Cymbals / Break SP Cymbals
+175	DnB / Percussion / Modern Perc Iron
+176	DnB / Percussion / Liquid Shaker Tape
+177	DnB / Percussion / Neuro Perc Crunch
+178	DnB / Percussion / Break Perc S950
+179	DnB / Drum Bus / Modern Bus Drive
+180	DnB / Drum Bus / Roller Bus Tape
+181	DnB / Drum Bus / Liquid Bus Warm
+182	DnB / Drum Bus / Neuro Bus Distort
+183	DnB / Drum Bus / Amen Break SP-1200
+184	DnB / Drum Bus / Break Tape Squash
+185	DnB / Drum Bus / Jump-Up Bus Iron
+186	DnB / 808 / Bass / Modern Reese Drive
+187	DnB / 808 / Bass / Roller Sub Phone
+188	DnB / 808 / Bass / Liquid Bass Warm
+189	DnB / 808 / Bass / Neuro Bass Distort
+190	DnB / 808 / Bass / Jump-Up Wobble Grit
+191	DnB / Vocals / Modern MC Edge
+192	DnB / Vocals / Liquid Vocal Silk
+193	DnB / Vocals / Roller Vocal Tape
+194	DnB / Vocals / Jump-Up MC Distort
+195	DnB / Vocals / Liquid Backing Air
+196	DnB / Keys / Piano / Liquid Rhodes Tube
+197	DnB / Keys / Piano / Liquid Piano Tape
+198	DnB / Keys / Piano / Modern Stab Iron
+199	DnB / Keys / Piano / Roller Pad Warm
+200	DnB / Samples / Melody / Liquid Strings Tape
+201	DnB / Samples / Melody / Neuro Synth Fuzz
+202	DnB / Samples / Melody / Break Loop SP-1200
+203	DnB / Samples / Melody / Jump-Up Hoover Grit
+204	DnB / Master / Modern DnB Master
+205	DnB / Master / Liquid Warm Master
+206	DnB / Master / Neuro Loud Master
+207	DnB / Master / Roller Tape Master

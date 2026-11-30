@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.22)
+project(PresetAudit VERSION 0.1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 20)
+# JUCE: the rack build's copy by default (build_vst.bat fetches it), or -DPRESET_AUDIT_JUCE_DIR=...
+set(PRESET_AUDIT_JUCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../build/_deps/juce-src" CACHE PATH "JUCE 8 source")
+if(DEFINED ENV{HPEQ_JUCE_DIR} AND NOT EXISTS "${PRESET_AUDIT_JUCE_DIR}/CMakeLists.txt")
+    set(PRESET_AUDIT_JUCE_DIR "$ENV{HPEQ_JUCE_DIR}")
+endif()
+add_subdirectory("${PRESET_AUDIT_JUCE_DIR}" juce)
+juce_add_console_app(PresetAudit PRODUCT_NAME "PresetAudit")
+target_sources(PresetAudit PRIVATE Main.cpp)
+target_compile_definitions(PresetAudit PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_USE_MP3AUDIOFORMAT=0)
+target_link_libraries(PresetAudit PRIVATE juce::juce_audio_processors juce::juce_audio_formats juce::juce_dsp juce::juce_recommended_config_flags)

@@ -28,7 +28,7 @@ public:
     void runTest() override
     {
         beginTest("Append-only contract, deterministic bounded recipes and retained shared controls");
-        expectEquals(scoreparam::BaseCount,143);expectEquals(static_cast<int>(scoreparam::Count),149);
+        expectEquals(scoreparam::BaseCount,143);expectEquals(static_cast<int>(scoreparam::Count),150); // 149 + scoreKeepDry (2026-11-30)
         double previous=0;
         for(int i=0;i<=10;++i)
         {

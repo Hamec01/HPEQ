@@ -30,6 +30,17 @@ ModulePluginProcessor::ModulePluginProcessor(ModuleKind moduleKind)
     bypassParameter = dynamic_cast<juce::AudioParameterBool*>(parameters.getParameter("bypass"));
     jassert(bypassParameter != nullptr);
     defaults = parameters.copyState();
+    freshInstance.store(true);
+}
+
+bool ModulePluginProcessor::startModernIfFresh()
+{
+    if (!freshInstance.exchange(false) || currentProgram.load() != 0 || juce::roundToInt(parameterValue("engine")) != 0)
+        return false;
+    setParameterValue("engine", 1);
+    setParameterValue("keepDry", 1); // owner 2026-11-30: Insert keeps the source at unity; MIX adds the reverb
+    defaultEngine.store(1);
+    return true;
 }
 
 void ModulePluginProcessor::prepareToPlay(double sampleRate, int expectedBlockSize)
@@ -209,6 +220,8 @@ void ModulePluginProcessor::getStateInformation(juce::MemoryBlock& destination)
 
 void ModulePluginProcessor::setStateInformation(const void* data, int size)
 {
+    freshInstance.store(false);
+    defaultEngine.store(0);
     if (auto xml = getXmlFromBinary(data, size))
         if (xml->hasTagName(parameters.state.getType().toString()))
         {
@@ -272,6 +285,8 @@ const juce::String ModulePluginProcessor::getProgramName(int index)
 
 void ModulePluginProcessor::setCurrentProgram(int index)
 {
+    freshInstance.store(false);
+    defaultEngine.store(0);
     const auto& list = presets::factoryModulePresets(getSpec().type);
     currentProgram = juce::jlimit(0, static_cast<int>(list.size()), index);
     const auto selected = currentProgram.load();
@@ -292,7 +307,8 @@ bool ModulePluginProcessor::isProgramModified() const
     for (const auto& spec : getSpec().parameters)
     {
         if (spec.id == "routing" || spec.id == "keepDry" || (spec.id == "mix" && getMixLock())) continue;
-        const double expected = index > 0 && index <= static_cast<int>(list.size()) ? presets::presetValue(list[static_cast<size_t>(index-1)], spec.id, spec.defaultValue) : spec.defaultValue;
+        double expected = index > 0 && index <= static_cast<int>(list.size()) ? presets::presetValue(list[static_cast<size_t>(index-1)], spec.id, spec.defaultValue) : spec.defaultValue;
+        if (index == 0 && spec.id == "engine") expected = defaultEngine.load();
         if (const auto* p = parameter(spec.id))
             if (std::abs(p->getValue()-p->convertTo0to1(static_cast<float>(expected))) > 1e-6f) return true;
     }

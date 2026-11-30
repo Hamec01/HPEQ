@@ -1,0 +1,252 @@
+0	Default
+1	Vocal Leveler
+2	Drum Punch
+3	Bus Glue
+4	New York Parallel
+5	Bass Control
+6	Gentle Master
+7	Squash (parallel)
+8	Drum Bus VCA Glue
+9	Drum Smash FET (parallel)
+10	Vocal FET Upfront
+11	Vocal Opto Leveler
+12	Keys Opto Smooth
+13	Pads Tube Warmth
+14	Bass FET Grip
+15	Mix Bus VCA 2:1
+16	Master Tube Gentle
+17	Kick Punch FET
+18	Kick Tight VCA
+19	Snare Crack FET
+20	Snare Fat Opto
+21	Hi-Hat Tamer Opto
+22	Drum Room Smash FET (parallel)
+23	Boom Bap Drum Bus VCA
+24	Trap Drums Tight VCA
+25	Lo-Fi Drums Tube Squeeze
+26	Rap Vocal FET Aggressive
+27	Rap Vocal VCA Control
+28	Pop Vocal Opto Smooth
+29	Ballad Vocal Opto Gentle
+30	Vocal Tube Warmth
+31	Vocal Parallel FET (NY)
+32	Ad-Lib Squash FET
+33	Backing Vocals VCA Glue
+34	Podcast Voice Leveler
+35	808 Control VCA
+36	Bass Even Opto
+37	Bass Round Tube
+38	Slap Bass FET Grip
+39	Piano Natural Opto
+40	Rhodes Tube Glow
+41	Soul Chop VCA Glue
+42	Sample Flip Pump VCA
+43	Pad Tube Breathe
+44	Synth Lead FET Bite
+45	Acoustic Guitar Opto
+46	Electric Guitar FET Bite
+47	Mix Bus VCA Punch 4:1
+48	Mix Bus Tube Glue
+49	Master Opto Leveling
+50	Boom Bap Mix Tube Dust
+51	Trap Mix VCA Slam
+52	Boom Bap / Kick / Classic Knock
+53	Boom Bap / Kick / Dusty Thump
+54	Boom Bap / Kick / Jazzy Soft Kick
+55	Boom Bap / Kick / Gold Punch
+56	Boom Bap / Kick / Underground Grit
+57	Boom Bap / Kick / Lofi Squash
+58	Boom Bap / Snare / Clap / Classic Crack
+59	Boom Bap / Snare / Clap / Dusty Fat Snare
+60	Boom Bap / Snare / Clap / Jazzy Brush
+61	Boom Bap / Snare / Clap / Gold Snap
+62	Boom Bap / Snare / Clap / Underground Layer Glue
+63	Boom Bap / Snare / Clap / Lofi Snare Parallel
+64	Boom Bap / Hats / Cymbals / Classic Hat Even
+65	Boom Bap / Hats / Cymbals / Dusty Soft Top
+66	Boom Bap / Hats / Cymbals / Jazzy Ride Smooth
+67	Boom Bap / Hats / Cymbals / Gold Tick
+68	Boom Bap / Hats / Cymbals / Lofi Hat Crush
+69	Boom Bap / Percussion / Classic Shaker Level
+70	Boom Bap / Percussion / Dusty Bongo Punch
+71	Boom Bap / Percussion / Jazzy Tamb Glue
+72	Boom Bap / Percussion / Underground Perc Smack
+73	Boom Bap / Drum Bus / Classic Bus Glue
+74	Boom Bap / Drum Bus / Dusty Tape Bus
+75	Boom Bap / Drum Bus / Jazzy Room Bus
+76	Boom Bap / Drum Bus / Gold Knock Bus
+77	Boom Bap / Drum Bus / Underground NY Parallel
+78	Boom Bap / Drum Bus / Lofi SP Squash
+79	Boom Bap / Drum Bus / Hard Knock Bus
+80	Boom Bap / 808 / Bass / Classic Bass Level
+81	Boom Bap / 808 / Bass / Dusty Warm Bass
+82	Boom Bap / 808 / Bass / Jazzy Upright
+83	Boom Bap / 808 / Bass / Gold Grip
+84	Boom Bap / 808 / Bass / Underground Sub Hold
+85	Boom Bap / Vocals / Classic Rap Upfront
+86	Boom Bap / Vocals / Dusty Tube Vocal
+87	Boom Bap / Vocals / Jazzy Smooth Vocal
+88	Boom Bap / Vocals / Gold Adlib Control
+89	Boom Bap / Vocals / Underground Raw Parallel
+90	Boom Bap / Keys / Piano / Classic Rhodes Smooth
+91	Boom Bap / Keys / Piano / Dusty Piano Warm
+92	Boom Bap / Keys / Piano / Jazzy Keys Breathe
+93	Boom Bap / Keys / Piano / Gold Keys Pump
+94	Boom Bap / Samples / Melody / Classic Soul Chop Glue
+95	Boom Bap / Samples / Melody / Dusty Vinyl Sample
+96	Boom Bap / Samples / Melody / Jazzy Loop Level
+97	Boom Bap / Samples / Melody / Lofi Sample Pump
+98	Boom Bap / Master / Classic Mix Glue
+99	Boom Bap / Master / Dusty Tape Master
+100	Boom Bap / Master / Gold Knock Master
+101	Boom Bap / Master / Lofi Master Squash
+102	Trap / Kick / ATL Click
+103	Trap / Kick / Dark Tight Kick
+104	Trap / Kick / Cloud Soft Kick
+105	Trap / Kick / Rage Slam
+106	Trap / Kick / Memphis Knock
+107	Trap / Kick / Luxury Clean Punch
+108	Trap / Snare / Clap / ATL Clap Snap
+109	Trap / Snare / Clap / Dark Snare Body
+110	Trap / Snare / Clap / Cloud Clap Smooth
+111	Trap / Snare / Clap / Rage Crack
+112	Trap / Snare / Clap / Memphis Rimshot
+113	Trap / Snare / Clap / Luxury Layer Glue
+114	Trap / Hats / Cymbals / ATL Roll Even
+115	Trap / Hats / Cymbals / Dark Hat Tame
+116	Trap / Hats / Cymbals / Rage Hat Bite
+117	Trap / Hats / Cymbals / Memphis Hat Grit
+118	Trap / Hats / Cymbals / Luxury Open Hat Tail
+119	Trap / Percussion / ATL Perc Pop
+120	Trap / Percussion / Dark Perc Level
+121	Trap / Percussion / Rage Perc Smash
+122	Trap / Percussion / Luxury Shaker Smooth
+123	Trap / Drum Bus / ATL Bus Glue
+124	Trap / Drum Bus / Dark Bus Weight
+125	Trap / Drum Bus / Cloud Bus Soft
+126	Trap / Drum Bus / Rage Bus Slam
+127	Trap / Drum Bus / Memphis Parallel Crush
+128	Trap / Drum Bus / Luxury Bus Punch
+129	Trap / Drum Bus / Dark Parallel Body
+130	Trap / 808 / Bass / ATL 808 Even
+131	Trap / 808 / Bass / Dark 808 Hold
+132	Trap / 808 / Bass / Rage 808 Grip
+133	Trap / 808 / Bass / Memphis 808 Knock
+134	Trap / 808 / Bass / Luxury Sub Smooth
+135	Trap / Vocals / ATL Vocal Upfront
+136	Trap / Vocals / Dark Vocal Tube
+137	Trap / Vocals / Cloud Vocal Smooth
+138	Trap / Vocals / Rage Vocal Crush
+139	Trap / Vocals / Luxury Adlib Tame
+140	Trap / Keys / Piano / ATL Piano Level
+141	Trap / Keys / Piano / Dark Keys Pump
+142	Trap / Keys / Piano / Cloud Pad Glue
+143	Trap / Keys / Piano / Luxury Bell Control
+144	Trap / Samples / Melody / ATL Loop Glue
+145	Trap / Samples / Melody / Dark Melody Weight
+146	Trap / Samples / Melody / Cloud Guitar Smooth
+147	Trap / Samples / Melody / Rage Synth Bite
+148	Trap / Master / ATL Mix Glue
+149	Trap / Master / Dark Master Weight
+150	Trap / Master / Rage Loud Bus
+151	Trap / Master / Luxury Clean Master
+152	Techno / Kick / Peak Kick Punch
+153	Techno / Kick / Hypnotic Kick Pump
+154	Techno / Kick / Minimal Kick Tight
+155	Techno / Kick / Detroit Kick Warm
+156	Techno / Kick / Hard Kick Distort
+157	Techno / Kick / Dub Kick Round
+158	Techno / Snare / Clap / Peak Clap Snap
+159	Techno / Snare / Clap / Minimal Clap Tight
+160	Techno / Snare / Clap / Detroit Clap Room
+161	Techno / Snare / Clap / Acid Clap Bite
+162	Techno / Snare / Clap / Hard Clap Smash
+163	Techno / Snare / Clap / Dub Snare Space
+164	Techno / Hats / Cymbals / Peak Hat Drive
+165	Techno / Hats / Cymbals / Hypnotic Hat Groove
+166	Techno / Hats / Cymbals / Minimal Hat Tick
+167	Techno / Hats / Cymbals / Acid Hat Grit
+168	Techno / Hats / Cymbals / Hard Ride Control
+169	Techno / Percussion / Peak Perc Pop
+170	Techno / Percussion / Hypnotic Perc Loop
+171	Techno / Percussion / Minimal Click Level
+172	Techno / Percussion / Detroit Conga Warm
+173	Techno / Drum Bus / Peak Bus Glue
+174	Techno / Drum Bus / Hypnotic Bus Pump
+175	Techno / Drum Bus / Minimal Bus Clean
+176	Techno / Drum Bus / Detroit Bus Warm
+177	Techno / Drum Bus / Hard Bus Crush
+178	Techno / Drum Bus / Hard Parallel Smash
+179	Techno / Drum Bus / Dub Rumble Group
+180	Techno / 808 / Bass / Peak Bass Lock
+181	Techno / 808 / Bass / Hypnotic Rumble Control
+182	Techno / 808 / Bass / Acid 303 Squeeze
+183	Techno / 808 / Bass / Detroit Bass Warm
+184	Techno / 808 / Bass / Minimal Sub Even
+185	Techno / Vocals / Peak Vocal Chop
+186	Techno / Vocals / Hypnotic Whisper Level
+187	Techno / Vocals / Detroit Soul Vocal
+188	Techno / Vocals / Dub Vocal Space
+189	Techno / Vocals / Hard Shout Crush
+190	Techno / Keys / Piano / Detroit Chord Stab
+191	Techno / Keys / Piano / Dub Chord Pump
+192	Techno / Keys / Piano / Peak Pad Glue
+193	Techno / Keys / Piano / Minimal Keys Level
+194	Techno / Samples / Melody / Acid Lead Squeeze
+195	Techno / Samples / Melody / Hypnotic Loop Pump
+196	Techno / Samples / Melody / Peak Synth Glue
+197	Techno / Samples / Melody / Hard Noise FX Crush
+198	Techno / Master / Peak Club Glue
+199	Techno / Master / Hypnotic Master Breath
+200	Techno / Master / Detroit Warm Master
+201	Techno / Master / Hard Loud Bus
+202	DnB / Kick / Modern Kick Punch
+203	DnB / Kick / Roller Kick Tight
+204	DnB / Kick / Liquid Kick Soft
+205	DnB / Kick / Neuro Kick Smash
+206	DnB / Kick / Jump-Up Kick Knock
+207	DnB / Kick / Break Kick Level
+208	DnB / Snare / Clap / Modern Snare Crack
+209	DnB / Snare / Clap / Roller Snare Body
+210	DnB / Snare / Clap / Liquid Snare Smooth
+211	DnB / Snare / Clap / Neuro Snare Slam
+212	DnB / Snare / Clap / Jump-Up Snare Smack
+213	DnB / Snare / Clap / Break Ghost Lift
+214	DnB / Hats / Cymbals / Modern Shuffle Even
+215	DnB / Hats / Cymbals / Roller Hat Drive
+216	DnB / Hats / Cymbals / Liquid Ride Smooth
+217	DnB / Hats / Cymbals / Neuro Hat Bite
+218	DnB / Hats / Cymbals / Break Cymbal Tame
+219	DnB / Percussion / Modern Perc Pop
+220	DnB / Percussion / Liquid Shaker Smooth
+221	DnB / Percussion / Neuro Perc Smash
+222	DnB / Percussion / Break Perc Glue
+223	DnB / Drum Bus / Modern Bus Glue
+224	DnB / Drum Bus / Roller Bus Punch
+225	DnB / Drum Bus / Liquid Bus Soft
+226	DnB / Drum Bus / Neuro Bus Slam
+227	DnB / Drum Bus / Amen Break Fatten
+228	DnB / Drum Bus / Break Tape Squash
+229	DnB / Drum Bus / Jump-Up Bus Loud
+230	DnB / 808 / Bass / Modern Reese Control
+231	DnB / 808 / Bass / Roller Sub Even
+232	DnB / 808 / Bass / Liquid Bass Warm
+233	DnB / 808 / Bass / Neuro Bass Squeeze
+234	DnB / 808 / Bass / Jump-Up Wobble Grip
+235	DnB / Vocals / Modern MC Upfront
+236	DnB / Vocals / Liquid Vocal Silk
+237	DnB / Vocals / Roller Vocal Chop
+238	DnB / Vocals / Jump-Up MC Hype
+239	DnB / Vocals / Liquid Backing Air
+240	DnB / Keys / Piano / Liquid Rhodes Smooth
+241	DnB / Keys / Piano / Liquid Piano Breath
+242	DnB / Keys / Piano / Modern Stab Tight
+243	DnB / Keys / Piano / Roller Pad Pump
+244	DnB / Samples / Melody / Liquid Strings Glue
+245	DnB / Samples / Melody / Neuro Synth Bite
+246	DnB / Samples / Melody / Break Loop Level
+247	DnB / Samples / Melody / Jump-Up Hoover Grip
+248	DnB / Master / Modern Mix Glue
+249	DnB / Master / Liquid Warm Master
+250	DnB / Master / Neuro Loud Bus
+251	DnB / Master / Roller Master Punch

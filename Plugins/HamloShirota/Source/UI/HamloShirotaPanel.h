@@ -55,6 +55,9 @@ public:
     std::function<void(bool)> onPowerChange;
     std::function<Reading()> readMeters; // polled at 30 Hz
     std::function<bool(std::array<float, kScopePoints>&, std::array<float, kScopePoints>&)> readScope;
+    // SIMPLE (owner 2026-11-30): the same page drives the modern engine; it shows that engine's own values
+    std::function<juce::String(Param, double)> formatValue;
+    juce::StringArray characterNames; // three, under the MODE knob; empty = modeCharacters()
 
     static double defaultFor(Param);
     static juce::String format(Param, double);

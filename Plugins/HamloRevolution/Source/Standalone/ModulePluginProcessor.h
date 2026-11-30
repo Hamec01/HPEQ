@@ -131,6 +131,7 @@ public:
     static juce::File rendersFolder();
     void setRendersFolder(const juce::File& f) { rendersOverride = f; } // tests: not Documents
     void generateSimple(bool newSeed, bool expressive = true);
+    void generateAdvanced(); // ADVANCED's GENERATE: SIMPLE's generator, ADVANCED's locks kept
     void simpleEdited();   // a SIMPLE setting changed: regenerate unless LOCK
     // GEN on a SHAPE / THROW lane (ADVANCED): the generator's steps for that lane (SIMPLE's settings, a new seed per
     // press); the other lanes, the lane's band and every parameter stay

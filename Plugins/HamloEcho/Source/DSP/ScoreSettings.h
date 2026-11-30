@@ -21,6 +21,7 @@ struct ScoreSettings
     int sourceNote = 60, routing = 0, color = 0, feedbackSync = 0, feedbackPitch = 0;
     int spaceType = 0, spaceRoute = 0, glitch = 0, glitchTarget = 1;
     bool freeze = false, bands = false;
+    bool keepDry = false; // owner 2026-11-30: Insert keeps the source at unity and adds MIX x echoes
     double bpm = 120, mix = .35, outputDb = 0, width = 1, duck = 0;
     double feedback = .3, feedbackMs = 500, driveDb = 0, lowCut = 10, highCut = 20000;
     double splitLow = 250, splitHigh = 3000;
@@ -43,4 +44,6 @@ inline int64_t subdivisionAge(int64_t age,int length,int repeats) noexcept
     const auto part=age*repeats/length;
     return age-(part*length+repeats-1)/repeats;
 }
+// the direct-signal weight: Send = 0; Insert = 1 - MIX, or 1 with KEEP DRY
+inline double dryWeightFor(const ScoreSettings& s) noexcept { return s.routing == 1 ? 0.0 : (s.keepDry ? 1.0 : 1.0 - s.mix); }
 }

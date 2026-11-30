@@ -33,6 +33,7 @@ ModulePluginProcessor::ModulePluginProcessor(ModuleKind moduleKind)
     setCurrentProgram(0);
     lastLegacy=currentSlot(true);activeLegacy=lastLegacy;lastScore=readScoreSettings(scoreValues,120);
     loadedHash.store(parameterHash(),std::memory_order_relaxed);
+    freshInstance.store(true); // after the constructor's own Default load
 }
 
 void ModulePluginProcessor::prepareToPlay(double sampleRate, int expectedBlockSize)
@@ -58,7 +59,7 @@ void ModulePluginProcessor::prepareToPlay(double sampleRate, int expectedBlockSi
     activePath=lastMode?0:-1;retiringPath=-2;forcedRetire=0;retireAge=retireLimit=0;
     hasRetiringTail.store(false,std::memory_order_relaxed);
     if(activePath>=0){scoreConfigs[static_cast<size_t>(activePath)]=lastScore;scoreEngines[static_cast<size_t>(activePath)].start(lastScore);}
-    incomingWeight.reset(1);retiringWeight.reset(0);scoreDry.reset(lastMode?(lastScore.routing==1?0:1-lastScore.mix):1);
+    incomingWeight.reset(1);retiringWeight.reset(0);scoreDry.reset(lastMode?hamlo::echo::dryWeightFor(lastScore):1);
     restorePending.store(false,std::memory_order_release);
 }
 
@@ -125,7 +126,7 @@ void ModulePluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce:
         activePath=lastMode?0:-1;retiringPath=-2;forcedRetire=0;
         hasRetiringTail.store(false,std::memory_order_relaxed);
         if(activePath>=0){scoreConfigs[0]=lastScore;scoreEngines[0].start(lastScore);}
-        incomingWeight.reset(1);retiringWeight.reset(0);scoreDry.reset(lastMode?(lastScore.routing==1?0:1-lastScore.mix):1);
+        incomingWeight.reset(1);retiringWeight.reset(0);scoreDry.reset(lastMode?hamlo::echo::dryWeightFor(lastScore):1);
         wetAmount.reset(on?1:0);
     }
     if(lastMode!=0||activePath!=-1||retiringPath!=-2||incomingWeight.isRamping())
@@ -200,7 +201,7 @@ void ModulePluginProcessor::choosePath(int mode,const hamlo::echo::ScoreSettings
     else if(activePath>=0)
     {scoreConfigs[static_cast<size_t>(activePath)]=requested;scoreEngines[static_cast<size_t>(activePath)].configure(requested);}
     else {activeLegacy=legacy;engine.setTargets(legacy);}
-    const double target=activePath<0?1:(requested.routing==1?0:1-requested.mix);
+    const double target=activePath<0?1:hamlo::echo::dryWeightFor(requested);
     scoreDry.setTarget(target,bypassRampSteps);
 }
 
@@ -293,6 +294,7 @@ void ModulePluginProcessor::getStateInformation(juce::MemoryBlock& destination)
 
 void ModulePluginProcessor::setStateInformation(const void* data, int size)
 {
+    freshInstance.store(false);
     if (auto xml = getXmlFromBinary(data, size))
         if (xml->hasTagName(parameters.state.getType().toString()))
         {
@@ -374,10 +376,16 @@ const juce::String ModulePluginProcessor::getProgramName(int index)
     return list[static_cast<size_t>(index - 1)].name;
 }
 
+bool ModulePluginProcessor::startKeepDryIfFresh()
+{
+    if(!freshInstance.exchange(false)||parameterValue("scoreKeepDry")>.5)return false;
+    const juce::ScopedLock lock(stateWriter);setParameterValue("scoreKeepDry",1);loadedHash.store(parameterHash(),std::memory_order_relaxed);return true;
+}
+
 void ModulePluginProcessor::setCurrentProgram(int index)
 {
     const juce::ScopedLock lock(stateWriter);bulkRevision.fetch_add(1,std::memory_order_acq_rel);
-    const bool locked=parameterValue("scoreMixLock")>.5;const double oldMix=parameterValue("mix"),scoreMix=parameterValue("scoreMix"),routing=parameterValue("scoreRouting");
+    freshInstance.store(false);const bool locked=parameterValue("scoreMixLock")>.5;const double oldMix=parameterValue("mix"),scoreMix=parameterValue("scoreMix"),routing=parameterValue("scoreRouting"),keepDry=parameterValue("scoreKeepDry");
     const auto& list = presets::factoryModulePresets(getSpec().type);
     const int selected=juce::jlimit(0,static_cast<int>(list.size()),index);currentProgram.store(selected,std::memory_order_relaxed);
     for (const auto& spec : getSpec().parameters)
@@ -390,7 +398,7 @@ void ModulePluginProcessor::setCurrentProgram(int index)
     for(const auto& spec:scoreParameterSpecs())
         setParameterValue(spec.id,selected>0?presets::presetValue(list[static_cast<size_t>(selected-1)],spec.id,spec.defaultValue):presets::neutralDefaultValue(spec.id,spec.defaultValue));
     if(selected>0)
-    {setParameterValue("scoreMixLock",locked?1:0);setParameterValue("scoreRouting",routing);
+    {setParameterValue("scoreMixLock",locked?1:0);setParameterValue("scoreRouting",routing);setParameterValue("scoreKeepDry",keepDry);
         if(locked){setParameterValue("mix",oldMix);setParameterValue("scoreMix",scoreMix);}}
     else setParameterValue("bypass",0);
     loadedHash.store(parameterHash(),std::memory_order_relaxed);bulkRevision.fetch_add(1,std::memory_order_release);

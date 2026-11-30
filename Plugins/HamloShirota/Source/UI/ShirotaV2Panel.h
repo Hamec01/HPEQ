@@ -2,6 +2,7 @@
 #include "Standalone/ModulePluginProcessor.h"
 #include "UI/BlackSteel.h"
 #include "UI/ModuleHelp.h"
+#include "UI/HamloShirotaPanel.h"
 namespace hpeq::ui
 {
 class ShirotaV2Panel final:public juce::Component,public HelpTarget
@@ -28,6 +29,9 @@ private:
     std::unique_ptr<Look> look;
     juce::Component canvas;
     std::unique_ptr<juce::Component> legacy;
+    std::unique_ptr<HamloShirotaPanel> simple; // SIMPLE: the classic page's look, the modern engine's controls
+    void buildSimple();
+    void refreshSimple();
     juce::ComboBox engine,node;
     juce::TextButton restart{"RESTART PATH"};
     juce::TextButton power{"ON"};

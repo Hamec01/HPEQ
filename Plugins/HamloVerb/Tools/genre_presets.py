@@ -54,7 +54,7 @@ RECIPES = [
     ("Reverse Sequence", "Synth", "synth", 5, 3.3, 0, 1.05, .7, 1.25, 3, "Heavy", None),
     ("Endless Sky", "Atmosphere / FX", "keys2", 6, 12, .125, 1.5, .9, 1.3, 0, "Heavy", 12),
     ("Low Orbit", "Atmosphere / FX", "synth", 5, 8, .0625, 1.4, .95, 1.1, 0, "Heavy", -12),
-    ("Silver Cloud", "Atmosphere / FX", "vocal_back2", 3, 9, .125, 1.35, .85, 1.3, 0, "Heavy", 24),
+    ("Silver Cloud", "Atmosphere / FX", "vocal_back2", 3, 9, .125, 1.35, .85, 1.3, 0, "Heavy", 12), # was +24 st: a sung tone ~30 dB above its surroundings
     ("Warm Fog", "Atmosphere / FX", "guitar", 2, 7, .0625, 1.3, .8, 1.15, 0, "Heavy", None),
     ("Distant Station", "Atmosphere / FX", "keys", 5, 10, .25, 1.5, 1, 1.25, 0, "Heavy", None),
     ("Velvet Lift", "Atmosphere / FX", "vocal_back3", 3, 6, 0, 1.3, .8, 1.25, 2, "Heavy", None),
@@ -89,8 +89,10 @@ def recipes():
                 gateThresholdDb=-36, gateReleaseMs=beat * 40,
                 duck=.42 if group == "Vocal" else (.15 if group == "Drums" else .08),
                 duckAttackMs=3 if group == "Drums" else 8, duckReleaseMs=beat * 500,
-                shimmerAmount=0 if pitch is None else (.3 if group == "Atmosphere / FX" else .15),
-                shimmerPitch=12 if pitch is None else pitch, shimmerFeedback=.35,
+                # owner 2026-11-30: the earlier .3 / .15 amount with .35 feedback sang a narrow tone 24..39 dB above its
+                # surroundings (PresetAudit, Synth material) - heard as ringing; less feedback, less amount, +24 st least
+                shimmerAmount=0 if pitch is None else (.1 if group == "Atmosphere / FX" else .08),
+                shimmerPitch=12 if pitch is None else pitch, shimmerFeedback=.12,
                 decayEq2On=1, decayEq2Hz=350, decayEq2Value=-.3 if genre in ("Trap", "DnB") else -.15,
                 decayEq2Q=.7, postEq1On=1, postEq1Type=3,
                 postEq1Hz=250 if group == "Vocal" else (350 if material == "kick" else 90),

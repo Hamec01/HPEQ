@@ -1,4 +1,5 @@
 #include "UI/RevolutionSampleBar.h"
+#include "UI/BlackSteel.h"
 namespace hpeq::ui
 {
 RevolutionSampleBar::RevolutionSampleBar(standalone::ModulePluginProcessor& p):processor(p)
@@ -6,7 +7,11 @@ RevolutionSampleBar::RevolutionSampleBar(standalone::ModulePluginProcessor& p):p
  setOpaque(true);
  for(auto* button:{&load,&play,&loop,&input,&render,&save,static_cast<juce::TextButton*>(&drag)})
  {
-  addAndMakeVisible(button);button->setColour(juce::TextButton::buttonColourId,juce::Colour(0xff242922));button->setColour(juce::TextButton::textColourOffId,juce::Colour(0xffd8c788));button->setColour(juce::TextButton::buttonOnColourId,juce::Colour(0xff195c35));
+  addAndMakeVisible(button);
+  // owner 2026-11-30: the Black Steel buttons of the preset library
+  button->setColour(juce::TextButton::buttonColourId,juce::Colour(0xff23272d));button->setColour(juce::TextButton::buttonOnColourId,steel::phosphorDim.darker(0.55f));
+  button->setColour(juce::TextButton::textColourOffId,steel::stencil.withAlpha(0.85f));button->setColour(juce::TextButton::textColourOnId,steel::phosphor);
+  button->setColour(juce::ComboBox::outlineColourId,juce::Colour(0xff3c424a));
  }
  loop.setClickingTogglesState(true);loop.setToggleState(true,juce::dontSendNotification);
  load.onClick=[this]{openLoad();};play.onClick=[this]{auto* w=processor.sampleWorkspace();if(isTransition())processor.setPreview(!processor.isPreviewing());else w->play(!w->isPlaying());};
@@ -14,6 +19,8 @@ RevolutionSampleBar::RevolutionSampleBar(standalone::ModulePluginProcessor& p):p
  render.onClick=[this]{fileMessage.clear();if(isTransition()){renderTransition(true);return;}const auto file=standalone::ModulePluginProcessor::rendersFolder().getChildFile("Sample_"+juce::Uuid().toString()+".wav");processor.renderSample(file,tail.getSelectedId()==1?0:tail.getSelectedId()==2?2:tail.getSelectedId()==3?4:8);};
  save.onClick=[this]{openSave();};drag.dragFile=[this]{if(values.ready&&values.rendered.existsAsFile())juce::DragAndDropContainer::performExternalDragDropOfFiles({values.rendered.getFullPathName()},false,this);};
  tail.addItem("Tail: 0 s",1);tail.addItem("Tail: 2 s",2);tail.addItem("Tail: 4 s",3);tail.addItem("Tail: 8 s",4);tail.setSelectedId(2);addAndMakeVisible(tail);
+ tail.setColour(juce::ComboBox::backgroundColourId,juce::Colour(0xff101215));tail.setColour(juce::ComboBox::textColourId,steel::stencil);
+ tail.setColour(juce::ComboBox::outlineColourId,juce::Colour(0xff3c424a));tail.setColour(juce::ComboBox::arrowColourId,steel::stencilDim);
  load.setTooltip("Load mono/stereo WAV, AIFF, FLAC or supported MP3, up to 60 seconds. Drop audio anywhere on SIMPLE or ADVANCED. Temporary audition workspace; audio is not embedded in projects.");
  play.setTooltip("Play the source through the current effect using a local musical clock, including with host transport stopped.");
  loop.setTooltip("Loop the source without restarting the sequencer. Export is always one source pass.");
@@ -97,18 +104,38 @@ void RevolutionSampleBar::resized()
 }
 void RevolutionSampleBar::paint(juce::Graphics& g)
 {
- g.fillAll(juce::Colour(0xff161a17));const float scale=getWidth()/1180.f;g.addTransform(juce::AffineTransform::scale(scale));
- g.setColour(juce::Colour(0xff69705a));g.drawLine(0,0,1180,0,2);
- const juce::Rectangle<float> wave(12,60,1156,42);g.setColour(juce::Colour(0xff080d09));g.fillRoundedRectangle(wave,4);
- g.setColour(juce::Colour(0xff6dff9a));float peak=1e-6f;for(float v:values.wave)peak=std::max(peak,v);
- for(size_t i=0;i<values.wave.size();++i){const float x=16+static_cast<float>(i)*1148/128,y=19*values.wave[i]/peak;g.drawLine(x,81-y,x,81+y,3);}
- if(values.playing){const float x=12+static_cast<float>(values.progress)*1156;g.setColour(juce::Colour(0xffffdb72));g.drawLine(x,60,x,102,2);}
- g.setColour(juce::Colour(0xffd8c788));g.setFont(14.f);
- const auto title=values.loaded?(values.source==juce::File()?juce::String("TRACK CAPTURE"):values.source.getFileName())+"  |  "+juce::String(values.seconds,2)+" s  |  "+juce::String(processor.getHostBpm(),1)+" BPM":"SAMPLE WORKSPACE - DROP AUDIO HERE OR LOAD SAMPLE";
- g.drawText(title,12,106,1156,20,juce::Justification::centredLeft);
- g.setColour(juce::Colour(0xff9fd4ac));g.setFont(12.f);
+ // owner 2026-11-30: the tray as part of the steel panel - a groove on top, a recessed CRT strip for the source,
+ // and the drop hint inside that strip while it is empty
+ const float scale=getWidth()/1180.f;
+ juce::ColourGradient face(juce::Colour(0xff1d2024),0,0,juce::Colour(0xff121417),0,static_cast<float>(getHeight()),false);
+ g.setGradientFill(face);g.fillAll();
+ g.addTransform(juce::AffineTransform::scale(scale));
+ g.setColour(juce::Colours::black);g.drawHorizontalLine(0,0,1180);
+ g.setColour(juce::Colours::white.withAlpha(0.07f));g.drawHorizontalLine(1,0,1180);
+ const juce::Rectangle<float> wave(12,58,1156,46);
+ g.setColour(juce::Colours::black.withAlpha(0.6f));g.fillRoundedRectangle(wave.expanded(2).translated(0,1),6);
+ g.setColour(juce::Colour(0xff0a0f0b));g.fillRoundedRectangle(wave,5);
+ g.setColour(juce::Colour(0xff3c424a));g.drawRoundedRectangle(wave,5,1);
+ float peak=1e-6f;for(float v:values.wave)peak=std::max(peak,v);
+ if(values.loaded)
+ {
+  g.setColour(steel::phosphor.withAlpha(0.85f));
+  for(size_t i=0;i<values.wave.size();++i){const float x=16+static_cast<float>(i)*1148/128,y=20*values.wave[i]/peak;g.drawLine(x,81-y,x,81+y,3);}
+ }
+ else
+ {
+  juce::Path frame;frame.addRoundedRectangle(wave.reduced(6),4);juce::Path dashed;const float dashes[]{6,5};
+  juce::PathStrokeType(1).createDashedStroke(dashed,frame,dashes,2);g.setColour(steel::phosphorDim.withAlpha(0.6f));g.fillPath(dashed);
+  g.setColour(steel::phosphor.withAlpha(0.6f));g.setFont(juce::Font(steel::monoFont(13.f)));
+  g.drawText("DROP AUDIO HERE  /  LOAD SAMPLE",wave,juce::Justification::centred);
+ }
+ if(values.playing){const float x=12+static_cast<float>(values.progress)*1156;g.setColour(juce::Colour(0xffffdb72));g.drawLine(x,58,x,104,2);}
+ g.setColour(steel::stencil);g.setFont(juce::Font(steel::monoFont(13.f)));
+ const auto title=values.loaded?(values.source==juce::File()?juce::String("TRACK CAPTURE"):values.source.getFileName())+"  |  "+juce::String(values.seconds,2)+" s  |  "+juce::String(processor.getHostBpm(),1)+" BPM":"SAMPLE WORKSPACE";
+ g.drawText(title,14,108,700,20,juce::Justification::centredLeft);
+ g.setColour(steel::stencilDim);g.setFont(juce::Font(steel::monoFont(12.f)));
  auto message=fileMessage.isNotEmpty()?fileMessage:values.message;if(!values.ready&&!values.busy&&values.rendered!=juce::File()&&message.startsWith("WAV ready"))message="Settings/source/tail changed - RENDER WAV again before dragging.";
  if(values.ready&&!isTransition())message+="  Peak: "+juce::String(values.peakDb,1)+" dBFS";
- g.drawText(message,12,130,1156,20,juce::Justification::centredLeft);
+ g.drawText(message,14,128,1152,20,juce::Justification::centredLeft);
 }
 }

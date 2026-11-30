@@ -1,0 +1,401 @@
+program	name	clip	latency	change_db	level_db	peak_dbfs	ring_db	ring_hz	tail_db
+8	BB Classic Kick Body	Kick-0.wav	0	-7.34	-3.13	-3.42	4.31	7102	-300.00
+8	BB Classic Kick Body	Kick-1.wav	0	-7.56	-3.57	-3.51	5.78	6094	-300.00
+9	BB Dusty Kick Pocket	Kick-0.wav	0	-6.16	-4.34	-6.76	2.39	1781	-300.00
+9	BB Dusty Kick Pocket	Kick-1.wav	0	-6.18	-4.24	-6.61	3.89	3035	-300.00
+10	BB Jazzy Kick Reference	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+10	BB Jazzy Kick Reference	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+11	BB Gold Kick Soft Catch	Kick-0.wav	0	-6.44	-3.36	-3.42	4.64	398	-300.00
+11	BB Gold Kick Soft Catch	Kick-1.wav	0	-6.63	-3.86	-3.42	5.89	6094	-300.00
+12	BB Underground Kick Skip	Kick-0.wav	0	-7.04	-3.96	-6.58	1.35	4020	-300.00
+12	BB Underground Kick Skip	Kick-1.wav	0	-7.09	-3.79	-6.95	1.79	8473	-300.00
+13	BB Lofi Kick Anchor	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+13	BB Lofi Kick Anchor	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+14	BB Dusty Snare Ghosts	Snare-0.wav	0	-2.50	-9.40	-5.50	8.70	7418	-300.00
+14	BB Dusty Snare Ghosts	Snare-1.wav	0	-3.01	-8.38	-5.24	7.62	1066	-300.00
+15	BB Jazzy Snare Backbeat	Snare-0.wav	0	-1.55	-12.48	-7.25	9.66	9094	-300.00
+15	BB Jazzy Snare Backbeat	Snare-1.wav	0	-1.98	-10.60	-5.77	8.17	1066	-300.00
+16	BB Gold Snare Broken	Snare-0.wav	0	-12.69	-1.77	-6.42	1.41	2660	-300.00
+16	BB Gold Snare Broken	Snare-1.wav	0	-12.34	-1.84	-6.27	1.43	961	-300.00
+17	BB Underground Snare Reference	Snare-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+17	BB Underground Snare Reference	Snare-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+18	BB Lofi Snare Tail	Snare-0.wav	0	-1.48	-12.03	-6.99	10.56	9094	-300.00
+18	BB Lofi Snare Tail	Snare-1.wav	0	-2.07	-9.77	-5.86	8.75	8414	-300.00
+19	BB Classic Snare Turnaround	Snare-0.wav	0	-16.43	-1.11	-6.37	0.73	8625	-300.00
+19	BB Classic Snare Turnaround	Snare-1.wav	0	-17.61	-0.94	-6.32	0.59	5062	-300.00
+20	BB Jazzy Hats Shuffle	Hats-0.wav	0	-4.02	-5.99	-7.41	2.38	7289	-300.00
+20	BB Jazzy Hats Shuffle	Hats-1.wav	0	-4.05	-6.12	-7.56	2.46	562	-300.00
+21	BB Gold Hats Silk	Hats-0.wav	0	-10.76	-0.09	-3.73	6.54	9293	-300.00
+21	BB Gold Hats Silk	Hats-1.wav	0	-15.56	0.24	-4.64	4.80	7934	-300.00
+22	BB Underground Hats Stutter	Hats-0.wav	0	-7.67	-3.38	-7.22	0.90	2227	-300.00
+22	BB Underground Hats Stutter	Hats-1.wav	0	-7.52	-3.30	-7.08	0.76	11367	-300.00
+23	BB Lofi Hats Tame	Hats-0.wav	0	-3.35	-5.18	-5.45	11.75	2836	-300.00
+23	BB Lofi Hats Tame	Hats-1.wav	0	-6.40	-0.73	-3.41	12.86	3727	-300.00
+24	BB Classic Hats Reference	Hats-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+24	BB Classic Hats Reference	Hats-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+25	BB Gold Percussion Weave	Percussion-0.wav	0	-18.31	-0.64	-6.07	0.46	7594	-300.00
+25	BB Gold Percussion Weave	Percussion-1.wav	0	-25.82	-0.31	-6.51	0.87	10535	-300.00
+26	BB Underground Percussion Cross Step	Percussion-0.wav	0	-7.30	-3.53	-6.94	2.13	516	-300.00
+26	BB Underground Percussion Cross Step	Percussion-1.wav	0	-10.65	-2.67	-9.01	4.84	10535	-300.00
+27	BB Lofi Percussion Control	Percussion-0.wav	0	-2.01	-8.68	-3.95	10.53	10805	-300.00
+27	BB Lofi Percussion Control	Percussion-1.wav	0	-3.00	-4.58	-0.49	14.54	7570	-300.00
+28	BB Classic Percussion Scatter	Percussion-0.wav	0	-9.94	-3.07	-7.67	0.76	6188	-300.00
+28	BB Classic Percussion Scatter	Percussion-1.wav	0	-10.74	-2.81	-8.09	0.26	10840	-300.00
+29	BB Underground Drum Bus Glue Level	Drum_Bus-0.wav	0	-7.27	0.02	-1.57	1.82	926	-300.00
+29	BB Underground Drum Bus Glue Level	Drum_Bus-1.wav	0	-7.33	0.29	-1.52	1.52	5977	-300.00
+30	BB Lofi Drum Bus Pump	Drum_Bus-0.wav	0	-2.63	-10.36	-13.15	2.43	2953	-300.00
+30	BB Lofi Drum Bus Pump	Drum_Bus-1.wav	0	-2.65	-10.53	-13.60	1.99	5977	-300.00
+31	BB Classic Drum Bus Natural	Drum_Bus-0.wav	0	-5.78	-3.47	-4.47	2.93	9762	-300.00
+31	BB Classic Drum Bus Natural	Drum_Bus-1.wav	0	-5.98	-3.95	-3.28	2.79	9129	-300.00
+32	BB Dusty Drum Bus Push Pull	Drum_Bus-0.wav	0	-7.70	-3.50	-6.07	0.95	11965	-300.00
+32	BB Dusty Drum Bus Push Pull	Drum_Bus-1.wav	0	-7.77	-3.31	-6.06	1.61	6680	-300.00
+33	BB Jazzy Drum Bus Reference	Drum_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+33	BB Jazzy Drum Bus Reference	Drum_Bus-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+34	BB Gold Drum Bus Fast Catch	Drum_Bus-0.wav	0	-5.42	-3.40	-4.26	2.92	1336	-300.00
+34	BB Gold Drum Bus Fast Catch	Drum_Bus-1.wav	0	-5.62	-3.86	-3.12	2.70	9129	-300.00
+35	BB Underground Drum Bus Break	Drum_Bus-0.wav	0	-7.16	-3.35	-6.69	1.22	6211	-300.00
+35	BB Underground Drum Bus Break	Drum_Bus-1.wav	0	-7.21	-3.34	-6.71	1.41	1922	-300.00
+36	BB Lofi 808 Sustain	Bass-0.wav	0	-1.63	-12.14	-7.63	10.78	152	-300.00
+36	BB Lofi 808 Sustain	Bass-1.wav	0	-1.44	-15.01	-9.49	7.02	223	-300.00
+37	BB Classic 808 Kick Space	Bass-0.wav	0	-13.02	-1.86	-7.00	0.30	152	-300.00
+37	BB Classic 808 Kick Space	Bass-1.wav	0	-12.93	-1.91	-6.24	0.18	375	-300.00
+38	BB Dusty 808 Reference	Bass-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+38	BB Dusty 808 Reference	Bass-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+39	BB Jazzy 808 Pulse	Bass-0.wav	0	-4.23	-5.24	-10.32	6.61	152	-300.00
+39	BB Jazzy 808 Pulse	Bass-1.wav	0	-4.22	-5.21	-6.42	6.68	164	-300.00
+40	BB Gold 808 Low Control	Bass-0.wav	0	-19.30	0.62	-5.47	0.48	633	-300.00
+40	BB Gold 808 Low Control	Bass-1.wav	0	-14.25	0.34	-4.57	0.82	305	-300.00
+41	BB Classic Vocals Natural	Lead_Vocal-0.wav	0	-3.93	-8.39	-9.73	3.91	5918	-300.00
+41	BB Classic Vocals Natural	Backing_Vocal-0.wav	0	-3.93	-8.39	-9.73	3.91	5918	-300.00
+42	BB Dusty Vocals Forward	Lead_Vocal-0.wav	0	-2.40	-11.70	-9.79	5.61	1828	-300.00
+42	BB Dusty Vocals Forward	Backing_Vocal-0.wav	0	-2.40	-11.70	-9.79	5.61	1828	-300.00
+43	BB Jazzy Vocals Reference	Lead_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+43	BB Jazzy Vocals Reference	Backing_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+44	BB Gold Vocals Fast Words	Lead_Vocal-0.wav	0	-3.18	-9.68	-9.76	4.55	1828	-300.00
+44	BB Gold Vocals Fast Words	Backing_Vocal-0.wav	0	-3.18	-9.68	-9.76	4.55	1828	-300.00
+45	BB Underground Vocals Phrase Pulse	Lead_Vocal-0.wav	0	-7.71	-3.77	-7.03	3.13	1453	-300.00
+45	BB Underground Vocals Phrase Pulse	Backing_Vocal-0.wav	0	-7.71	-3.77	-7.03	3.13	1453	-300.00
+46	BB Dusty Keys Sway	Keys-0.wav	0	-7.28	-3.70	-10.40	3.28	234	-300.00
+46	BB Dusty Keys Sway	Keys-1.wav	0	-7.32	-3.65	-6.07	4.94	270	-300.00
+47	BB Jazzy Keys Level	Keys-0.wav	0	-1.41	-14.31	-12.39	5.06	7219	-300.00
+47	BB Jazzy Keys Level	Keys-1.wav	0	-0.67	-20.78	-11.51	4.12	270	-300.00
+48	BB Gold Keys Arc	Keys-0.wav	0	-11.39	-2.28	-12.74	1.16	7055	-300.00
+48	BB Gold Keys Arc	Keys-1.wav	0	-12.31	-1.89	-7.78	0.20	363	-300.00
+49	BB Underground Keys Reference	Keys-0.wav	0	-300.00	0.00	-9.80	0.00	0	-300.00
+49	BB Underground Keys Reference	Keys-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+50	BB Jazzy Samples Level	Samples-0.wav	0	-1.66	-14.41	-14.91	2.41	586	-300.00
+50	BB Jazzy Samples Level	Samples-1.wav	0	-1.51	-15.30	-13.51	5.19	4711	-300.00
+51	BB Gold Samples Chop	Samples-0.wav	0	-13.57	-1.62	-6.16	0.93	11309	-300.00
+51	BB Gold Samples Chop	Samples-1.wav	0	-12.83	-1.81	-6.99	0.67	2273	-300.00
+52	BB Underground Samples Reference	Samples-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+52	BB Underground Samples Reference	Samples-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+53	BB Lofi Samples Orbit	Samples-0.wav	0	-2.40	-6.83	-6.21	5.34	4629	-300.00
+53	BB Lofi Samples Orbit	Samples-1.wav	0	-2.48	-6.54	-6.20	3.21	8801	-300.00
+54	BB Gold Master RMS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+54	BB Gold Master RMS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+55	BB Underground Master Soft Ride	Master-0.wav	0	-6.23	-4.79	-6.93	1.65	10734	-300.00
+55	BB Underground Master Soft Ride	Mix_Bus-0.wav	0	-6.23	-4.79	-6.93	1.65	10734	-300.00
+56	BB Lofi Master LUFS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+56	BB Lofi Master LUFS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+57	BB Classic Master Rhythmic Cut	Master-0.wav	0	-12.82	-1.67	-6.22	1.52	10805	-300.00
+57	BB Classic Master Rhythmic Cut	Mix_Bus-0.wav	0	-12.82	-1.67	-6.22	1.52	10805	-300.00
+58	TRAP ATL Kick Body	Kick-0.wav	0	-3.15	-7.30	-2.13	6.97	7102	-300.00
+58	TRAP ATL Kick Body	Kick-1.wav	0	-3.06	-8.60	-3.22	9.42	1219	-300.00
+59	TRAP Dark Kick Pocket	Kick-0.wav	0	-3.98	-6.87	-6.88	3.77	4395	-300.00
+59	TRAP Dark Kick Pocket	Kick-1.wav	0	-4.01	-6.82	-6.77	4.65	9117	-300.00
+60	TRAP Cloud Kick Reference	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+60	TRAP Cloud Kick Reference	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+61	TRAP Rage Kick Soft Catch	Kick-0.wav	0	-3.11	-6.00	-1.98	6.57	7102	-300.00
+61	TRAP Rage Kick Soft Catch	Kick-1.wav	0	-3.09	-7.65	-2.77	8.49	6094	-300.00
+62	TRAP Memphis Kick Skip	Kick-0.wav	0	-4.28	-6.74	-7.70	4.56	4395	-300.00
+62	TRAP Memphis Kick Skip	Kick-1.wav	0	-4.29	-6.46	-6.74	4.64	3035	-300.00
+63	TRAP Luxury Kick Anchor	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+63	TRAP Luxury Kick Anchor	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+64	TRAP Dark Snare Ghosts	Snare-0.wav	0	-1.33	-13.90	-8.05	9.84	7418	-300.00
+64	TRAP Dark Snare Ghosts	Snare-1.wav	0	-1.56	-12.25	-5.54	8.76	2227	-300.00
+65	TRAP Cloud Snare Backbeat	Snare-0.wav	0	-7.80	-2.73	-4.71	5.51	6996	-300.00
+65	TRAP Cloud Snare Backbeat	Snare-1.wav	0	-9.86	-1.82	-5.02	4.62	1066	-300.00
+66	TRAP Rage Snare Broken	Snare-0.wav	0	-7.91	-3.10	-6.63	2.46	2707	-300.00
+66	TRAP Rage Snare Broken	Snare-1.wav	0	-8.18	-2.84	-6.34	2.54	656	-300.00
+67	TRAP Memphis Snare Reference	Snare-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+67	TRAP Memphis Snare Reference	Snare-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+68	TRAP Luxury Snare Tail	Snare-0.wav	0	-12.22	-0.78	-4.85	3.93	6996	-300.00
+68	TRAP Luxury Snare Tail	Snare-1.wav	0	-15.69	0.04	-5.04	2.79	4277	-300.00
+69	TRAP ATL Snare Turnaround	Snare-0.wav	0	-8.23	-3.28	-7.07	2.12	762	-300.00
+69	TRAP ATL Snare Turnaround	Snare-1.wav	0	-7.48	-3.85	-7.24	2.77	10078	-300.00
+70	TRAP Cloud Hats Shuffle	Hats-0.wav	0	-12.05	-2.39	-7.63	0.30	11016	-300.00
+70	TRAP Cloud Hats Shuffle	Hats-1.wav	0	-11.92	-2.45	-7.66	0.16	3855	-300.00
+71	TRAP Rage Hats Silk	Hats-0.wav	0	-4.99	-3.93	-5.34	11.78	6867	-300.00
+71	TRAP Rage Hats Silk	Hats-1.wav	0	-7.35	-2.68	-5.78	11.65	3727	-300.00
+72	TRAP Memphis Hats Stutter	Hats-0.wav	0	-4.16	-7.14	-11.42	3.43	4629	-300.00
+72	TRAP Memphis Hats Stutter	Hats-1.wav	0	-3.71	-8.39	-11.62	3.45	5566	-300.00
+73	TRAP Luxury Hats Tame	Hats-0.wav	0	-9.93	-0.27	-3.71	7.06	9293	-300.00
+73	TRAP Luxury Hats Tame	Hats-1.wav	0	-15.55	-0.25	-5.22	4.79	7934	-300.00
+74	TRAP ATL Hats Reference	Hats-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+74	TRAP ATL Hats Reference	Hats-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+75	TRAP Rage Percussion Weave	Percussion-0.wav	0	-9.69	-2.16	-6.20	1.88	516	-300.00
+75	TRAP Rage Percussion Weave	Percussion-1.wav	0	-16.56	-0.76	-6.78	2.91	10535	-300.00
+76	TRAP Memphis Percussion Cross Step	Percussion-0.wav	0	-2.83	-8.98	-14.65	7.91	5273	-300.00
+76	TRAP Memphis Percussion Cross Step	Percussion-1.wav	0	-1.99	-13.19	-20.52	5.73	3164	-300.00
+77	TRAP Luxury Percussion Control	Percussion-0.wav	0	-5.87	-3.57	-3.15	6.39	10805	-300.00
+77	TRAP Luxury Percussion Control	Percussion-1.wav	0	-7.43	-2.17	-3.02	10.61	4477	-300.00
+78	TRAP ATL Percussion Scatter	Percussion-0.wav	0	-6.42	-5.25	-9.42	2.25	5438	-300.00
+78	TRAP ATL Percussion Scatter	Percussion-1.wav	0	-6.76	-5.20	-10.40	0.45	4477	-300.00
+79	TRAP Memphis Drum Bus Glue Level	Drum_Bus-0.wav	0	-3.69	-1.42	-0.31	3.97	926	-300.00
+79	TRAP Memphis Drum Bus Glue Level	Drum_Bus-1.wav	0	-4.04	-1.24	-0.09	3.43	5977	-300.00
+80	TRAP Luxury Drum Bus Pump	Drum_Bus-0.wav	0	-12.44	-2.24	-6.94	0.52	5367	-300.00
+80	TRAP Luxury Drum Bus Pump	Drum_Bus-1.wav	0	-12.53	-2.22	-6.94	0.57	3363	-300.00
+81	TRAP ATL Drum Bus Natural	Drum_Bus-0.wav	0	-3.31	-5.73	-3.13	4.59	6656	-300.00
+81	TRAP ATL Drum Bus Natural	Drum_Bus-1.wav	0	-3.31	-6.73	-3.00	4.39	7664	-300.00
+82	TRAP Dark Drum Bus Push Pull	Drum_Bus-0.wav	0	-3.66	-6.72	-7.25	3.41	539	-300.00
+82	TRAP Dark Drum Bus Push Pull	Drum_Bus-1.wav	0	-3.79	-6.48	-7.09	2.74	3363	-300.00
+83	TRAP Cloud Drum Bus Reference	Drum_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+83	TRAP Cloud Drum Bus Reference	Drum_Bus-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+84	TRAP Rage Drum Bus Fast Catch	Drum_Bus-0.wav	0	-3.89	-5.43	-3.14	4.02	9762	-300.00
+84	TRAP Rage Drum Bus Fast Catch	Drum_Bus-1.wav	0	-3.85	-6.44	-5.15	4.31	7664	-300.00
+85	TRAP Memphis Drum Bus Break	Drum_Bus-0.wav	0	-4.62	-6.30	-9.52	1.43	4711	-300.00
+85	TRAP Memphis Drum Bus Break	Drum_Bus-1.wav	0	-4.70	-6.18	-9.91	1.57	3047	-300.00
+86	TRAP Luxury 808 Sustain	Bass-0.wav	0	-11.46	-2.48	-5.70	2.07	504	-300.00
+86	TRAP Luxury 808 Sustain	Bass-1.wav	0	-9.92	-2.87	-7.79	1.21	164	-300.00
+87	TRAP ATL 808 Kick Space	Bass-0.wav	0	-7.65	-3.89	-7.36	2.27	152	-300.00
+87	TRAP ATL 808 Kick Space	Bass-1.wav	0	-7.37	-4.12	-8.63	1.84	164	-300.00
+88	TRAP Dark 808 Reference	Bass-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+88	TRAP Dark 808 Reference	Bass-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+89	TRAP Cloud 808 Pulse	Bass-0.wav	0	-12.83	-1.99	-6.82	2.04	152	-300.00
+89	TRAP Cloud 808 Pulse	Bass-1.wav	0	-12.68	-2.04	-7.34	1.01	223	-300.00
+90	TRAP Rage 808 Low Control	Bass-0.wav	0	-5.72	-5.85	-6.25	3.51	492	-300.00
+90	TRAP Rage 808 Low Control	Bass-1.wav	0	-5.11	-6.50	-8.17	2.28	164	-300.00
+91	TRAP ATL Vocals Natural	Lead_Vocal-0.wav	0	-3.06	-10.07	-9.64	4.50	5918	-300.00
+91	TRAP ATL Vocals Natural	Backing_Vocal-0.wav	0	-3.06	-10.07	-9.64	4.50	5918	-300.00
+92	TRAP Dark Vocals Forward	Lead_Vocal-0.wav	0	-1.55	-14.78	-10.01	6.40	1828	-300.00
+92	TRAP Dark Vocals Forward	Backing_Vocal-0.wav	0	-1.55	-14.78	-10.01	6.40	1828	-300.00
+93	TRAP Cloud Vocals Reference	Lead_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+93	TRAP Cloud Vocals Reference	Backing_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+94	TRAP Rage Vocals Fast Words	Lead_Vocal-0.wav	0	-2.65	-10.89	-9.67	5.37	5918	-300.00
+94	TRAP Rage Vocals Fast Words	Backing_Vocal-0.wav	0	-2.65	-10.89	-9.67	5.37	5918	-300.00
+95	TRAP Memphis Vocals Phrase Pulse	Lead_Vocal-0.wav	0	-3.68	-7.29	-8.06	6.25	340	-300.00
+95	TRAP Memphis Vocals Phrase Pulse	Backing_Vocal-0.wav	0	-3.68	-7.29	-8.06	6.25	340	-300.00
+96	TRAP Dark Keys Sway	Keys-0.wav	0	-3.74	-6.50	-11.53	4.98	234	-300.00
+96	TRAP Dark Keys Sway	Keys-1.wav	0	-3.76	-6.45	-6.93	7.61	270	-300.00
+97	TRAP Cloud Keys Level	Keys-0.wav	0	-7.34	-3.22	-10.74	3.64	7219	-300.00
+97	TRAP Cloud Keys Level	Keys-1.wav	0	-3.74	-8.78	-6.28	0.82	738	-300.00
+98	TRAP Rage Keys Arc	Keys-0.wav	0	-6.90	-3.40	-9.81	2.36	2801	-300.00
+98	TRAP Rage Keys Arc	Keys-1.wav	0	-6.39	-4.06	-8.03	1.12	551	-300.00
+99	TRAP Memphis Keys Reference	Keys-0.wav	0	-300.00	0.00	-9.80	0.00	0	-300.00
+99	TRAP Memphis Keys Reference	Keys-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+100	TRAP Cloud Samples Level	Samples-0.wav	0	-6.46	-4.02	-5.82	1.90	10805	-300.00
+100	TRAP Cloud Samples Level	Samples-1.wav	0	-6.49	-4.90	-8.59	2.61	3680	-300.00
+101	TRAP Rage Samples Chop	Samples-0.wav	0	-7.02	-4.41	-6.32	1.24	5074	-300.00
+101	TRAP Rage Samples Chop	Samples-1.wav	0	-7.14	-4.21	-8.26	2.12	4219	-300.00
+102	TRAP Memphis Samples Reference	Samples-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+102	TRAP Memphis Samples Reference	Samples-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+103	TRAP Luxury Samples Orbit	Samples-0.wav	0	-11.25	-2.08	-6.06	0.39	4629	-300.00
+103	TRAP Luxury Samples Orbit	Samples-1.wav	0	-11.26	-2.07	-6.41	0.58	3633	-300.00
+104	TRAP Rage Master RMS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+104	TRAP Rage Master RMS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+105	TRAP Memphis Master Soft Ride	Master-0.wav	0	-2.14	-12.21	-14.10	1.93	10805	-300.00
+105	TRAP Memphis Master Soft Ride	Mix_Bus-0.wav	0	-2.14	-12.21	-14.10	1.93	10805	-300.00
+106	TRAP Luxury Master LUFS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+106	TRAP Luxury Master LUFS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+107	TRAP ATL Master Rhythmic Cut	Master-0.wav	0	-8.80	-2.98	-6.27	2.14	11344	-300.00
+107	TRAP ATL Master Rhythmic Cut	Mix_Bus-0.wav	0	-8.80	-2.98	-6.27	2.14	11344	-300.00
+108	TECHNO Peak Kick Body	Kick-0.wav	0	-1.20	-12.83	-1.38	9.63	7020	-300.00
+108	TECHNO Peak Kick Body	Kick-1.wav	0	-1.10	-14.78	-5.97	12.02	1207	-300.00
+109	TECHNO Hypnotic Kick Pocket	Kick-0.wav	0	-11.96	-1.97	-6.65	0.45	5695	-300.00
+109	TECHNO Hypnotic Kick Pocket	Kick-1.wav	0	-11.79	-2.02	-6.34	0.79	6551	-300.00
+110	TECHNO Minimal Kick Reference	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+110	TECHNO Minimal Kick Reference	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+111	TECHNO Detroit Kick Soft Catch	Kick-0.wav	0	-1.25	-10.57	-0.76	9.45	7102	-300.00
+111	TECHNO Detroit Kick Soft Catch	Kick-1.wav	0	-1.12	-12.20	-3.02	12.88	8109	-300.00
+112	TECHNO Dub Kick Skip	Kick-0.wav	0	-11.80	-1.93	-6.49	0.67	10125	-300.00
+112	TECHNO Dub Kick Skip	Kick-1.wav	0	-11.85	-1.93	-6.57	0.76	6094	-300.00
+113	TECHNO Acid Kick Anchor	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+113	TECHNO Acid Kick Anchor	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+114	TECHNO Hypnotic Snare Ghosts	Snare-0.wav	0	-7.66	-2.76	-4.38	5.30	6996	-300.00
+114	TECHNO Hypnotic Snare Ghosts	Snare-1.wav	0	-9.55	-1.87	-4.88	5.13	1066	-300.00
+115	TECHNO Minimal Snare Backbeat	Snare-0.wav	0	-2.11	-9.60	-5.01	9.48	7418	-300.00
+115	TECHNO Minimal Snare Backbeat	Snare-1.wav	0	-2.58	-8.86	-5.22	8.16	1066	-300.00
+116	TECHNO Detroit Snare Broken	Snare-0.wav	0	-3.78	-7.15	-9.20	4.43	11508	-300.00
+116	TECHNO Detroit Snare Broken	Snare-1.wav	0	-3.67	-7.83	-10.05	5.04	2672	-300.00
+117	TECHNO Dub Snare Reference	Snare-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+117	TECHNO Dub Snare Reference	Snare-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+118	TECHNO Acid Snare Tail	Snare-0.wav	0	-2.45	-9.56	-6.17	9.06	9094	-300.00
+118	TECHNO Acid Snare Tail	Snare-1.wav	0	-3.13	-8.07	-5.62	7.71	1066	-300.00
+119	TECHNO Peak Snare Turnaround	Snare-0.wav	0	-4.61	-5.74	-7.44	3.54	762	-300.00
+119	TECHNO Peak Snare Turnaround	Snare-1.wav	0	-4.52	-5.98	-8.11	3.55	3551	-300.00
+120	TECHNO Minimal Hats Shuffle	Hats-0.wav	0	-7.48	-3.73	-6.08	0.67	6375	-300.00
+120	TECHNO Minimal Hats Shuffle	Hats-1.wav	0	-7.46	-3.65	-6.12	0.58	10898	-300.00
+121	TECHNO Detroit Hats Silk	Hats-0.wav	0	-2.51	-8.37	-8.50	14.16	8777	-300.00
+121	TECHNO Detroit Hats Silk	Hats-1.wav	0	-4.57	-4.17	-5.83	15.88	5566	-300.00
+122	TECHNO Dub Hats Stutter	Hats-0.wav	0	-12.01	-1.89	-6.96	0.20	4055	-300.00
+122	TECHNO Dub Hats Stutter	Hats-1.wav	0	-11.89	-1.94	-6.87	0.37	11367	-300.00
+123	TECHNO Acid Hats Tame	Hats-0.wav	0	-5.02	-2.87	-4.22	10.67	6867	-300.00
+123	TECHNO Acid Hats Tame	Hats-1.wav	0	-8.22	-1.79	-5.22	10.88	3727	-300.00
+124	TECHNO Peak Hats Reference	Hats-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+124	TECHNO Peak Hats Reference	Hats-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+125	TECHNO Detroit Percussion Weave	Percussion-0.wav	0	-3.06	-9.21	-13.63	3.31	3035	-300.00
+125	TECHNO Detroit Percussion Weave	Percussion-1.wav	0	-4.73	-7.11	-10.68	4.23	4477	-300.00
+126	TECHNO Dub Percussion Cross Step	Percussion-0.wav	0	-20.05	-0.59	-6.50	0.47	1512	-300.00
+126	TECHNO Dub Percussion Cross Step	Percussion-1.wav	0	-21.35	-0.71	-7.23	0.56	9176	-300.00
+127	TECHNO Acid Percussion Control	Percussion-0.wav	0	-2.37	-7.83	-3.45	10.80	10805	-300.00
+127	TECHNO Acid Percussion Control	Percussion-1.wav	0	-3.16	-5.51	-1.95	14.28	7570	-300.00
+128	TECHNO Peak Percussion Scatter	Percussion-0.wav	0	-2.03	-12.75	-19.08	5.03	3035	-300.00
+128	TECHNO Peak Percussion Scatter	Percussion-1.wav	0	-1.98	-13.68	-18.27	3.67	3164	-300.00
+129	TECHNO Dub Drum Bus Glue Level	Drum_Bus-0.wav	0	-8.93	-0.69	-3.03	1.47	926	-300.00
+129	TECHNO Dub Drum Bus Glue Level	Drum_Bus-1.wav	0	-9.12	-0.49	-3.02	0.93	11719	-300.00
+130	TECHNO Acid Drum Bus Pump	Drum_Bus-0.wav	0	-7.25	-3.58	-7.35	0.82	5648	-300.00
+130	TECHNO Acid Drum Bus Pump	Drum_Bus-1.wav	0	-7.07	-3.68	-7.71	1.29	8555	-300.00
+131	TECHNO Peak Drum Bus Natural	Drum_Bus-0.wav	0	-1.70	-8.91	-1.71	5.68	2918	-300.00
+131	TECHNO Peak Drum Bus Natural	Drum_Bus-1.wav	0	-1.61	-10.26	-4.25	6.91	7781	-300.00
+132	TECHNO Hypnotic Drum Bus Push Pull	Drum_Bus-0.wav	0	-11.88	-2.00	-7.02	0.69	11461	-300.00
+132	TECHNO Hypnotic Drum Bus Push Pull	Drum_Bus-1.wav	0	-12.30	-1.94	-7.32	0.82	5754	-300.00
+133	TECHNO Minimal Drum Bus Reference	Drum_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+133	TECHNO Minimal Drum Bus Reference	Drum_Bus-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+134	TECHNO Detroit Drum Bus Fast Catch	Drum_Bus-0.wav	0	-2.00	-8.41	-1.79	5.09	9715	-300.00
+134	TECHNO Detroit Drum Bus Fast Catch	Drum_Bus-1.wav	0	-1.90	-9.87	-4.48	6.43	7781	-300.00
+135	TECHNO Dub Drum Bus Break	Drum_Bus-0.wav	0	-11.97	-2.24	-7.92	0.34	5648	-300.00
+135	TECHNO Dub Drum Bus Break	Drum_Bus-1.wav	0	-12.00	-2.22	-7.96	0.43	1254	-300.00
+136	TECHNO Acid 808 Sustain	Bass-0.wav	0	-7.30	-4.58	-6.39	3.18	480	-300.00
+136	TECHNO Acid 808 Sustain	Bass-1.wav	0	-6.55	-5.10	-7.83	2.21	164	-300.00
+137	TECHNO Peak 808 Kick Space	Bass-0.wav	0	-3.82	-7.21	-11.26	4.49	152	-300.00
+137	TECHNO Peak 808 Kick Space	Bass-1.wav	0	-3.75	-7.31	-10.38	1.49	176	-300.00
+138	TECHNO Hypnotic 808 Reference	Bass-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+138	TECHNO Hypnotic 808 Reference	Bass-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+139	TECHNO Minimal 808 Pulse	Bass-0.wav	0	-6.98	-3.74	-10.35	2.30	152	-300.00
+139	TECHNO Minimal 808 Pulse	Bass-1.wav	0	-6.98	-3.68	-7.00	1.58	375	-300.00
+140	TECHNO Detroit 808 Low Control	Bass-0.wav	0	-1.64	-13.23	-10.31	8.10	152	-300.00
+140	TECHNO Detroit 808 Low Control	Bass-1.wav	0	-1.45	-14.89	-9.54	6.37	223	-300.00
+141	TECHNO Peak Vocals Natural	Lead_Vocal-0.wav	0	-1.82	-13.67	-9.89	5.59	1828	-300.00
+141	TECHNO Peak Vocals Natural	Backing_Vocal-0.wav	0	-1.82	-13.67	-9.89	5.59	1828	-300.00
+142	TECHNO Hypnotic Vocals Forward	Lead_Vocal-0.wav	0	-5.42	-6.17	-7.61	4.96	1148	-300.00
+142	TECHNO Hypnotic Vocals Forward	Backing_Vocal-0.wav	0	-5.42	-6.17	-7.61	4.96	1148	-300.00
+143	TECHNO Minimal Vocals Reference	Lead_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+143	TECHNO Minimal Vocals Reference	Backing_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+144	TECHNO Detroit Vocals Fast Words	Lead_Vocal-0.wav	0	-1.62	-14.18	-9.77	7.03	1828	-300.00
+144	TECHNO Detroit Vocals Fast Words	Backing_Vocal-0.wav	0	-1.62	-14.18	-9.77	7.03	1828	-300.00
+145	TECHNO Dub Vocals Phrase Pulse	Lead_Vocal-0.wav	0	-12.10	-2.19	-7.12	1.77	340	-300.00
+145	TECHNO Dub Vocals Phrase Pulse	Backing_Vocal-0.wav	0	-12.10	-2.19	-7.12	1.77	340	-300.00
+146	TECHNO Hypnotic Keys Sway	Keys-0.wav	0	-12.07	-2.00	-10.31	0.97	574	-300.00
+146	TECHNO Hypnotic Keys Sway	Keys-1.wav	0	-12.02	-2.03	-6.88	1.82	270	-300.00
+147	TECHNO Minimal Keys Level	Keys-0.wav	0	-2.04	-11.99	-12.37	4.30	7219	-300.00
+147	TECHNO Minimal Keys Level	Keys-1.wav	0	-1.22	-16.73	-9.34	1.88	270	-300.00
+148	TECHNO Detroit Keys Arc	Keys-0.wav	0	-4.29	-4.75	-9.82	4.01	1547	-300.00
+148	TECHNO Detroit Keys Arc	Keys-1.wav	0	-3.67	-5.77	-6.06	2.75	270	-300.00
+149	TECHNO Dub Keys Reference	Keys-0.wav	0	-300.00	0.00	-9.80	0.00	0	-300.00
+149	TECHNO Dub Keys Reference	Keys-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+150	TECHNO Minimal Samples Level	Samples-0.wav	0	-2.23	-11.86	-13.65	1.95	10805	-300.00
+150	TECHNO Minimal Samples Level	Samples-1.wav	0	-2.08	-12.82	-12.76	3.87	4711	-300.00
+151	TECHNO Detroit Samples Chop	Samples-0.wav	0	-4.00	-5.59	-6.23	3.09	8191	-300.00
+151	TECHNO Detroit Samples Chop	Samples-1.wav	0	-3.91	-5.99	-7.78	3.40	9258	-300.00
+152	TECHNO Dub Samples Reference	Samples-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+152	TECHNO Dub Samples Reference	Samples-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+153	TECHNO Acid Samples Orbit	Samples-0.wav	0	-5.63	-4.14	-6.16	1.23	4617	-300.00
+153	TECHNO Acid Samples Orbit	Samples-1.wav	0	-5.66	-4.21	-6.68	1.97	11566	-300.00
+154	TECHNO Detroit Master RMS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+154	TECHNO Detroit Master RMS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+155	TECHNO Dub Master Soft Ride	Master-0.wav	0	-4.92	-5.90	-7.49	2.01	10805	-300.00
+155	TECHNO Dub Master Soft Ride	Mix_Bus-0.wav	0	-4.92	-5.90	-7.49	2.01	10805	-300.00
+156	TECHNO Acid Master LUFS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+156	TECHNO Acid Master LUFS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+157	TECHNO Peak Master Rhythmic Cut	Master-0.wav	0	-3.40	-6.57	-6.29	3.79	11074	-300.00
+157	TECHNO Peak Master Rhythmic Cut	Mix_Bus-0.wav	0	-3.40	-6.57	-6.29	3.79	11074	-300.00
+158	DNB Modern Kick Body	Kick-0.wav	0	-5.41	-4.45	-3.42	5.17	7102	-300.00
+158	DNB Modern Kick Body	Kick-1.wav	0	-5.54	-5.14	-3.69	6.93	6094	-300.00
+159	DNB Roller Kick Pocket	Kick-0.wav	0	-7.51	-4.14	-7.73	0.85	7441	-300.00
+159	DNB Roller Kick Pocket	Kick-1.wav	0	-7.63	-4.08	-7.58	1.26	11719	-300.00
+160	DNB Liquid Kick Reference	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+160	DNB Liquid Kick Reference	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+161	DNB Neuro Kick Soft Catch	Kick-0.wav	0	-5.96	-4.06	-3.42	4.87	7102	-300.00
+161	DNB Neuro Kick Soft Catch	Kick-1.wav	0	-6.07	-4.74	-3.88	6.47	6094	-300.00
+162	DNB Jump-Up Kick Skip	Kick-0.wav	0	-7.79	-3.88	-6.81	1.91	469	-300.00
+162	DNB Jump-Up Kick Skip	Kick-1.wav	0	-7.88	-3.77	-6.92	2.76	8109	-300.00
+163	DNB Break Kick Anchor	Kick-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+163	DNB Break Kick Anchor	Kick-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+164	DNB Roller Snare Ghosts	Snare-0.wav	0	-1.89	-10.36	-4.51	9.99	7418	-300.00
+164	DNB Roller Snare Ghosts	Snare-1.wav	0	-2.20	-9.84	-4.66	8.14	9328	-300.00
+165	DNB Liquid Snare Backbeat	Snare-0.wav	0	-0.98	-15.20	-8.22	10.64	7418	-300.00
+165	DNB Liquid Snare Backbeat	Snare-1.wav	0	-1.15	-13.16	-5.53	9.44	2227	-300.00
+166	DNB Neuro Snare Broken	Snare-0.wav	0	-12.40	-2.06	-6.24	2.28	3551	-300.00
+166	DNB Neuro Snare Broken	Snare-1.wav	0	-13.18	-1.81	-6.41	1.63	656	-300.00
+167	DNB Jump-Up Snare Reference	Snare-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+167	DNB Jump-Up Snare Reference	Snare-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+168	DNB Break Snare Tail	Snare-0.wav	0	-1.53	-12.63	-7.33	9.54	9094	-300.00
+168	DNB Break Snare Tail	Snare-1.wav	0	-1.95	-10.72	-5.77	8.22	2227	-300.00
+169	DNB Modern Snare Turnaround	Snare-0.wav	0	-11.20	-2.68	-8.26	0.53	1582	-300.00
+169	DNB Modern Snare Turnaround	Snare-1.wav	0	-11.10	-2.73	-8.14	0.51	820	-300.00
+170	DNB Liquid Hats Shuffle	Hats-0.wav	0	-3.87	-6.26	-7.06	1.65	551	-300.00
+170	DNB Liquid Hats Shuffle	Hats-1.wav	0	-4.03	-5.48	-7.00	0.53	457	-300.00
+171	DNB Neuro Hats Silk	Hats-0.wav	0	-9.41	-0.57	-4.11	8.02	9293	-300.00
+171	DNB Neuro Hats Silk	Hats-1.wav	0	-14.03	-0.63	-5.38	5.68	7934	-300.00
+172	DNB Jump-Up Hats Stutter	Hats-0.wav	0	-8.12	-3.32	-6.52	1.99	2824	-300.00
+172	DNB Jump-Up Hats Stutter	Hats-1.wav	0	-11.17	-2.05	-6.18	2.13	5578	-300.00
+173	DNB Break Hats Tame	Hats-0.wav	0	-3.39	-6.79	-7.46	12.23	6867	-300.00
+173	DNB Break Hats Tame	Hats-1.wav	0	-5.72	-3.64	-6.23	13.12	3727	-300.00
+174	DNB Modern Hats Reference	Hats-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+174	DNB Modern Hats Reference	Hats-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+175	DNB Neuro Percussion Weave	Percussion-0.wav	0	-12.89	-1.83	-6.40	1.94	270	-300.00
+175	DNB Neuro Percussion Weave	Percussion-1.wav	0	-14.99	-1.40	-7.54	2.92	10535	-300.00
+176	DNB Jump-Up Percussion Cross Step	Percussion-0.wav	0	-5.94	-5.34	-7.64	7.48	8754	-300.00
+176	DNB Jump-Up Percussion Cross Step	Percussion-1.wav	0	-6.25	-4.56	-8.75	0.83	5578	-300.00
+177	DNB Break Percussion Control	Percussion-0.wav	0	-1.21	-12.17	-5.53	13.44	10805	-300.00
+177	DNB Break Percussion Control	Percussion-1.wav	0	-1.65	-7.71	-0.57	16.54	7570	-300.00
+178	DNB Modern Percussion Scatter	Percussion-0.wav	0	-9.68	-3.33	-9.25	1.63	3035	-300.00
+178	DNB Modern Percussion Scatter	Percussion-1.wav	0	-9.26	-3.64	-9.11	0.85	3164	-300.00
+179	DNB Jump-Up Drum Bus Glue Level	Drum_Bus-0.wav	0	-5.38	-1.53	-1.65	3.20	926	-300.00
+179	DNB Jump-Up Drum Bus Glue Level	Drum_Bus-1.wav	0	-5.68	-1.32	-1.53	2.43	5977	-300.00
+180	DNB Break Drum Bus Pump	Drum_Bus-0.wav	0	-2.91	-9.72	-12.05	2.22	5965	-300.00
+180	DNB Break Drum Bus Pump	Drum_Bus-1.wav	0	-2.95	-9.63	-11.38	2.04	9961	-300.00
+181	DNB Modern Drum Bus Natural	Drum_Bus-0.wav	0	-4.58	-4.36	-4.47	3.43	9762	-300.00
+181	DNB Modern Drum Bus Natural	Drum_Bus-1.wav	0	-4.73	-5.17	-4.64	3.02	3773	-300.00
+182	DNB Roller Drum Bus Push Pull	Drum_Bus-0.wav	0	-6.53	-4.96	-8.75	2.28	410	-300.00
+182	DNB Roller Drum Bus Push Pull	Drum_Bus-1.wav	0	-6.39	-5.02	-8.52	2.22	9961	-300.00
+183	DNB Liquid Drum Bus Reference	Drum_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+183	DNB Liquid Drum Bus Reference	Drum_Bus-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+184	DNB Neuro Drum Bus Fast Catch	Drum_Bus-0.wav	0	-5.13	-4.09	-4.62	3.19	9762	-300.00
+184	DNB Neuro Drum Bus Fast Catch	Drum_Bus-1.wav	0	-5.26	-4.90	-5.19	3.06	9129	-300.00
+185	DNB Jump-Up Drum Bus Break	Drum_Bus-0.wav	0	-7.32	-3.48	-7.33	1.03	5648	-300.00
+185	DNB Jump-Up Drum Bus Break	Drum_Bus-1.wav	0	-7.33	-3.50	-7.68	1.29	6375	-300.00
+186	DNB Break 808 Sustain	Bass-0.wav	0	-2.96	-10.01	-9.07	8.25	152	-300.00
+186	DNB Break 808 Sustain	Bass-1.wav	0	-2.70	-10.85	-8.59	4.90	223	-300.00
+187	DNB Modern 808 Kick Space	Bass-0.wav	0	-12.00	-2.28	-9.06	0.40	410	-300.00
+187	DNB Modern 808 Kick Space	Bass-1.wav	0	-12.18	-2.22	-7.47	0.16	375	-300.00
+188	DNB Roller 808 Reference	Bass-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+188	DNB Roller 808 Reference	Bass-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+189	DNB Liquid 808 Pulse	Bass-0.wav	0	-3.51	-7.18	-10.58	13.01	152	-300.00
+189	DNB Liquid 808 Pulse	Bass-1.wav	0	-3.55	-7.06	-6.72	9.89	176	-300.00
+190	DNB Neuro 808 Low Control	Bass-0.wav	0	-10.13	-3.03	-5.87	2.14	492	-300.00
+190	DNB Neuro 808 Low Control	Bass-1.wav	0	-8.91	-3.43	-8.04	1.32	164	-300.00
+191	DNB Modern Vocals Natural	Lead_Vocal-0.wav	0	-3.31	-9.44	-9.55	5.35	5918	-300.00
+191	DNB Modern Vocals Natural	Backing_Vocal-0.wav	0	-3.31	-9.44	-9.55	5.35	5918	-300.00
+192	DNB Roller Vocals Forward	Lead_Vocal-0.wav	0	-1.85	-13.47	-9.79	5.61	5918	-300.00
+192	DNB Roller Vocals Forward	Backing_Vocal-0.wav	0	-1.85	-13.47	-9.79	5.61	5918	-300.00
+193	DNB Liquid Vocals Reference	Lead_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+193	DNB Liquid Vocals Reference	Backing_Vocal-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+194	DNB Neuro Vocals Fast Words	Lead_Vocal-0.wav	0	-3.58	-9.01	-9.70	4.12	1148	-300.00
+194	DNB Neuro Vocals Fast Words	Backing_Vocal-0.wav	0	-3.58	-9.01	-9.70	4.12	1148	-300.00
+195	DNB Jump-Up Vocals Phrase Pulse	Lead_Vocal-0.wav	0	-7.20	-4.45	-8.32	2.53	11766	-300.00
+195	DNB Jump-Up Vocals Phrase Pulse	Backing_Vocal-0.wav	0	-7.20	-4.45	-8.32	2.53	11766	-300.00
+196	DNB Roller Keys Sway	Keys-0.wav	0	-6.85	-4.55	-11.86	8.77	234	-300.00
+196	DNB Roller Keys Sway	Keys-1.wav	0	-6.86	-4.54	-6.58	10.55	258	-300.00
+197	DNB Liquid Keys Level	Keys-0.wav	0	-0.85	-19.42	-26.17	5.05	1043	-300.00
+197	DNB Liquid Keys Level	Keys-1.wav	0	-0.57	-23.68	-18.49	0.32	258	-300.00
+198	DNB Neuro Keys Arc	Keys-0.wav	0	-12.18	-1.81	-10.69	1.25	879	-300.00
+198	DNB Neuro Keys Arc	Keys-1.wav	0	-11.52	-2.02	-6.14	0.93	1312	-300.00
+199	DNB Jump-Up Keys Reference	Keys-0.wav	0	-300.00	0.00	-9.80	0.00	0	-300.00
+199	DNB Jump-Up Keys Reference	Keys-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+200	DNB Liquid Samples Level	Samples-0.wav	0	-1.07	-17.41	-15.43	2.21	10805	-300.00
+200	DNB Liquid Samples Level	Samples-1.wav	0	-1.02	-18.29	-15.25	5.11	4699	-300.00
+201	DNB Neuro Samples Chop	Samples-0.wav	0	-12.07	-2.17	-6.26	0.61	3293	-300.00
+201	DNB Neuro Samples Chop	Samples-1.wav	0	-11.80	-2.25	-7.11	0.67	8941	-300.00
+202	DNB Jump-Up Samples Reference	Samples-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+202	DNB Jump-Up Samples Reference	Samples-1.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+203	DNB Break Samples Orbit	Samples-0.wav	0	-2.31	-6.47	-6.15	2.60	4617	-300.00
+203	DNB Break Samples Orbit	Samples-1.wav	0	-2.26	-6.94	-7.14	4.65	11566	-300.00
+204	DNB Neuro Master RMS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+204	DNB Neuro Master RMS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+205	DNB Jump-Up Master Soft Ride	Master-0.wav	0	-2.88	-9.55	-10.77	2.20	10805	-300.00
+205	DNB Jump-Up Master Soft Ride	Mix_Bus-0.wav	0	-2.88	-9.55	-10.77	2.20	10805	-300.00
+206	DNB Break Master LUFS Reference	Master-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+206	DNB Break Master LUFS Reference	Mix_Bus-0.wav	0	-300.00	0.00	-6.02	0.00	0	-300.00
+207	DNB Modern Master Rhythmic Cut	Master-0.wav	0	-12.29	-2.03	-6.28	1.20	11988	-300.00
+207	DNB Modern Master Rhythmic Cut	Mix_Bus-0.wav	0	-12.29	-2.03	-6.28	1.20	11988	-300.00

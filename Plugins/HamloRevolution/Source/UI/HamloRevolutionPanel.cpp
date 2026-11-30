@@ -278,6 +278,12 @@ void HamloRevolutionPanel::pressNewSeed()
 
 void HamloRevolutionPanel::generateWith(juce::int64 seed, const juce::String& what)
 {
+    if (onGenerateAll) // the plug-in: the same generator as SIMPLE (all lanes and their knobs)
+    {
+        onGenerateAll();
+        generateFlash = 10;
+        return;
+    }
     // LISTEN: freeze what the engine heard on each step now; the pattern is generated from that snapshot
     if (values.switches[Listen] != 0)
     {

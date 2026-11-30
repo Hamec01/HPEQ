@@ -1,0 +1,210 @@
+0	Default
+1	Sub Cleanup
+2	Kick Click
+3	Snare Body
+4	Drum Bus Tilt
+5	808 Pocket
+6	Vocal Cleanup
+7	Vocal Presence
+8	Voice De-Ess
+9	Side Low Cut
+10	BB Floor Rumble Cut
+11	BB Low Punch
+12	BB Box Cut
+13	BB Click Forward
+14	BB Peak Click Tamer
+15	BB Tail Resonance
+16	BB Weight Below Crack
+17	BB Shell Ring Control
+18	BB Clap Edge
+19	BB Peak Crack Control
+20	BB Paper Off
+21	BB Air Lift
+22	BB Bleed Cleanup
+23	BB Brittle Peak Control
+24	BB Shimmer Shelf
+25	BB Dark Hat Shelf
+26	BB Metal Ring
+27	BB Knock Body
+28	BB Wood Ring
+29	BB Hand Hit Edge
+30	BB Low Spill Cut
+31	BB Kick Room Lift
+32	BB Low-Mid Pressure
+33	BB Midrange Pocket
+34	BB Crack Lift
+35	BB Highlight Attack
+36	BB Peak Cymbal Shelf
+37	BB Whole Kit Tilt
+38	BB Sub Floor
+39	BB Kick-Key Pocket
+40	BB Note-Level Tamer
+41	BB Small-Speaker Voice
+42	BB Buzz Focus
+43	BB Vocal Floor
+44	BB Chest Build-Up
+45	BB Nasal Trim
+46	BB Intelligibility
+47	BB Voice De-Ess
+48	BB Pedal Rumble
+49	BB Left-Hand Room
+50	BB Hammer Edge
+51	BB Vocal-Key Space
+52	BB Loop Low Cut
+53	BB Forward Sample
+54	BB Lead-Key Pocket
+55	BB Dark Loop Top
+56	BB Sub Floor Guard
+57	BB Low-Mid Motion
+58	BB Stereo Air Balance
+59	BB Mid Definition
+60	TRAP Floor Rumble Cut
+61	TRAP Low Punch
+62	TRAP Box Cut
+63	TRAP Click Forward
+64	TRAP Peak Click Tamer
+65	TRAP Tail Resonance
+66	TRAP Weight Below Crack
+67	TRAP Shell Ring Control
+68	TRAP Clap Edge
+69	TRAP Peak Crack Control
+70	TRAP Paper Off
+71	TRAP Air Lift
+72	TRAP Bleed Cleanup
+73	TRAP Brittle Peak Control
+74	TRAP Shimmer Shelf
+75	TRAP Dark Hat Shelf
+76	TRAP Metal Ring
+77	TRAP Knock Body
+78	TRAP Wood Ring
+79	TRAP Hand Hit Edge
+80	TRAP Low Spill Cut
+81	TRAP Kick Room Lift
+82	TRAP Low-Mid Pressure
+83	TRAP Midrange Pocket
+84	TRAP Crack Lift
+85	TRAP Highlight Attack
+86	TRAP Peak Cymbal Shelf
+87	TRAP Whole Kit Tilt
+88	TRAP Sub Floor
+89	TRAP Kick-Key Pocket
+90	TRAP Note-Level Tamer
+91	TRAP Small-Speaker Voice
+92	TRAP Buzz Focus
+93	TRAP Vocal Floor
+94	TRAP Chest Build-Up
+95	TRAP Nasal Trim
+96	TRAP Intelligibility
+97	TRAP Voice De-Ess
+98	TRAP Pedal Rumble
+99	TRAP Left-Hand Room
+100	TRAP Hammer Edge
+101	TRAP Vocal-Key Space
+102	TRAP Loop Low Cut
+103	TRAP Forward Sample
+104	TRAP Lead-Key Pocket
+105	TRAP Dark Loop Top
+106	TRAP Sub Floor Guard
+107	TRAP Low-Mid Motion
+108	TRAP Stereo Air Balance
+109	TRAP Mid Definition
+110	TECHNO Floor Rumble Cut
+111	TECHNO Low Punch
+112	TECHNO Box Cut
+113	TECHNO Click Forward
+114	TECHNO Peak Click Tamer
+115	TECHNO Tail Resonance
+116	TECHNO Weight Below Crack
+117	TECHNO Shell Ring Control
+118	TECHNO Clap Edge
+119	TECHNO Peak Crack Control
+120	TECHNO Paper Off
+121	TECHNO Air Lift
+122	TECHNO Bleed Cleanup
+123	TECHNO Brittle Peak Control
+124	TECHNO Shimmer Shelf
+125	TECHNO Dark Hat Shelf
+126	TECHNO Metal Ring
+127	TECHNO Knock Body
+128	TECHNO Wood Ring
+129	TECHNO Hand Hit Edge
+130	TECHNO Low Spill Cut
+131	TECHNO Kick Room Lift
+132	TECHNO Low-Mid Pressure
+133	TECHNO Midrange Pocket
+134	TECHNO Crack Lift
+135	TECHNO Highlight Attack
+136	TECHNO Peak Cymbal Shelf
+137	TECHNO Whole Kit Tilt
+138	TECHNO Sub Floor
+139	TECHNO Kick-Key Pocket
+140	TECHNO Note-Level Tamer
+141	TECHNO Small-Speaker Voice
+142	TECHNO Buzz Focus
+143	TECHNO Vocal Floor
+144	TECHNO Chest Build-Up
+145	TECHNO Nasal Trim
+146	TECHNO Intelligibility
+147	TECHNO Voice De-Ess
+148	TECHNO Pedal Rumble
+149	TECHNO Left-Hand Room
+150	TECHNO Hammer Edge
+151	TECHNO Vocal-Key Space
+152	TECHNO Loop Low Cut
+153	TECHNO Forward Sample
+154	TECHNO Lead-Key Pocket
+155	TECHNO Dark Loop Top
+156	TECHNO Sub Floor Guard
+157	TECHNO Low-Mid Motion
+158	TECHNO Stereo Air Balance
+159	TECHNO Mid Definition
+160	DNB Floor Rumble Cut
+161	DNB Low Punch
+162	DNB Box Cut
+163	DNB Click Forward
+164	DNB Peak Click Tamer
+165	DNB Tail Resonance
+166	DNB Weight Below Crack
+167	DNB Shell Ring Control
+168	DNB Clap Edge
+169	DNB Peak Crack Control
+170	DNB Paper Off
+171	DNB Air Lift
+172	DNB Bleed Cleanup
+173	DNB Brittle Peak Control
+174	DNB Shimmer Shelf
+175	DNB Dark Hat Shelf
+176	DNB Metal Ring
+177	DNB Knock Body
+178	DNB Wood Ring
+179	DNB Hand Hit Edge
+180	DNB Low Spill Cut
+181	DNB Kick Room Lift
+182	DNB Low-Mid Pressure
+183	DNB Midrange Pocket
+184	DNB Crack Lift
+185	DNB Highlight Attack
+186	DNB Peak Cymbal Shelf
+187	DNB Whole Kit Tilt
+188	DNB Sub Floor
+189	DNB Kick-Key Pocket
+190	DNB Note-Level Tamer
+191	DNB Small-Speaker Voice
+192	DNB Buzz Focus
+193	DNB Vocal Floor
+194	DNB Chest Build-Up
+195	DNB Nasal Trim
+196	DNB Intelligibility
+197	DNB Voice De-Ess
+198	DNB Pedal Rumble
+199	DNB Left-Hand Room
+200	DNB Hammer Edge
+201	DNB Vocal-Key Space
+202	DNB Loop Low Cut
+203	DNB Forward Sample
+204	DNB Lead-Key Pocket
+205	DNB Dark Loop Top
+206	DNB Sub Floor Guard
+207	DNB Low-Mid Motion
+208	DNB Stereo Air Balance
+209	DNB Mid Definition

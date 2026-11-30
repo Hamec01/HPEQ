@@ -66,6 +66,7 @@ const std::vector<ParameterSpec>& scoreParameterSpecs()
         choice("quickStyle","Quick Move",0,{"Echo","Tape","Bounce","Note Fall","Note Rise","Reverse","Texture","Cloud"});
         add("quickTime","Time",0,1,.5f);add("quickMotion","Motion",0,1,0);add("quickSpace","Space",0,1,0);
         choice("quickSync","Quick Timing",1,{"Milliseconds","Host Sync"});
+        choice("scoreKeepDry","Keep Dry",0,{"Off","On"}); // off: old projects keep their mix law
         jassert(out.size() == scoreparam::Count);
         return out;
     }();
@@ -80,7 +81,7 @@ hamlo::echo::ScoreSettings readScoreSettings(const std::vector<std::atomic<float
     const auto recipe=quick?quickRecipe(juce::roundToInt(raw(QuickStyle)),raw(QuickTime),raw(QuickMotion),raw(QuickSpace),raw(QuickSync)>.5f):QuickRecipe{};
     const auto v = [&](int i)->double {return quick&&recipe.applies[static_cast<size_t>(i)]?recipe.actual(i):raw(i);};
     hamlo::echo::ScoreSettings s;
-    s.sourceNote=static_cast<int>(v(Source)); s.bpm=bpm; s.mix=v(Mix); s.outputDb=v(Output); s.routing=static_cast<int>(v(Routing));
+    s.sourceNote=static_cast<int>(v(Source)); s.bpm=bpm; s.mix=v(Mix); s.outputDb=v(Output); s.routing=static_cast<int>(v(Routing)); s.keepDry=raw(KeepDry)>.5f;
     s.width=v(Width); s.duck=v(Duck); s.freeze=v(Freeze)>.5; s.feedback=v(Feedback); s.feedbackMs=v(FeedbackMs);
     s.feedbackSync=static_cast<int>(v(FeedbackSync)); s.feedbackPitch=static_cast<int>(v(FeedbackPitch)); s.color=static_cast<int>(v(Color));
     s.driveDb=v(Drive); s.lowCut=v(LowCut); s.highCut=v(HighCut); s.bands=v(Bands)>.5; s.splitLow=v(SplitLow); s.splitHigh=v(SplitHigh);

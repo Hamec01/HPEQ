@@ -61,6 +61,8 @@ public:
     void setQuickEnabled(bool);
     void expandQuickToScore();
     hamlo::echo::ScoreSettings effectiveScoreSettings(double bpm=120) const noexcept {return readScoreSettings(scoreValues,bpm);}
+    // owner 2026-11-30: a new instance (no project state, no program chosen) starts with KEEP DRY on; projects keep theirs
+    bool startKeepDryIfFresh();
 
 private:
     dsp::FxSlotParams currentSlot(bool active) const noexcept;
@@ -88,6 +90,7 @@ private:
     std::atomic<uint64_t> bulkRevision{0},loadedHash{0};
     std::atomic<bool> restorePending{false};
     juce::CriticalSection stateWriter;
+    std::atomic<bool> freshInstance{false};
     std::atomic<float> scoreMeter{-120};
     std::atomic<bool> hasRetiringTail{false};
     juce::AudioBuffer<float> dry;

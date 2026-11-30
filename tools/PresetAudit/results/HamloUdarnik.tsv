@@ -1,0 +1,401 @@
+program	name	clip	latency	change_db	level_db	peak_dbfs	ring_db	ring_hz	tail_db
+19	Boom Bap / Kick / Classic Knock	Kick-0.wav	240	-5.97	-4.00	-6.02	9.85	10535	-300.00
+19	Boom Bap / Kick / Classic Knock	Kick-1.wav	240	-5.88	-4.06	-6.40	10.89	8109	-300.00
+20	Boom Bap / Kick / Dusty Long Boom	Kick-0.wav	240	-2.91	4.62	-1.64	1.87	2742	-300.00
+20	Boom Bap / Kick / Dusty Long Boom	Kick-1.wav	240	-2.86	4.64	-1.22	2.65	1242	-300.00
+21	Boom Bap / Kick / Jazzy Soft Kick	Kick-0.wav	240	-11.73	1.51	-4.57	2.68	2742	-300.00
+21	Boom Bap / Kick / Jazzy Soft Kick	Kick-1.wav	240	-11.77	1.56	-4.02	4.70	1242	-300.00
+22	Boom Bap / Kick / Gold Punch	Kick-0.wav	240	-4.17	-4.76	-6.02	10.01	10535	-300.00
+22	Boom Bap / Kick / Gold Punch	Kick-1.wav	240	-4.10	-4.85	-6.40	13.06	1254	-300.00
+23	Boom Bap / Kick / Underground Thud	Kick-0.wav	240	-7.21	3.13	-2.05	0.82	938	-300.00
+23	Boom Bap / Kick / Underground Thud	Kick-1.wav	240	-7.31	3.10	-2.41	0.85	5262	-300.00
+24	Boom Bap / Kick / Lofi Dull Thump	Kick-0.wav	240	-4.76	3.11	-2.57	4.94	11414	-300.00
+24	Boom Bap / Kick / Lofi Dull Thump	Kick-1.wav	240	-4.87	3.10	-2.05	9.44	3035	-300.00
+25	Boom Bap / Snare / Clap / Classic Crack	Snare-0.wav	240	-6.00	-2.10	-6.02	9.93	6656	-300.00
+25	Boom Bap / Snare / Clap / Classic Crack	Snare-1.wav	240	-6.33	0.51	-6.02	9.44	9445	-300.00
+26	Boom Bap / Snare / Clap / Dusty Fat Snare	Snare-0.wav	240	-1.01	5.42	-0.82	1.84	832	-300.00
+26	Boom Bap / Snare / Clap / Dusty Fat Snare	Snare-1.wav	240	-2.21	4.76	-0.75	3.76	961	-300.00
+27	Boom Bap / Snare / Clap / Jazzy Brush Ghosts	Snare-0.wav	240	-15.62	0.70	-3.02	2.30	4969	-300.00
+27	Boom Bap / Snare / Clap / Jazzy Brush Ghosts	Snare-1.wav	240	-12.16	1.38	-3.02	2.54	9738	-300.00
+28	Boom Bap / Snare / Clap / Gold Snap	Snare-0.wav	240	-3.91	-2.38	-6.02	11.53	6656	-300.00
+28	Boom Bap / Snare / Clap / Gold Snap	Snare-1.wav	240	-4.35	0.77	-6.02	11.31	9445	-300.00
+29	Boom Bap / Snare / Clap / Underground Room Snare	Snare-0.wav	240	-2.82	4.69	-1.49	1.05	832	-300.00
+29	Boom Bap / Snare / Clap / Underground Room Snare	Snare-1.wav	240	-3.62	4.32	-1.39	1.85	973	-300.00
+30	Boom Bap / Snare / Clap / Lofi Soft Crack	Snare-0.wav	240	-7.59	1.97	-3.38	3.18	258	-300.00
+30	Boom Bap / Snare / Clap / Lofi Soft Crack	Snare-1.wav	240	-7.30	0.48	-3.26	7.66	961	-300.00
+31	Boom Bap / Hats / Cymbals / Classic Hat Tight	Hats-0.wav	240	-5.41	-1.04	-4.02	7.52	504	-300.00
+31	Boom Bap / Hats / Cymbals / Classic Hat Tight	Hats-1.wav	240	-9.09	1.35	-4.02	10.40	5578	-300.00
+32	Boom Bap / Hats / Cymbals / Dusty Hat Soft	Hats-0.wav	240	-11.63	-0.74	-6.64	4.69	9516	-300.00
+32	Boom Bap / Hats / Cymbals / Dusty Hat Soft	Hats-1.wav	240	-9.26	-3.00	-10.02	9.17	8449	-300.00
+33	Boom Bap / Hats / Cymbals / Jazzy Ride Wash	Hats-0.wav	240	-7.34	2.63	-3.64	4.46	7465	-300.00
+33	Boom Bap / Hats / Cymbals / Jazzy Ride Wash	Hats-1.wav	240	-13.45	0.84	-6.02	6.92	8438	-300.00
+34	Boom Bap / Hats / Cymbals / Gold Hat Tick	Hats-0.wav	240	-5.98	1.77	-6.02	8.21	328	-300.00
+34	Boom Bap / Hats / Cymbals / Gold Hat Tick	Hats-1.wav	240	-5.41	3.27	-6.02	11.96	5578	-300.00
+35	Boom Bap / Hats / Cymbals / Lofi Hat Short	Hats-0.wav	240	-4.36	-4.95	-8.02	6.98	504	-300.00
+35	Boom Bap / Hats / Cymbals / Lofi Hat Short	Hats-1.wav	240	-8.81	-2.65	-8.02	10.53	5578	-300.00
+36	Boom Bap / Percussion / Classic Perc Snap	Percussion-0.wav	240	-7.92	-0.69	-6.02	10.28	7910	-300.00
+36	Boom Bap / Percussion / Classic Perc Snap	Percussion-1.wav	240	-7.87	1.58	-6.02	12.07	11754	-300.00
+37	Boom Bap / Percussion / Dusty Bongo Body	Percussion-0.wav	240	-6.31	3.32	-2.16	1.66	3469	-300.00
+37	Boom Bap / Percussion / Dusty Bongo Body	Percussion-1.wav	240	-8.12	2.75	-3.83	2.83	3949	-300.00
+38	Boom Bap / Percussion / Jazzy Shaker Soft	Percussion-0.wav	240	-15.03	-0.92	-6.14	2.40	3469	-300.00
+38	Boom Bap / Percussion / Jazzy Shaker Soft	Percussion-1.wav	240	-12.71	-1.74	-7.87	3.69	3949	-300.00
+39	Boom Bap / Percussion / Underground Perc Short	Percussion-0.wav	240	-3.67	-0.07	-2.05	6.23	668	-300.00
+39	Boom Bap / Percussion / Underground Perc Short	Percussion-1.wav	240	-4.59	2.11	-2.19	7.34	5578	-300.00
+40	Boom Bap / Drum Bus / Classic Bus Punch	Drum_Bus-0.wav	240	-15.52	-0.81	-6.02	3.34	7020	-300.00
+40	Boom Bap / Drum Bus / Classic Bus Punch	Drum_Bus-1.wav	240	-15.40	-0.80	-6.02	2.38	9129	-300.00
+41	Boom Bap / Drum Bus / Dusty Bus Bloom	Drum_Bus-0.wav	240	-8.38	2.74	-3.51	0.95	2730	-300.00
+41	Boom Bap / Drum Bus / Dusty Bus Bloom	Drum_Bus-1.wav	240	-8.33	2.76	-4.67	1.18	3105	-300.00
+42	Boom Bap / Drum Bus / Jazzy Bus Room	Drum_Bus-0.wav	240	-9.81	2.32	-3.90	1.20	2730	-300.00
+42	Boom Bap / Drum Bus / Jazzy Bus Room	Drum_Bus-1.wav	240	-9.67	2.38	-4.81	1.47	1559	-300.00
+43	Boom Bap / Drum Bus / Gold Bus Knock	Drum_Bus-0.wav	240	-6.50	-2.74	-6.02	6.31	10535	-300.00
+43	Boom Bap / Drum Bus / Gold Bus Knock	Drum_Bus-1.wav	240	-6.36	-2.69	-6.02	4.50	9398	-300.00
+44	Boom Bap / Drum Bus / Underground Bus Tight	Drum_Bus-0.wav	240	-6.41	-2.86	-3.02	4.36	926	-300.00
+44	Boom Bap / Drum Bus / Underground Bus Tight	Drum_Bus-1.wav	240	-6.41	-3.02	-3.02	4.70	9129	-300.00
+45	Boom Bap / Drum Bus / Lofi Bus Soften	Drum_Bus-0.wav	240	-10.70	1.28	-4.54	2.38	2730	-300.00
+45	Boom Bap / Drum Bus / Lofi Bus Soften	Drum_Bus-1.wav	240	-10.79	1.30	-5.68	3.56	1770	-300.00
+46	Boom Bap / Drum Bus / Break Bus Snap	Drum_Bus-0.wav	240	-8.65	-0.99	-1.22	4.31	410	-300.00
+46	Boom Bap / Drum Bus / Break Bus Snap	Drum_Bus-1.wav	240	-8.89	-1.22	-1.22	4.81	9129	-300.00
+47	Boom Bap / 808 / Bass / Classic Bass Pluck	Bass-0.wav	240	-15.13	-0.64	-10.01	5.93	375	-300.00
+47	Boom Bap / 808 / Bass / Classic Bass Pluck	Bass-1.wav	240	-18.04	-0.36	-6.02	2.10	434	-300.00
+48	Boom Bap / 808 / Bass / Dusty Bass Bloom	Bass-0.wav	240	-14.94	0.76	-3.02	1.21	469	-300.00
+48	Boom Bap / 808 / Bass / Dusty Bass Bloom	Bass-1.wav	240	-16.79	0.51	-5.84	1.95	164	-300.00
+49	Boom Bap / 808 / Bass / Jazzy Upright Attack	Bass-0.wav	240	-27.13	0.03	-6.02	3.86	152	-300.00
+49	Boom Bap / 808 / Bass / Jazzy Upright Attack	Bass-1.wav	240	-26.40	0.04	-4.91	0.82	234	-300.00
+50	Boom Bap / 808 / Bass / Gold Bass Tight	Bass-0.wav	240	-11.51	-0.83	-11.14	5.22	152	-300.00
+50	Boom Bap / 808 / Bass / Gold Bass Tight	Bass-1.wav	240	-14.44	-0.48	-6.02	1.06	234	-300.00
+51	Boom Bap / 808 / Bass / Underground Sub Swell	Bass-0.wav	240	-11.92	1.10	-2.05	2.02	469	-300.00
+51	Boom Bap / 808 / Bass / Underground Sub Swell	Bass-1.wav	240	-13.75	0.74	-4.84	3.90	164	-300.00
+52	Boom Bap / Vocals / Classic Rap Articulate	Lead_Vocal-0.wav	240	-19.28	-0.27	-6.02	1.02	2191	-300.00
+52	Boom Bap / Vocals / Classic Rap Articulate	Backing_Vocal-0.wav	240	-19.28	-0.27	-6.02	1.02	2191	-300.00
+53	Boom Bap / Vocals / Dusty Vocal Dry	Lead_Vocal-0.wav	240	-16.11	-0.34	-6.02	1.30	2191	-300.00
+53	Boom Bap / Vocals / Dusty Vocal Dry	Backing_Vocal-0.wav	240	-16.11	-0.34	-6.02	1.30	2191	-300.00
+54	Boom Bap / Vocals / Jazzy Vocal Soften	Lead_Vocal-0.wav	240	-27.33	0.12	-5.81	0.74	1090	-300.00
+54	Boom Bap / Vocals / Jazzy Vocal Soften	Backing_Vocal-0.wav	240	-27.33	0.12	-5.81	0.74	1090	-300.00
+55	Boom Bap / Vocals / Gold Adlib Punch	Lead_Vocal-0.wav	240	-16.00	-0.36	-6.02	1.42	2191	-300.00
+55	Boom Bap / Vocals / Gold Adlib Punch	Backing_Vocal-0.wav	240	-16.00	-0.36	-6.02	1.42	2191	-300.00
+56	Boom Bap / Vocals / Underground Room Kill	Lead_Vocal-0.wav	240	-13.82	-0.37	-6.02	1.38	2180	-300.00
+56	Boom Bap / Vocals / Underground Room Kill	Backing_Vocal-0.wav	240	-13.82	-0.37	-6.02	1.38	2180	-300.00
+57	Boom Bap / Keys / Piano / Classic Piano Attack	Keys-0.wav	240	-31.36	0.02	-9.80	0.07	1008	-300.00
+57	Boom Bap / Keys / Piano / Classic Piano Attack	Keys-1.wav	240	-32.84	0.01	-6.02	0.00	949	-300.00
+58	Boom Bap / Keys / Piano / Dusty Rhodes Bloom	Keys-0.wav	240	-9.29	1.84	-6.06	3.04	3844	-300.00
+58	Boom Bap / Keys / Piano / Dusty Rhodes Bloom	Keys-1.wav	240	-13.81	0.74	-2.05	0.63	844	-300.00
+59	Boom Bap / Keys / Piano / Jazzy Keys Sustain	Keys-0.wav	240	-4.85	3.02	-4.43	4.62	3844	-300.00
+59	Boom Bap / Keys / Piano / Jazzy Keys Sustain	Keys-1.wav	240	-9.69	1.26	-1.10	1.29	1371	-300.00
+60	Boom Bap / Keys / Piano / Gold Stab Tight	Keys-0.wav	240	-8.50	-1.73	-10.73	0.82	832	-300.00
+60	Boom Bap / Keys / Piano / Gold Stab Tight	Keys-1.wav	240	-13.28	-0.52	-6.06	0.19	270	-300.00
+61	Boom Bap / Samples / Melody / Classic Chop Clarity	Samples-0.wav	240	-7.02	-3.14	-6.02	8.83	11309	-300.00
+61	Boom Bap / Samples / Melody / Classic Chop Clarity	Samples-1.wav	240	-12.56	-0.92	-6.02	2.03	914	-300.00
+62	Boom Bap / Samples / Melody / Dusty Sample Soften	Samples-0.wav	240	-11.18	1.40	-4.03	2.14	7020	-300.00
+62	Boom Bap / Samples / Melody / Dusty Sample Soften	Samples-1.wav	240	-17.50	0.59	-5.42	1.22	4219	-300.00
+63	Boom Bap / Samples / Melody / Jazzy Loop Bloom	Samples-0.wav	240	-5.47	3.54	-2.05	1.47	7020	-300.00
+63	Boom Bap / Samples / Melody / Jazzy Loop Bloom	Samples-1.wav	240	-10.92	1.34	-3.42	2.48	4219	-300.00
+64	Boom Bap / Samples / Melody / Lofi Chop Tight	Samples-0.wav	240	-3.78	-4.67	-4.02	5.04	3293	-300.00
+64	Boom Bap / Samples / Melody / Lofi Chop Tight	Samples-1.wav	240	-8.87	-1.16	-6.02	1.23	1816	-300.00
+65	Boom Bap / Master / Classic Master Punch	Master-0.wav	240	-24.06	-0.31	-6.02	2.31	11309	-300.00
+65	Boom Bap / Master / Classic Master Punch	Mix_Bus-0.wav	240	-24.06	-0.31	-6.02	2.31	11309	-300.00
+66	Boom Bap / Master / Dusty Master Bloom	Master-0.wav	240	-18.57	0.90	-4.97	0.44	949	-300.00
+66	Boom Bap / Master / Dusty Master Bloom	Mix_Bus-0.wav	240	-18.57	0.90	-4.97	0.44	949	-300.00
+67	Boom Bap / Master / Gold Master Knock	Master-0.wav	240	-15.92	-1.03	-6.02	4.37	11309	-300.00
+67	Boom Bap / Master / Gold Master Knock	Mix_Bus-0.wav	240	-15.92	-1.03	-6.02	4.37	11309	-300.00
+68	Boom Bap / Master / Lofi Master Soft	Master-0.wav	240	-21.81	0.22	-5.51	0.75	1922	-300.00
+68	Boom Bap / Master / Lofi Master Soft	Mix_Bus-0.wav	240	-21.81	0.22	-5.51	0.75	1922	-300.00
+69	Trap / Kick / ATL Click	Kick-0.wav	240	-4.31	-4.27	-6.02	11.64	469	-300.00
+69	Trap / Kick / ATL Click	Kick-1.wav	240	-4.24	-4.42	-6.40	13.63	1254	-300.00
+70	Trap / Kick / Dark Kick Long	Kick-0.wav	240	-5.28	3.73	-2.57	1.30	2742	-300.00
+70	Trap / Kick / Dark Kick Long	Kick-1.wav	240	-5.24	3.75	-2.05	1.76	3035	-300.00
+71	Trap / Kick / Cloud Soft Kick	Kick-0.wav	240	-11.27	1.43	-4.57	3.01	2742	-300.00
+71	Trap / Kick / Cloud Soft Kick	Kick-1.wav	240	-11.34	1.48	-4.02	5.28	1242	-300.00
+72	Trap / Kick / Rage Slam	Kick-0.wav	240	-3.20	-4.57	-6.02	12.08	469	-300.00
+72	Trap / Kick / Rage Slam	Kick-1.wav	240	-3.22	-4.65	-6.40	15.39	1242	-300.00
+73	Trap / Kick / Memphis Knock	Kick-0.wav	240	-10.21	1.17	-0.64	4.06	6914	-300.00
+73	Trap / Kick / Memphis Knock	Kick-1.wav	240	-11.12	0.97	-0.83	4.60	6094	-300.00
+74	Trap / Kick / Luxury Tight Kick	Kick-0.wav	240	-4.95	-2.28	-2.05	7.51	926	-300.00
+74	Trap / Kick / Luxury Tight Kick	Kick-1.wav	240	-4.98	-2.55	-2.41	9.99	8871	-300.00
+75	Trap / Snare / Clap / ATL Clap Snap	Snare-0.wav	240	-6.18	-1.55	-6.02	10.13	6668	-300.00
+75	Trap / Snare / Clap / ATL Clap Snap	Snare-1.wav	240	-6.29	0.98	-6.02	11.43	9445	-300.00
+76	Trap / Snare / Clap / Dark Snare Body	Snare-0.wav	240	-5.50	3.64	-2.39	0.91	832	-300.00
+76	Trap / Snare / Clap / Dark Snare Body	Snare-1.wav	240	-6.72	3.18	-2.27	2.28	961	-300.00
+77	Trap / Snare / Clap / Cloud Clap Soft	Snare-0.wav	240	-8.16	2.18	-3.38	2.41	258	-300.00
+77	Trap / Snare / Clap / Cloud Clap Soft	Snare-1.wav	240	-8.56	0.98	-3.26	6.95	961	-300.00
+78	Trap / Snare / Clap / Rage Crack	Snare-0.wav	240	-3.79	-1.62	-6.02	12.80	10887	-300.00
+78	Trap / Snare / Clap / Rage Crack	Snare-1.wav	240	-3.83	1.39	-6.02	12.97	9445	-300.00
+79	Trap / Snare / Clap / Memphis Rim Tight	Snare-0.wav	240	-3.61	-0.68	-1.22	10.33	3551	-300.00
+79	Trap / Snare / Clap / Memphis Rim Tight	Snare-1.wav	240	-3.20	2.11	-1.22	8.01	3680	-300.00
+80	Trap / Snare / Clap / Luxury Clap Air	Snare-0.wav	240	-7.75	2.98	-3.02	0.07	1676	-300.00
+80	Trap / Snare / Clap / Luxury Clap Air	Snare-1.wav	240	-7.77	2.98	-3.02	0.16	270	-300.00
+81	Trap / Hats / Cymbals / ATL Roll Crisp	Hats-0.wav	240	-5.48	1.92	-6.02	7.40	7477	-300.00
+81	Trap / Hats / Cymbals / ATL Roll Crisp	Hats-1.wav	240	-5.19	3.39	-6.02	10.94	9961	-300.00
+82	Trap / Hats / Cymbals / Dark Hat Short	Hats-0.wav	240	-4.74	-0.50	-4.02	5.34	492	-300.00
+82	Trap / Hats / Cymbals / Dark Hat Short	Hats-1.wav	240	-9.51	1.54	-4.02	7.62	5578	-300.00
+83	Trap / Hats / Cymbals / Cloud Hat Soft	Hats-0.wav	240	-11.45	-1.73	-7.65	3.40	7289	-300.00
+83	Trap / Hats / Cymbals / Cloud Hat Soft	Hats-1.wav	240	-9.14	-3.45	-10.02	7.82	8449	-300.00
+84	Trap / Hats / Cymbals / Rage Hat Bite	Hats-0.wav	240	-2.24	3.44	-6.02	10.78	7477	-300.00
+84	Trap / Hats / Cymbals / Rage Hat Bite	Hats-1.wav	240	-0.90	5.08	-6.02	12.14	5578	-300.00
+85	Trap / Hats / Cymbals / Luxury Open Hat Tame	Hats-0.wav	240	-6.67	-2.60	-6.02	5.89	504	-300.00
+85	Trap / Hats / Cymbals / Luxury Open Hat Tame	Hats-1.wav	240	-12.57	-0.54	-6.02	8.70	5578	-300.00
+86	Trap / Percussion / ATL Perc Pop	Percussion-0.wav	240	-6.89	-0.42	-6.02	11.55	7910	-300.00
+86	Trap / Percussion / ATL Perc Pop	Percussion-1.wav	240	-6.41	2.28	-6.02	11.52	11754	-300.00
+87	Trap / Percussion / Dark Perc Short	Percussion-0.wav	240	-3.77	-1.72	-4.02	6.25	668	-300.00
+87	Trap / Percussion / Dark Perc Short	Percussion-1.wav	240	-6.83	0.63	-4.35	6.11	5309	-300.00
+88	Trap / Percussion / Rage Perc Smack	Percussion-0.wav	240	-4.50	-0.02	-6.02	13.38	7910	-300.00
+88	Trap / Percussion / Rage Perc Smack	Percussion-1.wav	240	-3.65	3.11	-6.02	12.65	11754	-300.00
+89	Trap / Percussion / Luxury Perc Air	Percussion-0.wav	240	-9.62	2.44	-3.02	0.67	668	-300.00
+89	Trap / Percussion / Luxury Perc Air	Percussion-1.wav	240	-8.49	2.75	-3.03	0.75	10242	-300.00
+90	Trap / Drum Bus / ATL Bus Punch	Drum_Bus-0.wav	240	-13.28	-1.14	-6.02	3.92	7020	-300.00
+90	Trap / Drum Bus / ATL Bus Punch	Drum_Bus-1.wav	240	-13.00	-1.17	-6.02	2.41	9422	-300.00
+91	Trap / Drum Bus / Dark Bus Weight	Drum_Bus-0.wav	240	-8.47	2.71	-3.52	0.90	2730	-300.00
+91	Trap / Drum Bus / Dark Bus Weight	Drum_Bus-1.wav	240	-8.43	2.72	-4.67	1.24	1770	-300.00
+92	Trap / Drum Bus / Cloud Bus Soft	Drum_Bus-0.wav	240	-11.74	1.44	-4.53	2.00	2730	-300.00
+92	Trap / Drum Bus / Cloud Bus Soft	Drum_Bus-1.wav	240	-11.76	1.47	-5.67	2.74	1770	-300.00
+93	Trap / Drum Bus / Rage Bus Slam	Drum_Bus-0.wav	240	-5.13	-2.73	-6.02	6.77	10113	-300.00
+93	Trap / Drum Bus / Rage Bus Slam	Drum_Bus-1.wav	240	-4.97	-2.68	-6.02	6.44	9422	-300.00
+94	Trap / Drum Bus / Memphis Bus Tight	Drum_Bus-0.wav	240	-6.47	-2.44	-3.02	4.49	926	-300.00
+94	Trap / Drum Bus / Memphis Bus Tight	Drum_Bus-1.wav	240	-6.49	-2.55	-3.02	4.13	9129	-300.00
+95	Trap / Drum Bus / Luxury Bus Snap	Drum_Bus-0.wav	240	-10.77	0.41	-1.22	3.09	410	-300.00
+95	Trap / Drum Bus / Luxury Bus Snap	Drum_Bus-1.wav	240	-11.29	0.28	-1.22	3.76	9129	-300.00
+96	Trap / Drum Bus / Dark Bus Room Kill	Drum_Bus-0.wav	240	-4.14	-6.09	-6.02	5.04	926	-300.00
+96	Trap / Drum Bus / Dark Bus Room Kill	Drum_Bus-1.wav	240	-4.10	-6.25	-6.02	4.92	9129	-300.00
+97	Trap / 808 / Bass / ATL 808 Knock	Bass-0.wav	240	-13.46	-0.80	-10.44	9.02	328	-300.00
+97	Trap / 808 / Bass / ATL 808 Knock	Bass-1.wav	240	-16.90	-0.42	-6.02	2.03	375	-300.00
+98	Trap / 808 / Bass / Dark 808 Long	Bass-0.wav	240	-7.40	1.92	-1.96	4.62	434	-300.00
+98	Trap / 808 / Bass / Dark 808 Long	Bass-1.wav	240	-11.46	1.02	-4.80	3.22	164	-300.00
+99	Trap / 808 / Bass / Rage 808 Punch	Bass-0.wav	240	-9.26	-1.17	-10.41	9.90	328	-300.00
+99	Trap / 808 / Bass / Rage 808 Punch	Bass-1.wav	240	-11.92	-0.66	-6.02	4.35	504	-300.00
+100	Trap / 808 / Bass / Memphis 808 Tight	Bass-0.wav	240	-9.55	-1.02	-8.19	7.25	152	-300.00
+100	Trap / 808 / Bass / Memphis 808 Tight	Bass-1.wav	240	-12.52	-0.59	-6.02	2.59	234	-300.00
+101	Trap / 808 / Bass / Luxury 808 Soft Start	Bass-0.wav	240	-18.38	0.51	-4.02	1.00	328	-300.00
+101	Trap / 808 / Bass / Luxury 808 Soft Start	Bass-1.wav	240	-20.08	0.34	-6.02	1.63	234	-300.00
+102	Trap / Vocals / ATL Vocal Articulate	Lead_Vocal-0.wav	240	-17.98	-0.32	-6.02	1.29	2496	-300.00
+102	Trap / Vocals / ATL Vocal Articulate	Backing_Vocal-0.wav	240	-17.98	-0.32	-6.02	1.29	2496	-300.00
+103	Trap / Vocals / Dark Vocal Dry	Lead_Vocal-0.wav	240	-14.26	-0.41	-6.02	1.64	2191	-300.00
+103	Trap / Vocals / Dark Vocal Dry	Backing_Vocal-0.wav	240	-14.26	-0.41	-6.02	1.64	2191	-300.00
+104	Trap / Vocals / Cloud Vocal Soft	Lead_Vocal-0.wav	240	-21.00	0.28	-4.57	1.49	750	-300.00
+104	Trap / Vocals / Cloud Vocal Soft	Backing_Vocal-0.wav	240	-21.00	0.28	-4.57	1.49	750	-300.00
+105	Trap / Vocals / Rage Vocal Punch	Lead_Vocal-0.wav	240	-14.50	-0.45	-6.02	1.90	2496	-300.00
+105	Trap / Vocals / Rage Vocal Punch	Backing_Vocal-0.wav	240	-14.50	-0.45	-6.02	1.90	2496	-300.00
+106	Trap / Vocals / Luxury Adlib Snap	Lead_Vocal-0.wav	240	-14.53	-0.44	-6.02	1.82	2496	-300.00
+106	Trap / Vocals / Luxury Adlib Snap	Backing_Vocal-0.wav	240	-14.53	-0.44	-6.02	1.82	2496	-300.00
+107	Trap / Keys / Piano / ATL Piano Attack	Keys-0.wav	240	-22.03	-0.39	-9.83	0.25	820	-300.00
+107	Trap / Keys / Piano / ATL Piano Attack	Keys-1.wav	240	-26.28	-0.13	-6.06	0.05	270	-300.00
+108	Trap / Keys / Piano / Dark Keys Bloom	Keys-0.wav	240	-9.15	1.89	-6.06	3.03	3844	-300.00
+108	Trap / Keys / Piano / Dark Keys Bloom	Keys-1.wav	240	-13.64	0.76	-2.05	0.64	656	-300.00
+109	Trap / Keys / Piano / Cloud Pad Swell	Keys-0.wav	240	-12.17	1.33	-7.06	2.25	3844	-300.00
+109	Trap / Keys / Piano / Cloud Pad Swell	Keys-1.wav	240	-16.60	0.52	-3.02	0.45	656	-300.00
+110	Trap / Keys / Piano / Luxury Bell Tight	Keys-0.wav	240	-7.95	-1.99	-11.21	1.02	832	-300.00
+110	Trap / Keys / Piano / Luxury Bell Tight	Keys-1.wav	240	-12.75	-0.58	-6.06	0.21	188	-300.00
+111	Trap / Samples / Melody / ATL Loop Clarity	Samples-0.wav	240	-7.09	-3.00	-6.02	9.19	11309	-300.00
+111	Trap / Samples / Melody / ATL Loop Clarity	Samples-1.wav	240	-12.31	-0.98	-6.02	1.93	914	-300.00
+112	Trap / Samples / Melody / Dark Melody Bloom	Samples-0.wav	240	-5.49	3.53	-2.05	1.52	7020	-300.00
+112	Trap / Samples / Melody / Dark Melody Bloom	Samples-1.wav	240	-10.81	1.37	-3.42	2.41	4219	-300.00
+113	Trap / Samples / Melody / Cloud Guitar Soft	Samples-0.wav	240	-11.17	1.38	-4.03	2.14	7020	-300.00
+113	Trap / Samples / Melody / Cloud Guitar Soft	Samples-1.wav	240	-17.36	0.61	-5.42	1.18	4312	-300.00
+114	Trap / Samples / Melody / Rage Synth Snap	Samples-0.wav	240	-4.96	-3.44	-6.02	10.76	11309	-300.00
+114	Trap / Samples / Melody / Rage Synth Snap	Samples-1.wav	240	-9.78	-1.28	-6.02	3.27	914	-300.00
+115	Trap / Master / ATL Master Punch	Master-0.wav	240	-19.75	-0.66	-6.02	2.73	11309	-300.00
+115	Trap / Master / ATL Master Punch	Mix_Bus-0.wav	240	-19.75	-0.66	-6.02	2.73	11309	-300.00
+116	Trap / Master / Dark Master Weight	Master-0.wav	240	-18.61	0.89	-4.97	0.49	949	-300.00
+116	Trap / Master / Dark Master Weight	Mix_Bus-0.wav	240	-18.61	0.89	-4.97	0.49	949	-300.00
+117	Trap / Master / Rage Master Slam	Master-0.wav	240	-12.75	-1.51	-6.02	6.13	11309	-300.00
+117	Trap / Master / Rage Master Slam	Mix_Bus-0.wav	240	-12.75	-1.51	-6.02	6.13	11309	-300.00
+118	Trap / Master / Luxury Master Clarity	Master-0.wav	240	-18.90	-0.80	-6.02	2.35	11320	-300.00
+118	Trap / Master / Luxury Master Clarity	Mix_Bus-0.wav	240	-18.90	-0.80	-6.02	2.35	11320	-300.00
+119	Techno / Kick / Peak Kick Punch	Kick-0.wav	240	-6.02	-3.74	-6.02	9.73	10535	-300.00
+119	Techno / Kick / Peak Kick Punch	Kick-1.wav	240	-5.93	-3.84	-6.40	11.20	1254	-300.00
+120	Techno / Kick / Hypnotic Kick Tight	Kick-0.wav	240	-5.65	-2.79	-3.02	6.61	926	-300.00
+120	Techno / Kick / Hypnotic Kick Tight	Kick-1.wav	240	-5.69	-2.99	-3.40	8.67	8871	-300.00
+121	Techno / Kick / Minimal Kick Click	Kick-0.wav	240	-3.89	-4.28	-6.02	11.74	469	-300.00
+121	Techno / Kick / Minimal Kick Click	Kick-1.wav	240	-3.93	-4.37	-6.40	13.54	1242	-300.00
+122	Techno / Kick / Detroit Kick Round	Kick-0.wav	240	-8.17	2.84	-3.57	0.69	8965	-300.00
+122	Techno / Kick / Detroit Kick Round	Kick-1.wav	240	-8.14	2.85	-3.02	0.88	3035	-300.00
+123	Techno / Kick / Hard Kick Slam	Kick-0.wav	240	-3.56	-4.33	-6.02	11.96	469	-300.00
+123	Techno / Kick / Hard Kick Slam	Kick-1.wav	240	-3.56	-4.40	-6.40	15.18	1242	-300.00
+124	Techno / Kick / Dub Kick Long	Kick-0.wav	240	-0.81	5.33	-1.15	4.26	11098	-300.00
+124	Techno / Kick / Dub Kick Long	Kick-1.wav	240	-1.10	5.26	-0.94	5.22	3035	-300.00
+125	Techno / Snare / Clap / Peak Clap Snap	Snare-0.wav	240	-6.92	-1.58	-6.02	8.71	6668	-300.00
+125	Techno / Snare / Clap / Peak Clap Snap	Snare-1.wav	240	-7.18	0.79	-6.02	10.38	9445	-300.00
+126	Techno / Snare / Clap / Minimal Clap Tight	Snare-0.wav	240	-3.14	-1.48	-2.05	11.76	3551	-300.00
+126	Techno / Snare / Clap / Minimal Clap Tight	Snare-1.wav	240	-3.69	1.34	-2.05	8.61	5543	-300.00
+127	Techno / Snare / Clap / Detroit Clap Room	Snare-0.wav	240	-3.17	4.48	-1.49	1.35	1219	-300.00
+127	Techno / Snare / Clap / Detroit Clap Room	Snare-1.wav	240	-4.65	3.81	-1.39	3.30	961	-300.00
+128	Techno / Snare / Clap / Acid Clap Bite	Snare-0.wav	240	-5.01	-1.65	-6.02	11.62	10887	-300.00
+128	Techno / Snare / Clap / Acid Clap Bite	Snare-1.wav	240	-5.17	1.11	-6.02	12.16	9445	-300.00
+129	Techno / Snare / Clap / Hard Clap Slam	Snare-0.wav	240	-3.86	-1.46	-6.02	13.20	10887	-300.00
+129	Techno / Snare / Clap / Hard Clap Slam	Snare-1.wav	240	-3.80	1.48	-6.02	13.03	9445	-300.00
+130	Techno / Snare / Clap / Dub Snare Tail	Snare-0.wav	240	3.02	7.28	-0.34	4.28	1582	-300.00
+130	Techno / Snare / Clap / Dub Snare Tail	Snare-1.wav	240	1.78	6.30	-0.40	4.74	973	-300.00
+131	Techno / Hats / Cymbals / Peak Hat Drive	Hats-0.wav	240	-5.87	1.98	-6.02	7.42	7477	-300.00
+131	Techno / Hats / Cymbals / Peak Hat Drive	Hats-1.wav	240	-5.24	3.39	-6.02	10.96	9961	-300.00
+132	Techno / Hats / Cymbals / Hypnotic Hat Groove	Hats-0.wav	240	-8.33	1.07	-3.02	3.80	492	-300.00
+132	Techno / Hats / Cymbals / Hypnotic Hat Groove	Hats-1.wav	240	-7.96	2.69	-3.02	5.03	5578	-300.00
+133	Techno / Hats / Cymbals / Minimal Hat Tick	Hats-0.wav	240	-0.71	3.77	-0.64	6.21	551	-300.00
+133	Techno / Hats / Cymbals / Minimal Hat Tick	Hats-1.wav	240	-0.36	5.63	-0.64	5.05	5578	-300.00
+134	Techno / Hats / Cymbals / Acid Hat Short	Hats-0.wav	240	-3.87	0.49	-3.02	5.45	492	-300.00
+134	Techno / Hats / Cymbals / Acid Hat Short	Hats-1.wav	240	-6.98	2.55	-3.02	7.41	5578	-300.00
+135	Techno / Hats / Cymbals / Hard Ride Tame	Hats-0.wav	240	-10.56	-2.87	-8.02	1.84	316	-300.00
+135	Techno / Hats / Cymbals / Hard Ride Tame	Hats-1.wav	240	-12.85	-2.17	-8.02	2.81	5578	-300.00
+136	Techno / Percussion / Peak Perc Pop	Percussion-0.wav	240	-6.98	-0.36	-6.02	11.49	7910	-300.00
+136	Techno / Percussion / Peak Perc Pop	Percussion-1.wav	240	-6.35	2.34	-6.02	11.44	11754	-300.00
+137	Techno / Percussion / Hypnotic Perc Loop	Percussion-0.wav	240	-9.30	0.52	-3.02	3.78	668	-300.00
+137	Techno / Percussion / Hypnotic Perc Loop	Percussion-1.wav	240	-8.55	2.07	-3.06	3.25	5578	-300.00
+138	Techno / Percussion / Minimal Click Snap	Percussion-0.wav	240	-1.54	2.89	-0.12	8.04	10184	-300.00
+138	Techno / Percussion / Minimal Click Snap	Percussion-1.wav	240	0.87	5.47	-0.13	7.93	3516	-300.00
+139	Techno / Percussion / Detroit Conga Body	Percussion-0.wav	240	-6.43	3.28	-2.16	1.58	5438	-300.00
+139	Techno / Percussion / Detroit Conga Body	Percussion-1.wav	240	-8.39	2.68	-4.01	2.53	3949	-300.00
+140	Techno / Drum Bus / Peak Bus Punch	Drum_Bus-0.wav	240	-13.28	-1.11	-6.02	3.96	7020	-300.00
+140	Techno / Drum Bus / Peak Bus Punch	Drum_Bus-1.wav	240	-12.95	-1.16	-6.02	2.57	9422	-300.00
+141	Techno / Drum Bus / Hypnotic Bus Tight	Drum_Bus-0.wav	240	-6.84	-2.92	-4.02	4.59	926	-300.00
+141	Techno / Drum Bus / Hypnotic Bus Tight	Drum_Bus-1.wav	240	-6.85	-3.00	-4.02	3.23	4699	-300.00
+142	Techno / Drum Bus / Minimal Bus Snap	Drum_Bus-0.wav	240	-6.53	-2.44	-6.02	6.37	7020	-300.00
+142	Techno / Drum Bus / Minimal Bus Snap	Drum_Bus-1.wav	240	-6.34	-2.47	-6.02	4.74	9422	-300.00
+143	Techno / Drum Bus / Detroit Bus Warm	Drum_Bus-0.wav	240	-8.50	2.70	-3.53	0.88	2730	-300.00
+143	Techno / Drum Bus / Detroit Bus Warm	Drum_Bus-1.wav	240	-8.46	2.71	-4.67	1.26	1770	-300.00
+144	Techno / Drum Bus / Hard Bus Slam	Drum_Bus-0.wav	240	-5.15	-2.66	-6.02	6.84	10113	-300.00
+144	Techno / Drum Bus / Hard Bus Slam	Drum_Bus-1.wav	240	-5.00	-2.61	-6.02	6.44	9422	-300.00
+145	Techno / Drum Bus / Dub Bus Space	Drum_Bus-0.wav	240	-7.42	2.94	-3.19	1.50	2730	-300.00
+145	Techno / Drum Bus / Dub Bus Space	Drum_Bus-1.wav	240	-7.37	2.96	-4.34	1.83	3105	-300.00
+146	Techno / Drum Bus / Hard Bus Short	Drum_Bus-0.wav	240	-3.20	-3.63	-3.02	6.29	926	-300.00
+146	Techno / Drum Bus / Hard Bus Short	Drum_Bus-1.wav	240	-3.25	-3.79	-3.02	4.74	4699	-300.00
+147	Techno / 808 / Bass / Peak Bass Pluck	Bass-0.wav	240	-11.67	-0.96	-10.41	7.11	375	-300.00
+147	Techno / 808 / Bass / Peak Bass Pluck	Bass-1.wav	240	-14.86	-0.52	-6.02	2.82	434	-300.00
+148	Techno / 808 / Bass / Hypnotic Rumble Tight	Bass-0.wav	240	-10.99	-0.85	-11.09	3.72	152	-300.00
+148	Techno / 808 / Bass / Hypnotic Rumble Tight	Bass-1.wav	240	-13.73	-0.51	-6.02	0.62	375	-300.00
+149	Techno / 808 / Bass / Acid 303 Snap	Bass-0.wav	240	-10.85	-1.05	-10.41	7.34	375	-300.00
+149	Techno / 808 / Bass / Acid 303 Snap	Bass-1.wav	240	-13.76	-0.59	-6.02	2.75	422	-300.00
+150	Techno / 808 / Bass / Detroit Bass Bloom	Bass-0.wav	240	-14.49	0.83	-3.02	1.20	504	-300.00
+150	Techno / 808 / Bass / Detroit Bass Bloom	Bass-1.wav	240	-16.32	0.56	-5.84	1.30	164	-300.00
+151	Techno / 808 / Bass / Minimal Sub Soft	Bass-0.wav	240	-18.24	0.52	-4.02	0.99	469	-300.00
+151	Techno / 808 / Bass / Minimal Sub Soft	Bass-1.wav	240	-19.96	0.34	-6.02	1.72	234	-300.00
+152	Techno / Vocals / Peak Vocal Chop Snap	Lead_Vocal-0.wav	240	-15.27	-0.42	-6.02	1.70	2496	-300.00
+152	Techno / Vocals / Peak Vocal Chop Snap	Backing_Vocal-0.wav	240	-15.27	-0.42	-6.02	1.70	2496	-300.00
+153	Techno / Vocals / Hypnotic Whisper Dry	Lead_Vocal-0.wav	240	-14.10	-0.43	-6.02	1.65	2191	-300.00
+153	Techno / Vocals / Hypnotic Whisper Dry	Backing_Vocal-0.wav	240	-14.10	-0.43	-6.02	1.65	2191	-300.00
+154	Techno / Vocals / Detroit Soul Vocal Soft	Lead_Vocal-0.wav	240	-20.92	0.29	-4.57	1.63	750	-300.00
+154	Techno / Vocals / Detroit Soul Vocal Soft	Backing_Vocal-0.wav	240	-20.92	0.29	-4.57	1.63	750	-300.00
+155	Techno / Vocals / Dub Vocal Tail	Lead_Vocal-0.wav	240	-10.48	1.06	-2.05	4.18	750	-300.00
+155	Techno / Vocals / Dub Vocal Tail	Backing_Vocal-0.wav	240	-10.48	1.06	-2.05	4.18	750	-300.00
+156	Techno / Vocals / Hard Shout Punch	Lead_Vocal-0.wav	240	-15.64	-0.41	-6.02	1.65	2496	-300.00
+156	Techno / Vocals / Hard Shout Punch	Backing_Vocal-0.wav	240	-15.64	-0.41	-6.02	1.65	2496	-300.00
+157	Techno / Keys / Piano / Detroit Chord Stab	Keys-0.wav	240	-8.61	-1.98	-11.95	1.04	1137	-300.00
+157	Techno / Keys / Piano / Detroit Chord Stab	Keys-1.wav	240	-13.30	-0.60	-6.06	0.26	270	-300.00
+158	Techno / Keys / Piano / Dub Chord Tail	Keys-0.wav	240	-2.33	4.02	-3.33	5.40	3844	-300.00
+158	Techno / Keys / Piano / Dub Chord Tail	Keys-1.wav	240	-7.26	1.76	-0.55	3.04	1371	-300.00
+159	Techno / Keys / Piano / Peak Pad Swell	Keys-0.wav	240	-12.04	1.36	-7.06	2.23	3844	-300.00
+159	Techno / Keys / Piano / Peak Pad Swell	Keys-1.wav	240	-16.48	0.53	-3.02	0.47	656	-300.00
+160	Techno / Keys / Piano / Minimal Keys Pluck	Keys-0.wav	240	-7.54	-2.17	-9.08	1.08	1043	-300.00
+160	Techno / Keys / Piano / Minimal Keys Pluck	Keys-1.wav	240	-12.30	-0.64	-6.06	0.26	270	-300.00
+161	Techno / Samples / Melody / Acid Lead Snap	Samples-0.wav	240	-5.65	-3.07	-6.02	10.66	11309	-300.00
+161	Techno / Samples / Melody / Acid Lead Snap	Samples-1.wav	240	-10.49	-1.22	-6.02	3.16	914	-300.00
+162	Techno / Samples / Melody / Hypnotic Loop Tight	Samples-0.wav	240	-6.78	-3.02	-4.02	4.76	3293	-300.00
+162	Techno / Samples / Melody / Hypnotic Loop Tight	Samples-1.wav	240	-11.39	-1.07	-6.02	1.31	1828	-300.00
+163	Techno / Samples / Melody / Peak Synth Punch	Samples-0.wav	240	-9.86	-1.91	-6.02	8.49	11309	-300.00
+163	Techno / Samples / Melody / Peak Synth Punch	Samples-1.wav	240	-15.85	-0.69	-6.02	1.67	1512	-300.00
+164	Techno / Samples / Melody / Hard Noise Short	Samples-0.wav	240	-3.02	-3.86	-3.02	6.70	3293	-300.00
+164	Techno / Samples / Melody / Hard Noise Short	Samples-1.wav	240	-7.60	-1.39	-6.02	1.75	1828	-300.00
+165	Techno / Master / Peak Club Punch	Master-0.wav	240	-19.75	-0.65	-6.02	2.80	11309	-300.00
+165	Techno / Master / Peak Club Punch	Mix_Bus-0.wav	240	-19.75	-0.65	-6.02	2.80	11309	-300.00
+166	Techno / Master / Hypnotic Master Tight	Master-0.wav	240	-20.43	-0.63	-5.51	0.93	3293	-300.00
+166	Techno / Master / Hypnotic Master Tight	Mix_Bus-0.wav	240	-20.43	-0.63	-5.51	0.93	3293	-300.00
+167	Techno / Master / Detroit Master Warm	Master-0.wav	240	-18.63	0.89	-4.97	0.49	949	-300.00
+167	Techno / Master / Detroit Master Warm	Mix_Bus-0.wav	240	-18.63	0.89	-4.97	0.49	949	-300.00
+168	Techno / Master / Hard Master Slam	Master-0.wav	240	-12.78	-1.48	-6.02	6.20	11309	-300.00
+168	Techno / Master / Hard Master Slam	Mix_Bus-0.wav	240	-12.78	-1.48	-6.02	6.20	11309	-300.00
+169	DnB / Kick / Modern Kick Punch	Kick-0.wav	240	-4.81	-3.96	-6.02	11.38	469	-300.00
+169	DnB / Kick / Modern Kick Punch	Kick-1.wav	240	-4.83	-4.05	-6.40	12.69	1254	-300.00
+170	DnB / Kick / Roller Kick Tight	Kick-0.wav	240	-4.94	-1.79	-2.05	5.09	469	-300.00
+170	DnB / Kick / Roller Kick Tight	Kick-1.wav	240	-5.00	-1.92	-2.41	8.46	8871	-300.00
+171	DnB / Kick / Liquid Kick Soft	Kick-0.wav	240	-11.68	1.42	-4.57	2.89	8965	-300.00
+171	DnB / Kick / Liquid Kick Soft	Kick-1.wav	240	-11.78	1.44	-4.02	4.43	3035	-300.00
+172	DnB / Kick / Neuro Kick Slam	Kick-0.wav	240	-3.31	-4.23	-6.02	12.16	469	-300.00
+172	DnB / Kick / Neuro Kick Slam	Kick-1.wav	240	-3.33	-4.26	-6.07	15.15	1242	-300.00
+173	DnB / Kick / Jump-Up Kick Knock	Kick-0.wav	240	-6.93	0.53	-0.12	8.44	10535	-300.00
+173	DnB / Kick / Jump-Up Kick Knock	Kick-1.wav	240	-7.33	0.24	-0.17	7.79	7324	-300.00
+174	DnB / Kick / Break Kick Body	Kick-0.wav	240	-8.19	2.84	-3.57	0.72	8977	-300.00
+174	DnB / Kick / Break Kick Body	Kick-1.wav	240	-8.16	2.85	-3.02	0.88	3035	-300.00
+175	DnB / Snare / Clap / Modern Snare Crack	Snare-0.wav	240	-5.20	-1.26	-6.02	12.72	10887	-300.00
+175	DnB / Snare / Clap / Modern Snare Crack	Snare-1.wav	240	-5.12	1.32	-6.02	12.34	9445	-300.00
+176	DnB / Snare / Clap / Roller Snare Tight	Snare-0.wav	240	-3.48	0.06	-1.22	11.86	3551	-300.00
+176	DnB / Snare / Clap / Roller Snare Tight	Snare-1.wav	240	-2.93	2.65	-1.22	8.20	3680	-300.00
+177	DnB / Snare / Clap / Liquid Snare Air	Snare-0.wav	240	-8.43	2.76	-3.38	0.58	762	-300.00
+177	DnB / Snare / Clap / Liquid Snare Air	Snare-1.wav	240	-9.37	2.50	-3.26	0.99	973	-300.00
+178	DnB / Snare / Clap / Neuro Snare Slam	Snare-0.wav	240	-4.06	-1.06	-6.02	12.77	10887	-300.00
+178	DnB / Snare / Clap / Neuro Snare Slam	Snare-1.wav	240	-3.74	1.68	-6.02	13.04	9445	-300.00
+179	DnB / Snare / Clap / Jump-Up Snare Smack	Snare-0.wav	240	-6.28	-1.07	-6.02	11.77	10887	-300.00
+179	DnB / Snare / Clap / Jump-Up Snare Smack	Snare-1.wav	240	-5.81	1.35	-6.02	12.03	9445	-300.00
+180	DnB / Snare / Clap / Break Ghost Lift	Snare-0.wav	240	-14.00	0.97	-3.02	2.80	3551	-300.00
+180	DnB / Snare / Clap / Break Ghost Lift	Snare-1.wav	240	-10.76	1.80	-3.02	2.58	10758	-300.00
+181	DnB / Hats / Cymbals / Modern Shuffle Crisp	Hats-0.wav	240	-5.35	2.16	-6.02	6.95	7477	-300.00
+181	DnB / Hats / Cymbals / Modern Shuffle Crisp	Hats-1.wav	240	-5.07	3.47	-6.02	10.20	9961	-300.00
+182	DnB / Hats / Cymbals / Roller Hat Short	Hats-0.wav	240	-4.24	0.74	-3.02	5.53	551	-300.00
+182	DnB / Hats / Cymbals / Roller Hat Short	Hats-1.wav	240	-7.17	2.67	-3.02	4.32	5578	-300.00
+183	DnB / Hats / Cymbals / Liquid Ride Wash	Hats-0.wav	240	-11.12	1.65	-4.65	2.59	3281	-300.00
+183	DnB / Hats / Cymbals / Liquid Ride Wash	Hats-1.wav	240	-18.27	0.40	-6.02	6.31	8449	-300.00
+184	DnB / Hats / Cymbals / Neuro Hat Bite	Hats-0.wav	240	-1.89	3.63	-6.02	10.89	7477	-300.00
+184	DnB / Hats / Cymbals / Neuro Hat Bite	Hats-1.wav	240	-0.80	5.15	-6.02	11.68	5578	-300.00
+185	DnB / Hats / Cymbals / Break Cymbal Tame	Hats-0.wav	240	-9.70	-3.40	-9.02	0.74	492	-300.00
+185	DnB / Hats / Cymbals / Break Cymbal Tame	Hats-1.wav	240	-10.51	-3.06	-9.02	0.91	9961	-300.00
+186	DnB / Percussion / Modern Perc Pop	Percussion-0.wav	240	-6.50	-0.20	-6.02	11.25	7910	-300.00
+186	DnB / Percussion / Modern Perc Pop	Percussion-1.wav	240	-5.94	2.54	-6.02	11.32	11754	-300.00
+187	DnB / Percussion / Liquid Shaker Soft	Percussion-0.wav	240	-13.62	-0.31	-5.21	2.73	7887	-300.00
+187	DnB / Percussion / Liquid Shaker Soft	Percussion-1.wav	240	-11.79	-1.73	-7.96	4.63	3949	-300.00
+188	DnB / Percussion / Neuro Perc Smack	Percussion-0.wav	240	-4.21	0.24	-6.02	13.26	7910	-300.00
+188	DnB / Percussion / Neuro Perc Smack	Percussion-1.wav	240	-3.35	3.33	-6.02	12.69	11754	-300.00
+189	DnB / Percussion / Break Perc Short	Percussion-0.wav	240	-3.54	-0.54	-3.02	6.52	668	-300.00
+189	DnB / Percussion / Break Perc Short	Percussion-1.wav	240	-5.82	1.92	-3.36	7.19	5309	-300.00
+190	DnB / Drum Bus / Modern Bus Punch	Drum_Bus-0.wav	240	-10.61	-1.53	-6.02	4.92	10113	-300.00
+190	DnB / Drum Bus / Modern Bus Punch	Drum_Bus-1.wav	240	-10.40	-1.57	-6.02	3.73	9422	-300.00
+191	DnB / Drum Bus / Roller Bus Tight	Drum_Bus-0.wav	240	-6.51	-2.00	-3.02	4.53	539	-300.00
+191	DnB / Drum Bus / Roller Bus Tight	Drum_Bus-1.wav	240	-6.58	-2.00	-3.02	3.68	5660	-300.00
+192	DnB / Drum Bus / Liquid Bus Soft	Drum_Bus-0.wav	240	-12.23	1.44	-4.55	1.57	2730	-300.00
+192	DnB / Drum Bus / Liquid Bus Soft	Drum_Bus-1.wav	240	-12.27	1.46	-5.68	2.39	1781	-300.00
+193	DnB / Drum Bus / Neuro Bus Slam	Drum_Bus-0.wav	240	-5.18	-2.45	-6.02	6.92	10113	-300.00
+193	DnB / Drum Bus / Neuro Bus Slam	Drum_Bus-1.wav	240	-5.04	-2.45	-6.02	6.51	9422	-300.00
+194	DnB / Drum Bus / Amen Break Snap	Drum_Bus-0.wav	240	-8.30	0.14	-0.64	3.99	410	-300.00
+194	DnB / Drum Bus / Amen Break Snap	Drum_Bus-1.wav	240	-8.70	-0.06	-0.64	4.50	9129	-300.00
+195	DnB / Drum Bus / Break Room Kill	Drum_Bus-0.wav	240	-4.23	-4.06	-4.02	5.53	926	-300.00
+195	DnB / Drum Bus / Break Room Kill	Drum_Bus-1.wav	240	-4.23	-4.17	-4.02	4.20	5660	-300.00
+196	DnB / Drum Bus / Jump-Up Bus Knock	Drum_Bus-0.wav	240	-7.61	-1.80	-6.02	6.44	10113	-300.00
+196	DnB / Drum Bus / Jump-Up Bus Knock	Drum_Bus-1.wav	240	-7.32	-1.85	-6.02	5.69	9422	-300.00
+197	DnB / 808 / Bass / Modern Reese Bite	Bass-0.wav	240	-12.47	-0.91	-10.41	5.84	375	-300.00
+197	DnB / 808 / Bass / Modern Reese Bite	Bass-1.wav	240	-15.74	-0.49	-6.02	2.39	434	-300.00
+198	DnB / 808 / Bass / Roller Sub Tight	Bass-0.wav	240	-10.46	-0.96	-11.27	4.47	152	-300.00
+198	DnB / 808 / Bass / Roller Sub Tight	Bass-1.wav	240	-13.22	-0.57	-6.02	0.92	234	-300.00
+199	DnB / 808 / Bass / Liquid Bass Bloom	Bass-0.wav	240	-14.19	0.88	-3.02	1.36	469	-300.00
+199	DnB / 808 / Bass / Liquid Bass Bloom	Bass-1.wav	240	-16.00	0.59	-5.84	1.64	234	-300.00
+200	DnB / 808 / Bass / Neuro Bass Snap	Bass-0.wav	240	-9.91	-1.18	-10.41	8.42	328	-300.00
+200	DnB / 808 / Bass / Neuro Bass Snap	Bass-1.wav	240	-12.64	-0.67	-6.02	2.82	480	-300.00
+201	DnB / 808 / Bass / Jump-Up Wobble Punch	Bass-0.wav	240	-10.13	-1.13	-10.41	8.66	328	-300.00
+201	DnB / 808 / Bass / Jump-Up Wobble Punch	Bass-1.wav	240	-12.95	-0.63	-6.02	3.01	480	-300.00
+202	DnB / Vocals / Modern MC Articulate	Lead_Vocal-0.wav	240	-15.11	-0.44	-6.02	1.77	2496	-300.00
+202	DnB / Vocals / Modern MC Articulate	Backing_Vocal-0.wav	240	-15.11	-0.44	-6.02	1.77	2496	-300.00
+203	DnB / Vocals / Liquid Vocal Soft	Lead_Vocal-0.wav	240	-20.82	0.30	-4.57	1.67	750	-300.00
+203	DnB / Vocals / Liquid Vocal Soft	Backing_Vocal-0.wav	240	-20.82	0.30	-4.57	1.67	750	-300.00
+204	DnB / Vocals / Roller Vocal Dry	Lead_Vocal-0.wav	240	-13.70	-0.46	-6.02	1.77	2496	-300.00
+204	DnB / Vocals / Roller Vocal Dry	Backing_Vocal-0.wav	240	-13.70	-0.46	-6.02	1.77	2496	-300.00
+205	DnB / Vocals / Jump-Up MC Punch	Lead_Vocal-0.wav	240	-13.67	-0.51	-6.02	2.08	2496	-300.00
+205	DnB / Vocals / Jump-Up MC Punch	Backing_Vocal-0.wav	240	-13.67	-0.51	-6.02	2.08	2496	-300.00
+206	DnB / Vocals / Liquid Backing Air	Lead_Vocal-0.wav	240	-17.27	0.46	-3.92	2.25	1090	-300.00
+206	DnB / Vocals / Liquid Backing Air	Backing_Vocal-0.wav	240	-17.27	0.46	-3.92	2.25	1090	-300.00
+207	DnB / Keys / Piano / Liquid Rhodes Bloom	Keys-0.wav	240	-8.50	2.12	-5.80	2.87	3844	-300.00
+207	DnB / Keys / Piano / Liquid Rhodes Bloom	Keys-1.wav	240	-13.05	0.86	-2.05	0.71	656	-300.00
+208	DnB / Keys / Piano / Liquid Piano Attack	Keys-0.wav	240	-28.76	0.03	-9.00	0.08	820	-300.00
+208	DnB / Keys / Piano / Liquid Piano Attack	Keys-1.wav	240	-32.82	0.01	-6.02	0.00	949	-300.00
+209	DnB / Keys / Piano / Modern Stab Tight	Keys-0.wav	240	-7.34	-2.27	-8.53	1.20	1043	-300.00
+209	DnB / Keys / Piano / Modern Stab Tight	Keys-1.wav	240	-12.07	-0.67	-6.06	0.26	270	-300.00
+210	DnB / Keys / Piano / Roller Pad Swell	Keys-0.wav	240	-11.70	1.45	-6.80	2.18	3844	-300.00
+210	DnB / Keys / Piano / Roller Pad Swell	Keys-1.wav	240	-16.20	0.56	-3.02	0.49	656	-300.00
+211	DnB / Samples / Melody / Liquid Strings Swell	Samples-0.wav	240	-5.00	3.22	-2.05	2.89	7020	-300.00
+211	DnB / Samples / Melody / Liquid Strings Swell	Samples-1.wav	240	-10.38	1.45	-3.42	2.19	4312	-300.00
+212	DnB / Samples / Melody / Neuro Synth Snap	Samples-0.wav	240	-5.04	-3.21	-6.02	11.07	11309	-300.00
+212	DnB / Samples / Melody / Neuro Synth Snap	Samples-1.wav	240	-9.44	-1.38	-6.02	2.68	914	-300.00
+213	DnB / Samples / Melody / Break Loop Clarity	Samples-0.wav	240	-7.16	-2.81	-6.02	9.62	11309	-300.00
+213	DnB / Samples / Melody / Break Loop Clarity	Samples-1.wav	240	-12.04	-1.06	-6.02	1.95	1512	-300.00
+214	DnB / Samples / Melody / Jump-Up Hoover Punch	Samples-0.wav	240	-7.35	-2.47	-6.02	10.07	11309	-300.00
+214	DnB / Samples / Melody / Jump-Up Hoover Punch	Samples-1.wav	240	-12.27	-1.05	-6.02	2.17	914	-300.00
+215	DnB / Master / Modern Master Punch	Master-0.wav	240	-19.82	-0.62	-6.02	2.92	11309	-300.00
+215	DnB / Master / Modern Master Punch	Mix_Bus-0.wav	240	-19.82	-0.62	-6.02	2.92	11309	-300.00
+216	DnB / Master / Liquid Master Warm	Master-0.wav	240	-18.68	0.88	-4.97	0.44	949	-300.00
+216	DnB / Master / Liquid Master Warm	Mix_Bus-0.wav	240	-18.68	0.88	-4.97	0.44	949	-300.00
+217	DnB / Master / Neuro Master Slam	Master-0.wav	240	-12.83	-1.42	-6.02	6.37	11309	-300.00
+217	DnB / Master / Neuro Master Slam	Mix_Bus-0.wav	240	-12.83	-1.42	-6.02	6.37	11309	-300.00
+218	DnB / Master / Roller Master Tight	Master-0.wav	240	-20.46	-0.61	-5.51	0.91	3293	-300.00
+218	DnB / Master / Roller Master Tight	Mix_Bus-0.wav	240	-20.46	-0.61	-5.51	0.91	3293	-300.00

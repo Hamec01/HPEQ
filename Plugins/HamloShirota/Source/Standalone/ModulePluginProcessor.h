@@ -57,6 +57,9 @@ public:
     struct ModernReading {double correlation,guardDb,azimuth;};
     ModernReading modernReading() const noexcept {return {modernCorrelation.load(),modernGuard.load(),modernPosition.load()};}
     bool presetModified() const noexcept;
+    // owner 2026-11-30: a new instance (no project state, no program chosen) opens SIMPLE on the modern engine;
+    // projects keep their saved engine. Called by the editor; true when it switched.
+    bool startModernIfFresh();
 
 private:
     dsp::FxSlotParams currentSlot(bool active) const noexcept;
@@ -72,6 +75,7 @@ private:
     std::array<std::atomic<float>*,dsp::v2::kControlCount> modernRaw{};
     std::array<std::atomic<float>,12+dsp::v2::kControlCount> programAnchor{};
     std::atomic<bool> loadedModified{false};
+    std::atomic<bool> freshInstance{false};
     void captureProgramAnchor() noexcept;
     dsp::v2::Controls modernControls() const noexcept;
     juce::AudioBuffer<float> modernBuffer;

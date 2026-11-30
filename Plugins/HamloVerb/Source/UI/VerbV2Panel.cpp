@@ -13,7 +13,7 @@ namespace
 {
 constexpr int stageWidth = 1180, stageHeight = 940;
 const juce::Colour ink { 0xffe6d8a6 }, muted { 0xffaaa487 }, green { 0xff6dff9a };
-enum Page { Always = -1, Main = 0, Equalizers = 1, Texture = 2, Effects = 3 };
+enum Page { Always = -1, Main = 0, Equalizers = 1, Texture = 2, Effects = 3, Simple = 4 };
 
 juce::String helpFor(const juce::String& id)
 {
@@ -211,11 +211,11 @@ struct VerbV2Panel::Impl
     std::array<juce::TextButton, 6> materials;
     std::array<juce::TextButton, 3> sections;
     std::array<std::array<juce::TextButton, 6>, 2> bands;
-    juce::TextButton main { "MAIN" }, advanced { "ADVANCED" }, loadStart { "LOAD START" }, mixLock { "MIX LOCK" };
+    juce::TextButton main { "MAIN" }, advanced { "ADVANCED" }, loadStart { "LOAD START" }, mixLock { "MIX LOCK" }, simpleTab { "SIMPLE" };
     juce::Label help, character, status;
     EqGraph decayGraph, postGraph;
     juce::Image background;
-    int page = Main;
+    int page = Simple; // owner 2026-11-30: SIMPLE first, ADVANCED keeps every control
     std::array<int, 2> selectedBand { 0, 0 };
     std::array<std::atomic<float>, standalone::VerbParameterCount> graphValues {};
     std::vector<std::atomic<float>*> graphPointers;
@@ -240,7 +240,7 @@ struct VerbV2Panel::Impl
             label->setInterceptsMouseClicks(false, false);
         }
         help.setBounds(56, 865, 1068, 48);
-        help.setText("Choose a material to browse. LOAD START changes the sound. Hover over a control for help.", juce::dontSendNotification);
+        help.setText("Click the preset screen for the library. Hover over a control for help.", juce::dontSendNotification);
         character.setBounds(56, 255, 1068, 30);
         status.setBounds(854, 113, 270, 26);
         static const char* materialNames[] { "ALL", "VOCAL", "DRUMS", "SAMPLES / KEYS", "SYNTH", "ATMOSPHERE / FX" };
@@ -262,12 +262,13 @@ struct VerbV2Panel::Impl
             auto& b = engines[static_cast<size_t>(i)]; stage.addAndMakeVisible(b); b.setButtonText(engineNames[i]); b.setBounds(56 + i * 154, 211, 144, 36);
             b.setTooltip(helpFor("engine")); b.onClick = [this, i] { immediate("engine", i); };
         }
-        stage.addAndMakeVisible(main); main.setBounds(56, 300, 128, 30); main.onClick = [this] { page = Main; updateVisibility(); };
-        stage.addAndMakeVisible(advanced); advanced.setBounds(196, 300, 150, 30); advanced.onClick = [this] { page = Equalizers; updateVisibility(); };
+        stage.addAndMakeVisible(simpleTab); simpleTab.setBounds(56, 300, 128, 30); simpleTab.onClick = [this] { page = Simple; updateVisibility(); };
+        stage.addAndMakeVisible(advanced); advanced.setBounds(196, 300, 150, 30); advanced.onClick = [this] { page = Main; updateVisibility(); };
+        stage.addAndMakeVisible(main); main.setBounds(486, 300, 128, 30); main.onClick = [this] { page = Main; updateVisibility(); };
         const char* sectionNames[] { "EQ", "TEXTURE", "EFFECTS" };
         for (int i = 0; i < 3; ++i)
         {
-            auto& b = sections[static_cast<size_t>(i)]; stage.addAndMakeVisible(b); b.setButtonText(sectionNames[i]); b.setBounds(578 + i * 184, 300, 174, 30);
+            auto& b = sections[static_cast<size_t>(i)]; stage.addAndMakeVisible(b); b.setButtonText(sectionNames[i]); b.setBounds(626 + i * 168, 300, 160, 30);
             b.onClick = [this, i] { page = i + 1; updateVisibility(); };
         }
         addChoice("routing", "ROUTING", Always, { 856, 47, 144, 30 });
@@ -276,6 +277,12 @@ struct VerbV2Panel::Impl
         mixLock.onClick = [this] { if (owner.onMixLock) owner.onMixLock(!mixLock.getToggleState()); };
         addToggle("keepDry", "KEEP DRY", Always, { 996, 84, 128, 26 });
 
+        const char* simpleIds[] { "decaySeconds", "predelayMs", "size", "width", "highCutHz", "mix" };
+        const char* simpleLabels[] { "DECAY", "PREDELAY", "SIZE", "WIDTH", "TONE", "MIX" };
+        for (int i = 0; i < 6; ++i) addKnob(simpleIds[i], simpleLabels[i], Simple, { 56 + i * 180, 362, 168, 196 });
+        addKnob("duck", "DUCK", Simple, { 236, 600, 168, 150 });
+        addKnob("wetDb", "WET LEVEL", Simple, { 776, 600, 168, 150 });
+        addChoice("predelaySync", "PREDELAY SYNC", Simple, { 470, 660, 240, 32 });
         const char* mainIds[] { "decaySeconds", "predelayMs", "size", "distance", "width", "mix", "duck", "earlyDb", "lateDb", "outputDb", "attack", "wetDb" };
         const char* mainLabels[] { "DECAY", "PREDELAY", "SIZE", "DISTANCE", "WIDTH", "MIX", "DUCK", "EARLY", "TAIL", "OUTPUT", "BUILD", "WET LEVEL" };
         for (int i = 0; i < 12; ++i) addKnob(mainIds[i], mainLabels[i], Main, { 56 + (i % 6) * 180, 354 + (i / 6) * 166, 168, 144 });
@@ -383,8 +390,12 @@ struct VerbV2Panel::Impl
     }
     void updateVisibility()
     {
-        main.setToggleState(page == Main, juce::dontSendNotification); advanced.setToggleState(page != Main, juce::dontSendNotification);
-        for (int i = 0; i < 3; ++i) { sections[static_cast<size_t>(i)].setVisible(page != Main); sections[static_cast<size_t>(i)].setToggleState(page == i + 1, juce::dontSendNotification); }
+        simpleTab.setToggleState(page == Simple, juce::dontSendNotification); advanced.setToggleState(page != Simple, juce::dontSendNotification);
+        main.setVisible(page != Simple); main.setToggleState(page == Main, juce::dontSendNotification);
+        for (int i = 0; i < 3; ++i) { sections[static_cast<size_t>(i)].setVisible(page != Simple); sections[static_cast<size_t>(i)].setToggleState(page == i + 1, juce::dontSendNotification); }
+        // material filters / LOAD START browse the library: ADVANCED only (the preset library has the same filters)
+        for (auto& b : materials) b.setVisible(page != Simple);
+        loadStart.setVisible(page != Simple);
         for (auto& c : controls)
         {
             const bool visible = (c.page == Always || c.page == page) && bandVisible(c.id);
@@ -425,6 +436,8 @@ struct VerbV2Panel::Impl
         }
         updating = false;
         for (int i = 0; i < 7; ++i) engines[static_cast<size_t>(i)].setToggleState(engine == i, juce::dontSendNotification);
+        engines[0].setVisible(legacy); // LEGACY: only an old project on the original engine
+        for (int i = 1; i < 7; ++i) engines[static_cast<size_t>(i)].setBounds(legacy ? 56 + i * 154 : 56 + (i - 1) * 180, 211, legacy ? 144 : 168, 36);
         static const char* descriptions[] {
             "LEGACY  /  Original sound and project recall. Classic retains its 250 ms / 20 s limits.",
             "CLEAN  /  Clear spatial field. Natural separation, controlled reflections and an open tail.",
@@ -451,9 +464,9 @@ void VerbV2Panel::refresh(bool locked, float outputDb, float duckDb)
     const auto key = helpKeyAt(mouse.toFloat());
     if (key.isNotEmpty()) impl->help.setText(helpFor(key), juce::dontSendNotification);
 }
-void VerbV2Panel::showAdvanced(bool advanced) { impl->page = advanced ? Equalizers : Main; impl->updateVisibility(); }
-bool VerbV2Panel::isAdvanced() const noexcept { return impl->page != Main; }
-void VerbV2Panel::showAdvancedSection(int section) { impl->page = juce::jlimit(1, 3, section + 1); impl->updateVisibility(); }
+void VerbV2Panel::showAdvanced(bool advanced) { impl->page = advanced ? Equalizers : Simple; impl->updateVisibility(); }
+bool VerbV2Panel::isAdvanced() const noexcept { return impl->page != Simple; }
+void VerbV2Panel::showAdvancedSection(int section) { impl->page = juce::jlimit(0, 3, section + 1); impl->updateVisibility(); } // -1 = MAIN
 void VerbV2Panel::selectMaterial(const juce::String& material)
 {
     impl->material = material;
@@ -480,6 +493,8 @@ void VerbV2Panel::paint(juce::Graphics& g)
     g.addTransform(juce::AffineTransform::scale(bounds.getWidth() / stageWidth).translated(bounds.getX(), bounds.getY()));
     g.setColour(ink.withAlpha(0.18f)); g.drawHorizontalLine(340, 56.0f, 1124.0f); g.drawHorizontalLine(858, 56.0f, 1124.0f);
     g.setFont(steel::monoFont(13.0f)); g.setColour(muted);
+    if (impl->page == Simple)
+        g.drawFittedText("CHARACTER  >  DECAY / SIZE  >  TONE  >  MIX\nTONE cuts the reverb's top end. ADVANCED opens every control of the same sound.", { 56, 785, 1068, 56 }, juce::Justification::centred, 2);
     if (impl->page == Main)
         g.drawFittedText("SOURCE  >  SPACE & CHARACTER  >  TIME SHAPE + SHIMMER  >  TONE  >  OUTPUT\nAdvanced opens decay/post EQ, texture and effect details. Material filters never change the sound.", { 56, 785, 1068, 56 }, juce::Justification::centred, 2);
     if (impl->page == Texture)

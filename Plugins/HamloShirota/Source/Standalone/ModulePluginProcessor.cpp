@@ -33,6 +33,17 @@ ModulePluginProcessor::ModulePluginProcessor(ModuleKind moduleKind)
     const auto& additions=v2Parameters();if(additions.size()!=modernRaw.size())throw std::runtime_error("S4 control layout mismatch");
     for(size_t i=0;i<modernRaw.size();++i)modernRaw[i]=parameters.getRawParameterValue(additions[i].id);
     captureProgramAnchor();
+    freshInstance.store(true);
+}
+
+bool ModulePluginProcessor::startModernIfFresh()
+{
+    if(!freshInstance.exchange(false)||juce::roundToInt(parameterValue("v2Mode"))!=0)
+        return false;
+    setParameterValue("v2Mode",1);
+    setParameterValue("v2Page",0);
+    captureProgramAnchor();
+    return true;
 }
 
 void ModulePluginProcessor::prepareToPlay(double sampleRate, int expectedBlockSize)
@@ -191,6 +202,7 @@ void ModulePluginProcessor::getStateInformation(juce::MemoryBlock& destination)
 
 void ModulePluginProcessor::setStateInformation(const void* data, int size)
 {
+    freshInstance.store(false);
     if (auto xml = getXmlFromBinary(data, size))
         if (xml->hasTagName(parameters.state.getType().toString()))
         {
@@ -240,6 +252,7 @@ const juce::String ModulePluginProcessor::getProgramName(int index)
 
 void ModulePluginProcessor::setCurrentProgram(int index)
 {
+    freshInstance.store(false);
     const auto& list = presets::factoryModulePresets(getSpec().type);
     currentProgram = juce::jlimit(0, getNumPrograms()-1, index);
     for (const auto& spec : getSpec().parameters)

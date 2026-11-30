@@ -61,6 +61,7 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
             installPanel(std::move(p));
     }
 
+    processor.startModernIfFresh();
     {auto original=std::move(panel);removeChildComponent(original.get());auto wrapped=std::make_unique<ui::ShirotaV2Panel>(processor,std::move(original));auto* p=wrapped.get();auto oldRefresh=std::move(refreshPanel);refreshPanel=[p,oldRefresh]{if(oldRefresh)oldRefresh();p->refresh();};panel=std::move(wrapped);addAndMakeVisible(*panel);}
     // Hamlo line: shared preset screen remains unchanged and top-left.
     presets = std::make_unique<ui::PresetScreen>();

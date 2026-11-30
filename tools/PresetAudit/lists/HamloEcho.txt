@@ -1,0 +1,208 @@
+0	Default
+1	Slapback
+2	Quarter Tape
+3	Dotted Eighth
+4	Ping-Pong 1/8
+5	BBD Chorus Echo
+6	Lo-Fi Dub
+7	Vocal Throw (ducked)
+8	BB Close Slap
+9	BB Soft Double
+10	BB Whisper Sides
+11	BB Dotted Throw
+12	BB Answer Across
+13	BB Low Answer
+14	BB Fifth Halo
+15	BB Reverse Breath
+16	BB Descending Words
+17	BB Curtain Behind
+18	BB Rim Room
+19	BB Snare Plate
+20	BB Hat Ticks
+21	BB Triplet Percussion
+22	BB Clap Back
+23	BB Stutter Snare
+24	BB Reverse Crash
+25	BB Low Tom Orbit
+26	BB Metal Ping
+27	BB Half Time Break
+28	BB Filtered Drum Dub
+29	BB Ghost March
+30	BB Dust Keys
+31	BB Chord Answers
+32	BB Low Keys
+33	BB Broken Memory
+34	BB Reverse Chords
+35	BB Taped Sample
+36	BB Prism Chords
+37	BB Fifth Mosaic
+38	BB Vanishing Phrase
+39	BB Descending Memory
+40	BB Arp Echo
+41	BB Fifth Steps
+42	BB Octave Rain
+43	BB Low Orbit
+44	BB Acid Rattle
+45	BB Spectral Weave
+46	BB Reverse Lead
+47	BB Climbing Loop
+48	BB Room Into Mist
+49	BB Reverse Horizon
+50	BB Shattered Cloud
+51	BB Falling Sky
+52	BB Rising Sparks
+53	BB Stopped World
+54	BB Empty Rooms
+55	BB Backward Dust
+56	BB Split Distance
+57	BB Endless Geometry
+58	Trap Close Slap
+59	Trap Soft Double
+60	Trap Whisper Sides
+61	Trap Dotted Throw
+62	Trap Answer Across
+63	Trap Low Answer
+64	Trap Fifth Halo
+65	Trap Reverse Breath
+66	Trap Descending Words
+67	Trap Curtain Behind
+68	Trap Rim Room
+69	Trap Snare Plate
+70	Trap Hat Ticks
+71	Trap Triplet Percussion
+72	Trap Clap Back
+73	Trap Stutter Snare
+74	Trap Reverse Crash
+75	Trap Low Tom Orbit
+76	Trap Metal Ping
+77	Trap Half Time Break
+78	Trap Filtered Drum Dub
+79	Trap Ghost March
+80	Trap Dust Keys
+81	Trap Chord Answers
+82	Trap Low Keys
+83	Trap Broken Memory
+84	Trap Reverse Chords
+85	Trap Taped Sample
+86	Trap Prism Chords
+87	Trap Fifth Mosaic
+88	Trap Vanishing Phrase
+89	Trap Descending Memory
+90	Trap Arp Echo
+91	Trap Fifth Steps
+92	Trap Octave Rain
+93	Trap Low Orbit
+94	Trap Acid Rattle
+95	Trap Spectral Weave
+96	Trap Reverse Lead
+97	Trap Climbing Loop
+98	Trap Room Into Mist
+99	Trap Reverse Horizon
+100	Trap Shattered Cloud
+101	Trap Falling Sky
+102	Trap Rising Sparks
+103	Trap Stopped World
+104	Trap Empty Rooms
+105	Trap Backward Dust
+106	Trap Split Distance
+107	Trap Endless Geometry
+108	Techno Close Slap
+109	Techno Soft Double
+110	Techno Whisper Sides
+111	Techno Dotted Throw
+112	Techno Answer Across
+113	Techno Low Answer
+114	Techno Fifth Halo
+115	Techno Reverse Breath
+116	Techno Descending Words
+117	Techno Curtain Behind
+118	Techno Rim Room
+119	Techno Snare Plate
+120	Techno Hat Ticks
+121	Techno Triplet Percussion
+122	Techno Clap Back
+123	Techno Stutter Snare
+124	Techno Reverse Crash
+125	Techno Low Tom Orbit
+126	Techno Metal Ping
+127	Techno Half Time Break
+128	Techno Filtered Drum Dub
+129	Techno Ghost March
+130	Techno Dust Keys
+131	Techno Chord Answers
+132	Techno Low Keys
+133	Techno Broken Memory
+134	Techno Reverse Chords
+135	Techno Taped Sample
+136	Techno Prism Chords
+137	Techno Fifth Mosaic
+138	Techno Vanishing Phrase
+139	Techno Descending Memory
+140	Techno Arp Echo
+141	Techno Fifth Steps
+142	Techno Octave Rain
+143	Techno Low Orbit
+144	Techno Acid Rattle
+145	Techno Spectral Weave
+146	Techno Reverse Lead
+147	Techno Climbing Loop
+148	Techno Room Into Mist
+149	Techno Reverse Horizon
+150	Techno Shattered Cloud
+151	Techno Falling Sky
+152	Techno Rising Sparks
+153	Techno Stopped World
+154	Techno Empty Rooms
+155	Techno Backward Dust
+156	Techno Split Distance
+157	Techno Endless Geometry
+158	DnB Close Slap
+159	DnB Soft Double
+160	DnB Whisper Sides
+161	DnB Dotted Throw
+162	DnB Answer Across
+163	DnB Low Answer
+164	DnB Fifth Halo
+165	DnB Reverse Breath
+166	DnB Descending Words
+167	DnB Curtain Behind
+168	DnB Rim Room
+169	DnB Snare Plate
+170	DnB Hat Ticks
+171	DnB Triplet Percussion
+172	DnB Clap Back
+173	DnB Stutter Snare
+174	DnB Reverse Crash
+175	DnB Low Tom Orbit
+176	DnB Metal Ping
+177	DnB Half Time Break
+178	DnB Filtered Drum Dub
+179	DnB Ghost March
+180	DnB Dust Keys
+181	DnB Chord Answers
+182	DnB Low Keys
+183	DnB Broken Memory
+184	DnB Reverse Chords
+185	DnB Taped Sample
+186	DnB Prism Chords
+187	DnB Fifth Mosaic
+188	DnB Vanishing Phrase
+189	DnB Descending Memory
+190	DnB Arp Echo
+191	DnB Fifth Steps
+192	DnB Octave Rain
+193	DnB Low Orbit
+194	DnB Acid Rattle
+195	DnB Spectral Weave
+196	DnB Reverse Lead
+197	DnB Climbing Loop
+198	DnB Room Into Mist
+199	DnB Reverse Horizon
+200	DnB Shattered Cloud
+201	DnB Falling Sky
+202	DnB Rising Sparks
+203	DnB Stopped World
+204	DnB Empty Rooms
+205	DnB Backward Dust
+206	DnB Split Distance
+207	DnB Endless Geometry

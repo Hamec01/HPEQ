@@ -313,13 +313,7 @@ void HamloCompPanel::renderStatic(juce::Graphics& g) const
         g.restoreState();
     }
 
-    // bolts
-    for (auto c : { juce::Point<float>(39, 39), juce::Point<float>(kW - 39, 39), juce::Point<float>(39, kH - 39), juce::Point<float>(kW - 39, kH - 39) })
-    {
-        hexagon(g, c, 30.0f, 30.0f, juce::Colour(0xff77776f), juce::Colour(0xff1c1c1a));
-        g.setColour(juce::Colour(0xff1a1a19));
-        g.fillEllipse(c.x - 5.5f, c.y - 5.5f, 11.0f, 11.0f);
-    }
+    // no corner bolts (owner 2026-11-30: they read as buttons)
 
     // owner's scratched pictures in free corners of the steel
     // (the top-left drawing moved to the bottom right: the preset screen sits top left on every Hamlo page)

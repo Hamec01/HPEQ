@@ -187,6 +187,12 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
                 page->setValues(values);
             };
             page->onLevelLaneGenerate = [this](int lane) { processor.generateLane(lane); };
+            page->onGenerateAll = [this]
+            {
+                processor.generateAdvanced();
+                if (refreshPanel)
+                    refreshPanel();
+            };
             page->onSimple = [this]
             {
                 processor.setPage(ModulePluginProcessor::Page::Simple);

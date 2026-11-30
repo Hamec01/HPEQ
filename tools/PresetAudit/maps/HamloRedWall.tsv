@@ -1,0 +1,400 @@
+19	Kick-0.wav	Kick
+19	Kick-1.wav	Kick
+20	Kick-0.wav	Kick
+20	Kick-1.wav	Kick
+21	Kick-0.wav	Kick
+21	Kick-1.wav	Kick
+22	Kick-0.wav	Kick
+22	Kick-1.wav	Kick
+23	Kick-0.wav	Kick
+23	Kick-1.wav	Kick
+24	Kick-0.wav	Kick
+24	Kick-1.wav	Kick
+25	Snare-0.wav	Snare / Clap
+25	Snare-1.wav	Snare / Clap
+26	Snare-0.wav	Snare / Clap
+26	Snare-1.wav	Snare / Clap
+27	Snare-0.wav	Snare / Clap
+27	Snare-1.wav	Snare / Clap
+28	Snare-0.wav	Snare / Clap
+28	Snare-1.wav	Snare / Clap
+29	Snare-0.wav	Snare / Clap
+29	Snare-1.wav	Snare / Clap
+30	Snare-0.wav	Snare / Clap
+30	Snare-1.wav	Snare / Clap
+31	Hats-0.wav	Hats / Cymbals
+31	Hats-1.wav	Hats / Cymbals
+32	Hats-0.wav	Hats / Cymbals
+32	Hats-1.wav	Hats / Cymbals
+33	Hats-0.wav	Hats / Cymbals
+33	Hats-1.wav	Hats / Cymbals
+34	Hats-0.wav	Hats / Cymbals
+34	Hats-1.wav	Hats / Cymbals
+35	Hats-0.wav	Hats / Cymbals
+35	Hats-1.wav	Hats / Cymbals
+36	Percussion-0.wav	Percussion
+36	Percussion-1.wav	Percussion
+37	Percussion-0.wav	Percussion
+37	Percussion-1.wav	Percussion
+38	Percussion-0.wav	Percussion
+38	Percussion-1.wav	Percussion
+39	Percussion-0.wav	Percussion
+39	Percussion-1.wav	Percussion
+40	Drum_Bus-0.wav	Drum Bus
+40	Drum_Bus-1.wav	Drum Bus
+41	Drum_Bus-0.wav	Drum Bus
+41	Drum_Bus-1.wav	Drum Bus
+42	Drum_Bus-0.wav	Drum Bus
+42	Drum_Bus-1.wav	Drum Bus
+43	Drum_Bus-0.wav	Drum Bus
+43	Drum_Bus-1.wav	Drum Bus
+44	Drum_Bus-0.wav	Drum Bus
+44	Drum_Bus-1.wav	Drum Bus
+45	Drum_Bus-0.wav	Drum Bus
+45	Drum_Bus-1.wav	Drum Bus
+46	Drum_Bus-0.wav	Drum Bus
+46	Drum_Bus-1.wav	Drum Bus
+47	Bass-0.wav	808 / Bass
+47	Bass-1.wav	808 / Bass
+48	Bass-0.wav	808 / Bass
+48	Bass-1.wav	808 / Bass
+49	Bass-0.wav	808 / Bass
+49	Bass-1.wav	808 / Bass
+50	Bass-0.wav	808 / Bass
+50	Bass-1.wav	808 / Bass
+51	Bass-0.wav	808 / Bass
+51	Bass-1.wav	808 / Bass
+52	Lead_Vocal-0.wav	Vocals
+52	Backing_Vocal-0.wav	Vocals
+53	Lead_Vocal-0.wav	Vocals
+53	Backing_Vocal-0.wav	Vocals
+54	Lead_Vocal-0.wav	Vocals
+54	Backing_Vocal-0.wav	Vocals
+55	Lead_Vocal-0.wav	Vocals
+55	Backing_Vocal-0.wav	Vocals
+56	Lead_Vocal-0.wav	Vocals
+56	Backing_Vocal-0.wav	Vocals
+57	Keys-0.wav	Keys / Piano
+57	Keys-1.wav	Keys / Piano
+58	Keys-0.wav	Keys / Piano
+58	Keys-1.wav	Keys / Piano
+59	Keys-0.wav	Keys / Piano
+59	Keys-1.wav	Keys / Piano
+60	Keys-0.wav	Keys / Piano
+60	Keys-1.wav	Keys / Piano
+61	Samples-0.wav	Samples / Melody
+61	Samples-1.wav	Samples / Melody
+62	Samples-0.wav	Samples / Melody
+62	Samples-1.wav	Samples / Melody
+63	Samples-0.wav	Samples / Melody
+63	Samples-1.wav	Samples / Melody
+64	Samples-0.wav	Samples / Melody
+64	Samples-1.wav	Samples / Melody
+65	Master-0.wav	Master
+65	Mix_Bus-0.wav	Master
+66	Master-0.wav	Master
+66	Mix_Bus-0.wav	Master
+67	Master-0.wav	Master
+67	Mix_Bus-0.wav	Master
+68	Master-0.wav	Master
+68	Mix_Bus-0.wav	Master
+69	Kick-0.wav	Kick
+69	Kick-1.wav	Kick
+70	Kick-0.wav	Kick
+70	Kick-1.wav	Kick
+71	Kick-0.wav	Kick
+71	Kick-1.wav	Kick
+72	Kick-0.wav	Kick
+72	Kick-1.wav	Kick
+73	Kick-0.wav	Kick
+73	Kick-1.wav	Kick
+74	Kick-0.wav	Kick
+74	Kick-1.wav	Kick
+75	Snare-0.wav	Snare / Clap
+75	Snare-1.wav	Snare / Clap
+76	Snare-0.wav	Snare / Clap
+76	Snare-1.wav	Snare / Clap
+77	Snare-0.wav	Snare / Clap
+77	Snare-1.wav	Snare / Clap
+78	Snare-0.wav	Snare / Clap
+78	Snare-1.wav	Snare / Clap
+79	Snare-0.wav	Snare / Clap
+79	Snare-1.wav	Snare / Clap
+80	Snare-0.wav	Snare / Clap
+80	Snare-1.wav	Snare / Clap
+81	Hats-0.wav	Hats / Cymbals
+81	Hats-1.wav	Hats / Cymbals
+82	Hats-0.wav	Hats / Cymbals
+82	Hats-1.wav	Hats / Cymbals
+83	Hats-0.wav	Hats / Cymbals
+83	Hats-1.wav	Hats / Cymbals
+84	Hats-0.wav	Hats / Cymbals
+84	Hats-1.wav	Hats / Cymbals
+85	Hats-0.wav	Hats / Cymbals
+85	Hats-1.wav	Hats / Cymbals
+86	Percussion-0.wav	Percussion
+86	Percussion-1.wav	Percussion
+87	Percussion-0.wav	Percussion
+87	Percussion-1.wav	Percussion
+88	Percussion-0.wav	Percussion
+88	Percussion-1.wav	Percussion
+89	Percussion-0.wav	Percussion
+89	Percussion-1.wav	Percussion
+90	Drum_Bus-0.wav	Drum Bus
+90	Drum_Bus-1.wav	Drum Bus
+91	Drum_Bus-0.wav	Drum Bus
+91	Drum_Bus-1.wav	Drum Bus
+92	Drum_Bus-0.wav	Drum Bus
+92	Drum_Bus-1.wav	Drum Bus
+93	Drum_Bus-0.wav	Drum Bus
+93	Drum_Bus-1.wav	Drum Bus
+94	Drum_Bus-0.wav	Drum Bus
+94	Drum_Bus-1.wav	Drum Bus
+95	Drum_Bus-0.wav	Drum Bus
+95	Drum_Bus-1.wav	Drum Bus
+96	Drum_Bus-0.wav	Drum Bus
+96	Drum_Bus-1.wav	Drum Bus
+97	Bass-0.wav	808 / Bass
+97	Bass-1.wav	808 / Bass
+98	Bass-0.wav	808 / Bass
+98	Bass-1.wav	808 / Bass
+99	Bass-0.wav	808 / Bass
+99	Bass-1.wav	808 / Bass
+100	Bass-0.wav	808 / Bass
+100	Bass-1.wav	808 / Bass
+101	Bass-0.wav	808 / Bass
+101	Bass-1.wav	808 / Bass
+102	Lead_Vocal-0.wav	Vocals
+102	Backing_Vocal-0.wav	Vocals
+103	Lead_Vocal-0.wav	Vocals
+103	Backing_Vocal-0.wav	Vocals
+104	Lead_Vocal-0.wav	Vocals
+104	Backing_Vocal-0.wav	Vocals
+105	Lead_Vocal-0.wav	Vocals
+105	Backing_Vocal-0.wav	Vocals
+106	Lead_Vocal-0.wav	Vocals
+106	Backing_Vocal-0.wav	Vocals
+107	Keys-0.wav	Keys / Piano
+107	Keys-1.wav	Keys / Piano
+108	Keys-0.wav	Keys / Piano
+108	Keys-1.wav	Keys / Piano
+109	Keys-0.wav	Keys / Piano
+109	Keys-1.wav	Keys / Piano
+110	Keys-0.wav	Keys / Piano
+110	Keys-1.wav	Keys / Piano
+111	Samples-0.wav	Samples / Melody
+111	Samples-1.wav	Samples / Melody
+112	Samples-0.wav	Samples / Melody
+112	Samples-1.wav	Samples / Melody
+113	Samples-0.wav	Samples / Melody
+113	Samples-1.wav	Samples / Melody
+114	Samples-0.wav	Samples / Melody
+114	Samples-1.wav	Samples / Melody
+115	Master-0.wav	Master
+115	Mix_Bus-0.wav	Master
+116	Master-0.wav	Master
+116	Mix_Bus-0.wav	Master
+117	Master-0.wav	Master
+117	Mix_Bus-0.wav	Master
+118	Master-0.wav	Master
+118	Mix_Bus-0.wav	Master
+119	Kick-0.wav	Kick
+119	Kick-1.wav	Kick
+120	Kick-0.wav	Kick
+120	Kick-1.wav	Kick
+121	Kick-0.wav	Kick
+121	Kick-1.wav	Kick
+122	Kick-0.wav	Kick
+122	Kick-1.wav	Kick
+123	Kick-0.wav	Kick
+123	Kick-1.wav	Kick
+124	Kick-0.wav	Kick
+124	Kick-1.wav	Kick
+125	Snare-0.wav	Snare / Clap
+125	Snare-1.wav	Snare / Clap
+126	Snare-0.wav	Snare / Clap
+126	Snare-1.wav	Snare / Clap
+127	Snare-0.wav	Snare / Clap
+127	Snare-1.wav	Snare / Clap
+128	Snare-0.wav	Snare / Clap
+128	Snare-1.wav	Snare / Clap
+129	Snare-0.wav	Snare / Clap
+129	Snare-1.wav	Snare / Clap
+130	Snare-0.wav	Snare / Clap
+130	Snare-1.wav	Snare / Clap
+131	Hats-0.wav	Hats / Cymbals
+131	Hats-1.wav	Hats / Cymbals
+132	Hats-0.wav	Hats / Cymbals
+132	Hats-1.wav	Hats / Cymbals
+133	Hats-0.wav	Hats / Cymbals
+133	Hats-1.wav	Hats / Cymbals
+134	Hats-0.wav	Hats / Cymbals
+134	Hats-1.wav	Hats / Cymbals
+135	Hats-0.wav	Hats / Cymbals
+135	Hats-1.wav	Hats / Cymbals
+136	Percussion-0.wav	Percussion
+136	Percussion-1.wav	Percussion
+137	Percussion-0.wav	Percussion
+137	Percussion-1.wav	Percussion
+138	Percussion-0.wav	Percussion
+138	Percussion-1.wav	Percussion
+139	Percussion-0.wav	Percussion
+139	Percussion-1.wav	Percussion
+140	Drum_Bus-0.wav	Drum Bus
+140	Drum_Bus-1.wav	Drum Bus
+141	Drum_Bus-0.wav	Drum Bus
+141	Drum_Bus-1.wav	Drum Bus
+142	Drum_Bus-0.wav	Drum Bus
+142	Drum_Bus-1.wav	Drum Bus
+143	Drum_Bus-0.wav	Drum Bus
+143	Drum_Bus-1.wav	Drum Bus
+144	Drum_Bus-0.wav	Drum Bus
+144	Drum_Bus-1.wav	Drum Bus
+145	Drum_Bus-0.wav	Drum Bus
+145	Drum_Bus-1.wav	Drum Bus
+146	Drum_Bus-0.wav	Drum Bus
+146	Drum_Bus-1.wav	Drum Bus
+147	Bass-0.wav	808 / Bass
+147	Bass-1.wav	808 / Bass
+148	Bass-0.wav	808 / Bass
+148	Bass-1.wav	808 / Bass
+149	Bass-0.wav	808 / Bass
+149	Bass-1.wav	808 / Bass
+150	Bass-0.wav	808 / Bass
+150	Bass-1.wav	808 / Bass
+151	Bass-0.wav	808 / Bass
+151	Bass-1.wav	808 / Bass
+152	Lead_Vocal-0.wav	Vocals
+152	Backing_Vocal-0.wav	Vocals
+153	Lead_Vocal-0.wav	Vocals
+153	Backing_Vocal-0.wav	Vocals
+154	Lead_Vocal-0.wav	Vocals
+154	Backing_Vocal-0.wav	Vocals
+155	Lead_Vocal-0.wav	Vocals
+155	Backing_Vocal-0.wav	Vocals
+156	Lead_Vocal-0.wav	Vocals
+156	Backing_Vocal-0.wav	Vocals
+157	Keys-0.wav	Keys / Piano
+157	Keys-1.wav	Keys / Piano
+158	Keys-0.wav	Keys / Piano
+158	Keys-1.wav	Keys / Piano
+159	Keys-0.wav	Keys / Piano
+159	Keys-1.wav	Keys / Piano
+160	Keys-0.wav	Keys / Piano
+160	Keys-1.wav	Keys / Piano
+161	Samples-0.wav	Samples / Melody
+161	Samples-1.wav	Samples / Melody
+162	Samples-0.wav	Samples / Melody
+162	Samples-1.wav	Samples / Melody
+163	Samples-0.wav	Samples / Melody
+163	Samples-1.wav	Samples / Melody
+164	Samples-0.wav	Samples / Melody
+164	Samples-1.wav	Samples / Melody
+165	Master-0.wav	Master
+165	Mix_Bus-0.wav	Master
+166	Master-0.wav	Master
+166	Mix_Bus-0.wav	Master
+167	Master-0.wav	Master
+167	Mix_Bus-0.wav	Master
+168	Master-0.wav	Master
+168	Mix_Bus-0.wav	Master
+169	Kick-0.wav	Kick
+169	Kick-1.wav	Kick
+170	Kick-0.wav	Kick
+170	Kick-1.wav	Kick
+171	Kick-0.wav	Kick
+171	Kick-1.wav	Kick
+172	Kick-0.wav	Kick
+172	Kick-1.wav	Kick
+173	Kick-0.wav	Kick
+173	Kick-1.wav	Kick
+174	Kick-0.wav	Kick
+174	Kick-1.wav	Kick
+175	Snare-0.wav	Snare / Clap
+175	Snare-1.wav	Snare / Clap
+176	Snare-0.wav	Snare / Clap
+176	Snare-1.wav	Snare / Clap
+177	Snare-0.wav	Snare / Clap
+177	Snare-1.wav	Snare / Clap
+178	Snare-0.wav	Snare / Clap
+178	Snare-1.wav	Snare / Clap
+179	Snare-0.wav	Snare / Clap
+179	Snare-1.wav	Snare / Clap
+180	Snare-0.wav	Snare / Clap
+180	Snare-1.wav	Snare / Clap
+181	Hats-0.wav	Hats / Cymbals
+181	Hats-1.wav	Hats / Cymbals
+182	Hats-0.wav	Hats / Cymbals
+182	Hats-1.wav	Hats / Cymbals
+183	Hats-0.wav	Hats / Cymbals
+183	Hats-1.wav	Hats / Cymbals
+184	Hats-0.wav	Hats / Cymbals
+184	Hats-1.wav	Hats / Cymbals
+185	Hats-0.wav	Hats / Cymbals
+185	Hats-1.wav	Hats / Cymbals
+186	Percussion-0.wav	Percussion
+186	Percussion-1.wav	Percussion
+187	Percussion-0.wav	Percussion
+187	Percussion-1.wav	Percussion
+188	Percussion-0.wav	Percussion
+188	Percussion-1.wav	Percussion
+189	Percussion-0.wav	Percussion
+189	Percussion-1.wav	Percussion
+190	Drum_Bus-0.wav	Drum Bus
+190	Drum_Bus-1.wav	Drum Bus
+191	Drum_Bus-0.wav	Drum Bus
+191	Drum_Bus-1.wav	Drum Bus
+192	Drum_Bus-0.wav	Drum Bus
+192	Drum_Bus-1.wav	Drum Bus
+193	Drum_Bus-0.wav	Drum Bus
+193	Drum_Bus-1.wav	Drum Bus
+194	Drum_Bus-0.wav	Drum Bus
+194	Drum_Bus-1.wav	Drum Bus
+195	Drum_Bus-0.wav	Drum Bus
+195	Drum_Bus-1.wav	Drum Bus
+196	Drum_Bus-0.wav	Drum Bus
+196	Drum_Bus-1.wav	Drum Bus
+197	Bass-0.wav	808 / Bass
+197	Bass-1.wav	808 / Bass
+198	Bass-0.wav	808 / Bass
+198	Bass-1.wav	808 / Bass
+199	Bass-0.wav	808 / Bass
+199	Bass-1.wav	808 / Bass
+200	Bass-0.wav	808 / Bass
+200	Bass-1.wav	808 / Bass
+201	Bass-0.wav	808 / Bass
+201	Bass-1.wav	808 / Bass
+202	Lead_Vocal-0.wav	Vocals
+202	Backing_Vocal-0.wav	Vocals
+203	Lead_Vocal-0.wav	Vocals
+203	Backing_Vocal-0.wav	Vocals
+204	Lead_Vocal-0.wav	Vocals
+204	Backing_Vocal-0.wav	Vocals
+205	Lead_Vocal-0.wav	Vocals
+205	Backing_Vocal-0.wav	Vocals
+206	Lead_Vocal-0.wav	Vocals
+206	Backing_Vocal-0.wav	Vocals
+207	Keys-0.wav	Keys / Piano
+207	Keys-1.wav	Keys / Piano
+208	Keys-0.wav	Keys / Piano
+208	Keys-1.wav	Keys / Piano
+209	Keys-0.wav	Keys / Piano
+209	Keys-1.wav	Keys / Piano
+210	Keys-0.wav	Keys / Piano
+210	Keys-1.wav	Keys / Piano
+211	Samples-0.wav	Samples / Melody
+211	Samples-1.wav	Samples / Melody
+212	Samples-0.wav	Samples / Melody
+212	Samples-1.wav	Samples / Melody
+213	Samples-0.wav	Samples / Melody
+213	Samples-1.wav	Samples / Melody
+214	Samples-0.wav	Samples / Melody
+214	Samples-1.wav	Samples / Melody
+215	Master-0.wav	Master
+215	Mix_Bus-0.wav	Master
+216	Master-0.wav	Master
+216	Mix_Bus-0.wav	Master
+217	Master-0.wav	Master
+217	Mix_Bus-0.wav	Master
+218	Master-0.wav	Master
+218	Mix_Bus-0.wav	Master

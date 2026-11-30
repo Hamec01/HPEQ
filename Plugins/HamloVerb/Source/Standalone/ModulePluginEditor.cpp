@@ -14,6 +14,7 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
     for (size_t i = 0; i < bank.size(); ++i)
         entries.push_back({ static_cast<int>(i+1), bank[i].genre, bank[i].group, bank[i].name, bank[i].note });
     presets->setEntries(std::move(entries));
+    processor.startModernIfFresh();
     auto surface = std::make_unique<ui::VerbV2Panel>(processor.getSpec());
     auto* view = surface.get();
     view->readValue = [this](const juce::String& id) { return processor.parameterValue(id); };

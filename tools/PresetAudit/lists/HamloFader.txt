@@ -1,0 +1,208 @@
+0	Default
+1	Unity
+2	Pad -6 dB
+3	Pad -12 dB
+4	Boost +6 dB
+5	Polarity Flip
+6	Match to -18 dBFS
+7	Match to -14 dBFS
+8	BB Classic Kick Body
+9	BB Dusty Kick Pocket
+10	BB Jazzy Kick Reference
+11	BB Gold Kick Soft Catch
+12	BB Underground Kick Skip
+13	BB Lofi Kick Anchor
+14	BB Dusty Snare Ghosts
+15	BB Jazzy Snare Backbeat
+16	BB Gold Snare Broken
+17	BB Underground Snare Reference
+18	BB Lofi Snare Tail
+19	BB Classic Snare Turnaround
+20	BB Jazzy Hats Shuffle
+21	BB Gold Hats Silk
+22	BB Underground Hats Stutter
+23	BB Lofi Hats Tame
+24	BB Classic Hats Reference
+25	BB Gold Percussion Weave
+26	BB Underground Percussion Cross Step
+27	BB Lofi Percussion Control
+28	BB Classic Percussion Scatter
+29	BB Underground Drum Bus Glue Level
+30	BB Lofi Drum Bus Pump
+31	BB Classic Drum Bus Natural
+32	BB Dusty Drum Bus Push Pull
+33	BB Jazzy Drum Bus Reference
+34	BB Gold Drum Bus Fast Catch
+35	BB Underground Drum Bus Break
+36	BB Lofi 808 Sustain
+37	BB Classic 808 Kick Space
+38	BB Dusty 808 Reference
+39	BB Jazzy 808 Pulse
+40	BB Gold 808 Low Control
+41	BB Classic Vocals Natural
+42	BB Dusty Vocals Forward
+43	BB Jazzy Vocals Reference
+44	BB Gold Vocals Fast Words
+45	BB Underground Vocals Phrase Pulse
+46	BB Dusty Keys Sway
+47	BB Jazzy Keys Level
+48	BB Gold Keys Arc
+49	BB Underground Keys Reference
+50	BB Jazzy Samples Level
+51	BB Gold Samples Chop
+52	BB Underground Samples Reference
+53	BB Lofi Samples Orbit
+54	BB Gold Master RMS Reference
+55	BB Underground Master Soft Ride
+56	BB Lofi Master LUFS Reference
+57	BB Classic Master Rhythmic Cut
+58	TRAP ATL Kick Body
+59	TRAP Dark Kick Pocket
+60	TRAP Cloud Kick Reference
+61	TRAP Rage Kick Soft Catch
+62	TRAP Memphis Kick Skip
+63	TRAP Luxury Kick Anchor
+64	TRAP Dark Snare Ghosts
+65	TRAP Cloud Snare Backbeat
+66	TRAP Rage Snare Broken
+67	TRAP Memphis Snare Reference
+68	TRAP Luxury Snare Tail
+69	TRAP ATL Snare Turnaround
+70	TRAP Cloud Hats Shuffle
+71	TRAP Rage Hats Silk
+72	TRAP Memphis Hats Stutter
+73	TRAP Luxury Hats Tame
+74	TRAP ATL Hats Reference
+75	TRAP Rage Percussion Weave
+76	TRAP Memphis Percussion Cross Step
+77	TRAP Luxury Percussion Control
+78	TRAP ATL Percussion Scatter
+79	TRAP Memphis Drum Bus Glue Level
+80	TRAP Luxury Drum Bus Pump
+81	TRAP ATL Drum Bus Natural
+82	TRAP Dark Drum Bus Push Pull
+83	TRAP Cloud Drum Bus Reference
+84	TRAP Rage Drum Bus Fast Catch
+85	TRAP Memphis Drum Bus Break
+86	TRAP Luxury 808 Sustain
+87	TRAP ATL 808 Kick Space
+88	TRAP Dark 808 Reference
+89	TRAP Cloud 808 Pulse
+90	TRAP Rage 808 Low Control
+91	TRAP ATL Vocals Natural
+92	TRAP Dark Vocals Forward
+93	TRAP Cloud Vocals Reference
+94	TRAP Rage Vocals Fast Words
+95	TRAP Memphis Vocals Phrase Pulse
+96	TRAP Dark Keys Sway
+97	TRAP Cloud Keys Level
+98	TRAP Rage Keys Arc
+99	TRAP Memphis Keys Reference
+100	TRAP Cloud Samples Level
+101	TRAP Rage Samples Chop
+102	TRAP Memphis Samples Reference
+103	TRAP Luxury Samples Orbit
+104	TRAP Rage Master RMS Reference
+105	TRAP Memphis Master Soft Ride
+106	TRAP Luxury Master LUFS Reference
+107	TRAP ATL Master Rhythmic Cut
+108	TECHNO Peak Kick Body
+109	TECHNO Hypnotic Kick Pocket
+110	TECHNO Minimal Kick Reference
+111	TECHNO Detroit Kick Soft Catch
+112	TECHNO Dub Kick Skip
+113	TECHNO Acid Kick Anchor
+114	TECHNO Hypnotic Snare Ghosts
+115	TECHNO Minimal Snare Backbeat
+116	TECHNO Detroit Snare Broken
+117	TECHNO Dub Snare Reference
+118	TECHNO Acid Snare Tail
+119	TECHNO Peak Snare Turnaround
+120	TECHNO Minimal Hats Shuffle
+121	TECHNO Detroit Hats Silk
+122	TECHNO Dub Hats Stutter
+123	TECHNO Acid Hats Tame
+124	TECHNO Peak Hats Reference
+125	TECHNO Detroit Percussion Weave
+126	TECHNO Dub Percussion Cross Step
+127	TECHNO Acid Percussion Control
+128	TECHNO Peak Percussion Scatter
+129	TECHNO Dub Drum Bus Glue Level
+130	TECHNO Acid Drum Bus Pump
+131	TECHNO Peak Drum Bus Natural
+132	TECHNO Hypnotic Drum Bus Push Pull
+133	TECHNO Minimal Drum Bus Reference
+134	TECHNO Detroit Drum Bus Fast Catch
+135	TECHNO Dub Drum Bus Break
+136	TECHNO Acid 808 Sustain
+137	TECHNO Peak 808 Kick Space
+138	TECHNO Hypnotic 808 Reference
+139	TECHNO Minimal 808 Pulse
+140	TECHNO Detroit 808 Low Control
+141	TECHNO Peak Vocals Natural
+142	TECHNO Hypnotic Vocals Forward
+143	TECHNO Minimal Vocals Reference
+144	TECHNO Detroit Vocals Fast Words
+145	TECHNO Dub Vocals Phrase Pulse
+146	TECHNO Hypnotic Keys Sway
+147	TECHNO Minimal Keys Level
+148	TECHNO Detroit Keys Arc
+149	TECHNO Dub Keys Reference
+150	TECHNO Minimal Samples Level
+151	TECHNO Detroit Samples Chop
+152	TECHNO Dub Samples Reference
+153	TECHNO Acid Samples Orbit
+154	TECHNO Detroit Master RMS Reference
+155	TECHNO Dub Master Soft Ride
+156	TECHNO Acid Master LUFS Reference
+157	TECHNO Peak Master Rhythmic Cut
+158	DNB Modern Kick Body
+159	DNB Roller Kick Pocket
+160	DNB Liquid Kick Reference
+161	DNB Neuro Kick Soft Catch
+162	DNB Jump-Up Kick Skip
+163	DNB Break Kick Anchor
+164	DNB Roller Snare Ghosts
+165	DNB Liquid Snare Backbeat
+166	DNB Neuro Snare Broken
+167	DNB Jump-Up Snare Reference
+168	DNB Break Snare Tail
+169	DNB Modern Snare Turnaround
+170	DNB Liquid Hats Shuffle
+171	DNB Neuro Hats Silk
+172	DNB Jump-Up Hats Stutter
+173	DNB Break Hats Tame
+174	DNB Modern Hats Reference
+175	DNB Neuro Percussion Weave
+176	DNB Jump-Up Percussion Cross Step
+177	DNB Break Percussion Control
+178	DNB Modern Percussion Scatter
+179	DNB Jump-Up Drum Bus Glue Level
+180	DNB Break Drum Bus Pump
+181	DNB Modern Drum Bus Natural
+182	DNB Roller Drum Bus Push Pull
+183	DNB Liquid Drum Bus Reference
+184	DNB Neuro Drum Bus Fast Catch
+185	DNB Jump-Up Drum Bus Break
+186	DNB Break 808 Sustain
+187	DNB Modern 808 Kick Space
+188	DNB Roller 808 Reference
+189	DNB Liquid 808 Pulse
+190	DNB Neuro 808 Low Control
+191	DNB Modern Vocals Natural
+192	DNB Roller Vocals Forward
+193	DNB Liquid Vocals Reference
+194	DNB Neuro Vocals Fast Words
+195	DNB Jump-Up Vocals Phrase Pulse
+196	DNB Roller Keys Sway
+197	DNB Liquid Keys Level
+198	DNB Neuro Keys Arc
+199	DNB Jump-Up Keys Reference
+200	DNB Liquid Samples Level
+201	DNB Neuro Samples Chop
+202	DNB Jump-Up Samples Reference
+203	DNB Break Samples Orbit
+204	DNB Neuro Master RMS Reference
+205	DNB Jump-Up Master Soft Ride
+206	DNB Break Master LUFS Reference
+207	DNB Modern Master Rhythmic Cut

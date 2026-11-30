@@ -264,12 +264,12 @@ void HamloShirotaPanel::paint(juce::Graphics& g)
         const auto p = static_cast<Param>(i);
         const float angle = (-135.0f + static_cast<float>(normFor(p)) * 270.0f) * kPi / 180.0f;
         steel::brassKnob(g, c, angle, knobScaleFor(i), 1.0f, steel::KnobAsset::AluminumBrassInsert, steel::PointerAsset::WhiteEnamel);
-        const auto text = format(p, values.knobs[static_cast<size_t>(i)]);
+        const auto text = formatValue ? formatValue(p, values.knobs[static_cast<size_t>(i)]) : format(p, values.knobs[static_cast<size_t>(i)]);
         if (p == Mode)
         {
             // the mode's name on top, its real character small below (owner)
             steel::engraved(g, text, { c.x - kColumn * 0.5f, kBigLabelY - 17.0f, kColumn, 34.0f }, 22.0f, steel::stencil, juce::Justification::centred, 0.1f);
-            steel::engraved(g, modeCharacters()[juce::jlimit(0, 2, juce::roundToInt(values.knobs[Mode]))], readoutArea(i).expanded(10.0f, 0.0f), 12.0f,
+            steel::engraved(g, (characterNames.size() == 3 ? characterNames : modeCharacters())[juce::jlimit(0, 2, juce::roundToInt(values.knobs[Mode]))], readoutArea(i).expanded(10.0f, 0.0f), 12.0f,
                             steel::stencilDim, juce::Justification::centred, 0.05f);
             continue;
         }
@@ -301,7 +301,7 @@ void HamloShirotaPanel::paint(juce::Graphics& g)
     steel::lever(g, kToggle, values.on ? 0.0f : kPi, 1.15f, values.on ? steel::LeverPosition::Up : steel::LeverPosition::Down);
     steel::lcdText(g, kLcdLeft, showsError() ? juce::String("----") : (reading.correlation >= 0.0f ? "+" : "") + juce::String(reading.correlation, 2), 21.0f);
     const auto right = reading.guardDb < -0.1f && values.on ? "SAFE " + juce::String(reading.guardDb, 1) + " dB"
-                                                            : juce::String(juce::roundToInt(values.knobs[Width] * 100.0)) + " %";
+                                                            : (formatValue ? formatValue(Width, values.knobs[Width]) : juce::String(juce::roundToInt(values.knobs[Width] * 100.0)) + " %");
     steel::lcdText(g, kLcdRight, right, 20.0f);
 }
 

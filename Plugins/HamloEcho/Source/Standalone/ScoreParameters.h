@@ -20,7 +20,7 @@ constexpr int tapIndex(int tap, Tap field) { return GlobalCount + 3 * BandCount 
 constexpr int Swing = GlobalCount + 3 * BandCount + 8 * TapCount;
 constexpr int SpaceSend = Swing+1;
 constexpr int BaseCount = SpaceSend+8;
-enum Quick { QuickEnabled=BaseCount, QuickStyle, QuickTime, QuickMotion, QuickSpace, QuickSync, Count };
+enum Quick { QuickEnabled=BaseCount, QuickStyle, QuickTime, QuickMotion, QuickSpace, QuickSync, KeepDry, Count };
 }
 const std::vector<ParameterSpec>& scoreParameterSpecs();
 hamlo::echo::ScoreSettings readScoreSettings(const std::vector<std::atomic<float>*>&, double bpm) noexcept;

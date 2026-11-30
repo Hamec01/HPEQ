@@ -66,7 +66,7 @@ void ScoreEngine::start(const ScoreSettings& s) noexcept
         if(group==groupCount)intervals[static_cast<size_t>(groupCount++)]=interval;
         mapping[t]=group;
     }
-    dryWeight.reset(s.routing==1?0:1-s.mix);wetWeight.reset(s.routing==1?1:s.mix);
+    dryWeight.reset(dryWeightFor(s));wetWeight.reset(s.routing==1?1:s.mix);
     outputGain.reset(gain(s.outputDb));inputWeight.reset(1);freezeWeight.reset(s.freeze?1:0);
     settings=s;releaseRemaining=0;feedbackShift=999;configure(s);
     for(size_t b=0;b<3;++b)bandWeight[b].reset(s.band[b].enabled?1:0);
@@ -76,7 +76,7 @@ void ScoreEngine::configure(const ScoreSettings& s) noexcept
     if(settings.freeze&&!s.freeze)releaseRemaining=freezeLength;
     if(s.freeze)releaseRemaining=0;
     settings=s;
-    dryWeight.setTarget(s.routing==1?0:1-s.mix,steps);wetWeight.setTarget(s.routing==1?1:s.mix,steps);
+    dryWeight.setTarget(dryWeightFor(s),steps);wetWeight.setTarget(s.routing==1?1:s.mix,steps);
     outputGain.setTarget(gain(s.outputDb),steps);freezeWeight.setTarget(s.freeze?1:0,steps);
     space.configure(s);
     splitLowCoefficient=coefficient(s.splitLow,rate);splitHighCoefficient=coefficient(std::max(s.splitHigh,s.splitLow*1.2),rate);

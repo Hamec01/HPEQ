@@ -25,6 +25,26 @@ juce::String information(const juce::String& id)
     if(id=="v2Balance")return "Attenuate one output channel without rotating the source. Negative favors left, positive favors right.";
     return "Drag to adjust, double-click to reset, or type the exact value. This control belongs to the modern engine; Legacy keeps its original controls.";
 }
+// SIMPLE (owner 2026-11-30): the classic page's six big knobs on the modern engine, with wider useful ranges.
+// Knob positions are the classic panel's own ranges; these map them to the modern parameters and back.
+using P=HamloShirotaPanel;
+double widthToModern(double k){return k<=1?k:1+(k-1)*3;}          // 0 .. 2 -> 0 .. 4 x (the right half is 1 .. 4 x)
+double widthFromModern(double v){return v<=1?v:1+(v-1)/3;}
+juce::String simpleFormat(P::Param p,double k)
+{
+    switch(p)
+    {
+        case P::Width:return juce::String(juce::roundToInt(widthToModern(k)*100))+" %";
+        case P::Stereoize:case P::Space:case P::Mix:return juce::String(juce::roundToInt(k*100))+" %";
+        case P::MonoBass:return k<20?juce::String("OFF"):juce::String(juce::roundToInt(k))+" Hz";
+        case P::Rotation:{const double d=2*k;return std::abs(d)<.05?juce::String("CENTRE"):(d>0?"L ":"R ")+juce::String(juce::roundToInt(std::abs(d)))+juce::String::fromUTF8("\xc2\xb0");}
+        case P::Mode:return juce::StringArray{"TIGHT","OPEN","SCATTER"}[juce::jlimit(0,2,juce::roundToInt(k))];
+        case P::Balance:return std::abs(k)<.005?juce::String("C"):(k<0?"L ":"R ")+juce::String(juce::roundToInt(std::abs(k)*100));
+        case P::Output:return (k>0?"+":"")+juce::String(k,1)+" dB";
+        case P::NumKnobs:break;
+    }
+    return {};
+}
 }
 struct ShirotaV2Panel::Look final:juce::LookAndFeel_V4
 {
@@ -58,23 +78,72 @@ ShirotaV2Panel::ShirotaV2Panel(standalone::ModulePluginProcessor& p,std::unique_
 {
     setLookAndFeel(look.get());addAndMakeVisible(canvas);canvas.addAndMakeVisible(*legacy);canvas.addAndMakeVisible(engine);canvas.addAndMakeVisible(node);canvas.addAndMakeVisible(help);canvas.addAndMakeVisible(restart);
     canvas.addAndMakeVisible(power);power.onClick=[this]{set("bypass",processor.isModuleOn()?1:0);};power.setTooltip("Global bypass, with the same fixed host delay in every engine.");
-    engine.addItemList({"LEGACY","STEREO / SPACE","BINAURAL / HEADPHONES"},1);engine.setTooltip(information("v2Mode"));engine.onChange=[this]{const int m=engine.getSelectedId()-1;set("v2Mode",m);if(m==0)set("v2Page",4);else{if(processor.parameterValue("v2Page")==4)set("v2Page",0);if(m==2)set("v2PositionOn",1);}};
-    const juce::StringArray names{"QUICK","STEREO","SPACE","MOTION","LEGACY"};
+    engine.addItemList({"CLASSIC (OLD PROJECTS)","STEREO / SPACE","BINAURAL / HEADPHONES"},1);engine.setTooltip(information("v2Mode"));engine.onChange=[this]{const int m=engine.getSelectedId()-1;set("v2Mode",m);if(m==0)set("v2Page",4);else{if(processor.parameterValue("v2Page")==4)set("v2Page",0);if(m==2)set("v2PositionOn",1);}};
+    const juce::StringArray names{"SIMPLE","STEREO","SPACE","MOTION","CLASSIC"};
     for(int i=0;i<5;++i){auto& b=tabs[static_cast<size_t>(i)];canvas.addAndMakeVisible(b);b.setButtonText(names[i]);b.onClick=[this,i]{set("v2Page",i);if(i==4)set("v2Mode",0);else if(processor.parameterValue("v2Mode")==0)set("v2Mode",1);};}
     for(int i=1;i<=16;++i)node.addItem("EDIT NODE "+juce::String(i),i);node.setSelectedId(1);node.onChange=[this]{selectedNode=node.getSelectedId()-1;set("v2EditNode",selectedNode+1);page=-1;refresh();};
     restart.onClick=[this]{set("v2Restart",1-processor.parameterValue("v2Restart"));};
     help.setColour(juce::Label::textColourId,green);help.setFont(steel::monoFont(13));help.setJustificationType(juce::Justification::centredLeft);help.setText("Choose Stereo / Space or Binaural. Type exact values; the preset screen stays at the top left.",juce::dontSendNotification);
     background=juce::Image(juce::Image::RGB,1180,900,true);{juce::Graphics g(background);steel::panel(g,1180,900,1957);}
+    buildSimple();
     canvas.addMouseListener(this,true);refresh();
 }
 ShirotaV2Panel::~ShirotaV2Panel(){if(dragging)dragging->endChangeGesture();setLookAndFeel(nullptr);}
 void ShirotaV2Panel::set(const juce::String& id,double value){if(auto* p=processor.parameter(id)){p->beginChangeGesture();processor.setParameterValue(id,value);p->endChangeGesture();}}
+void ShirotaV2Panel::buildSimple()
+{
+    simple=std::make_unique<HamloShirotaPanel>();canvas.addChildComponent(*simple);
+    simple->formatValue=[](HamloShirotaPanel::Param p,double k){return simpleFormat(p,k);};
+    simple->characterNames={"SHORT EARLY FIELD","WIDE EARLY FIELD","DIFFUSE SCATTER"};
+    simple->readMeters=[this]{const auto r=processor.modernReading();return HamloShirotaPanel::Reading{static_cast<float>(r.correlation),static_cast<float>(r.guardDb),false};};
+    simple->readScope=[this](std::array<float,HamloShirotaPanel::kScopePoints>& l,std::array<float,HamloShirotaPanel::kScopePoints>& r){return processor.moduleNode().getStereoScope(0,l,r);};
+    simple->onPowerChange=[this](bool on){set("bypass",on?0:1);};
+    simple->onKnobChange=[this](HamloShirotaPanel::Param p,double k)
+    {
+        if(processor.parameterValue("v2Mode")<.5)set("v2Mode",1); // a classic project moves to the modern engine only on a SIMPLE edit
+        switch(p)
+        {
+            case HamloShirotaPanel::Width:set("v2Width",widthToModern(k));break;
+            case HamloShirotaPanel::Stereoize:set("v2Generate",1.5*k);break;
+            case HamloShirotaPanel::Space:set("v2Space",k);break;
+            case HamloShirotaPanel::MonoBass:set("v2MonoBass",k<20?0:k);break;
+            case HamloShirotaPanel::Rotation:set("v2Position",2*k);set("v2PositionOn",std::abs(k)>.025?1:0);break;
+            case HamloShirotaPanel::Mode:set("v2SpaceType",juce::roundToInt(k));break;
+            case HamloShirotaPanel::Balance:set("v2Balance",k);break;
+            case HamloShirotaPanel::Mix:set("v2Mix",k);break;
+            case HamloShirotaPanel::Output:set("v2Output",k);break;
+            case HamloShirotaPanel::NumKnobs:break;
+        }
+    };
+    simple->onSwitchChange=[this](HamloShirotaPanel::Switch w,int v)
+    {
+        if(w==HamloShirotaPanel::Safe){set("v2Guard",v);if(v!=0&&processor.parameterValue("v2Floor")<.01)set("v2Floor",.5);}
+        else set("v2Mono",v);
+    };
+}
+void ShirotaV2Panel::refreshSimple()
+{
+    if(simple==nullptr||!simple->isVisible())return;
+    HamloShirotaPanel::Values v;auto& k=v.knobs;
+    k[HamloShirotaPanel::Width]=widthFromModern(processor.parameterValue("v2Width"));
+    k[HamloShirotaPanel::Stereoize]=processor.parameterValue("v2Generate")/1.5;
+    k[HamloShirotaPanel::Space]=processor.parameterValue("v2Space");
+    const double bass=processor.parameterValue("v2MonoBass");k[HamloShirotaPanel::MonoBass]=bass<20?10:bass;
+    k[HamloShirotaPanel::Rotation]=processor.parameterValue("v2PositionOn")>.5?juce::jlimit(-45.,45.,processor.parameterValue("v2Position")/2):0.;
+    k[HamloShirotaPanel::Mode]=processor.parameterValue("v2SpaceType");
+    k[HamloShirotaPanel::Balance]=processor.parameterValue("v2Balance");
+    k[HamloShirotaPanel::Mix]=processor.parameterValue("v2Mix");
+    k[HamloShirotaPanel::Output]=processor.parameterValue("v2Output");
+    v.switches[HamloShirotaPanel::Safe]=processor.parameterValue("v2Guard")>.5?1:0;
+    v.switches[HamloShirotaPanel::Mono]=processor.parameterValue("v2Mono")>.5?1:0;
+    v.on=processor.isModuleOn();
+    simple->setValues(v);
+}
 void ShirotaV2Panel::showPage(int next)
 {
-    page=juce::jlimit(0,4,next);cells.clear();legacy->setVisible(page==4);help.setVisible(page!=4);node.setVisible(page==3);restart.setVisible(page==3);
+    page=juce::jlimit(0,4,next);cells.clear();legacy->setVisible(page==4);if(simple)simple->setVisible(page==0);help.setVisible(page!=4&&page!=0);node.setVisible(page==3);restart.setVisible(page==3);
     for(int i=0;i<5;++i)tabs[static_cast<size_t>(i)].setToggleState(i==page,juce::dontSendNotification);
     juce::StringArray ids;
-    if(page==0)ids={"v2Width","v2Space","v2Rate","v2SpaceType","v2PositionOn","v2Motion","v2Profile","v2Mix","v2Output"};
     if(page==1)ids={"v2Width","v2LowWidth","v2MidWidth","v2HighWidth","v2LowSplit","v2HighSplit","v2MonoBass","v2Generator","v2Generate","v2Guard","v2Floor","v2PositionOn","v2Position","v2Spread","v2Balance","v2Source","v2Profile","v2Mono","v2Mix","v2Output"};
     if(page==2)ids={"v2SpaceType","v2Space","v2Size","v2Depth","v2Damping","v2Predelay","v2Generator","v2Generate","v2Guard","v2Mono","v2Mix","v2Output"};
     if(page==3)
@@ -93,9 +162,10 @@ void ShirotaV2Panel::layoutCells()
 }
 void ShirotaV2Panel::refresh()
 {
+    tabs[4].setVisible(processor.parameterValue("v2Mode")<.5); // CLASSIC: only an old project on the classic engine
     power.setToggleState(processor.isModuleOn(),juce::dontSendNotification);power.setButtonText(processor.isModuleOn()?"ON":"BYPASSED");
     const int editing=juce::jlimit(0,15,juce::roundToInt(processor.parameterValue("v2EditNode"))-1);if(editing!=selectedNode){selectedNode=editing;page=-1;}node.setSelectedId(selectedNode+1,juce::dontSendNotification);const int wanted=juce::roundToInt(processor.parameterValue("v2Page"));if(wanted!=page)showPage(wanted);
-    engine.setSelectedId(1+juce::roundToInt(processor.parameterValue("v2Mode")),juce::dontSendNotification);for(auto& c:cells){c->refresh();const bool beats=processor.parameterValue("v2Unit")>.5;if(c->id.contains("Hold")||c->id.contains("Travel"))c->setEnabled(c->id.contains("Beat")==beats);if(c->id=="v2Profile")c->setEnabled(processor.parameterValue("v2Mode")>1.5);}repaint();
+    engine.setSelectedId(1+juce::roundToInt(processor.parameterValue("v2Mode")),juce::dontSendNotification);for(auto& c:cells){c->refresh();const bool beats=processor.parameterValue("v2Unit")>.5;if(c->id.contains("Hold")||c->id.contains("Travel"))c->setEnabled(c->id.contains("Beat")==beats);if(c->id=="v2Profile")c->setEnabled(processor.parameterValue("v2Mode")>1.5);}refreshSimple();repaint();
 }
 juce::Rectangle<float> ShirotaV2Panel::contentBounds() const{return {offset.x,offset.y,1180*scale,900*scale};}
 juce::Point<float> ShirotaV2Panel::design(juce::Point<float> p) const{return (p-offset)/scale;}
@@ -104,14 +174,14 @@ void ShirotaV2Panel::resized()
 {
     scale=std::min(getWidth()/1180.f,getHeight()/900.f);offset={(getWidth()-1180*scale)*.5f,(getHeight()-900*scale)*.5f};canvas.setSize(1180,900);canvas.setTransform(juce::AffineTransform::scale(scale).translated(offset));
     engine.setBounds(810,35,314,33);power.setBounds(810,75,110,27);for(int i=0;i<5;++i)tabs[static_cast<size_t>(i)].setBounds(425+i*140,115,134,30);
-    legacy->setBounds(0,150,1180,740);node.setBounds(56,431,240,30);restart.setBounds(310,431,210,30);help.setBounds(56,850,1068,42);layoutCells();
+    legacy->setBounds(0,150,1180,740);if(simple)simple->setBounds(0,150,1180,740);node.setBounds(56,431,240,30);restart.setBounds(310,431,210,30);help.setBounds(56,850,1068,42);layoutCells();
 }
 void ShirotaV2Panel::paint(juce::Graphics& graphics)
 {
     auto& g=graphics;juce::Graphics::ScopedSaveState state(g);g.addTransform(juce::AffineTransform::scale(scale).translated(offset));g.drawImageAt(background,0,0);
     steel::nameplate(g,{425,20,350,82},"HamloShirota","MODEL SHR-3","No. 2026");steel::engraved(g,"ENGINE",{810,10,314,22},14);steel::engraved(g,processor.presetModified()?"MODIFIED":"LOADED",{932,77,192,20},13,processor.presetModified()?juce::Colour(0xffe5be62):steel::stencilDim);
     const auto reading=processor.modernReading();
-    if(page!=4){steel::lcdWindow(g,{56,158,1068,25});steel::lcdText(g,{62,158,1056,25},"CORRELATION "+juce::String(reading.correlation,2)+"     GUARD "+juce::String(reading.guardDb,1)+" dB     POSITION "+juce::String(reading.azimuth,1)+" deg",14);}
+    steel::engraved(g,"ADVANCED",{565,97,414,16},11,steel::stencilDim);if(page!=4&&page!=0){steel::lcdWindow(g,{56,158,1068,25});steel::lcdText(g,{62,158,1056,25},"CORRELATION "+juce::String(reading.correlation,2)+"     GUARD "+juce::String(reading.guardDb,1)+" dB     POSITION "+juce::String(reading.azimuth,1)+" deg",14);}
     if(page==3)
     {
         const juce::Point<float> center{970,738};constexpr float radius=78;g.setColour(steel::stencilDim);g.drawEllipse(center.x-radius,center.y-radius,radius*2,radius*2,1);steel::engraved(g,"FRONT",{925,632,90,20},13);steel::engraved(g,"BACK",{925,820,90,20},13);steel::engraved(g,"L",{850,728,25,20},14);steel::engraved(g,"R",{1065,728,25,20},14);
