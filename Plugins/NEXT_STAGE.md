@@ -1,3 +1,27 @@
+# Owner session / 2026-11-30 (continue on another PC)
+
+Owner rules for every Hamlo mixing plug-in (FL Studio feedback): SIMPLE first (few big knobs, fast audible
+result), ADVANCED = all controls of the SAME engine; Legacy engines only for old projects (the plug-ins are not
+in anyone's projects yet, so old presets may be changed freely). Presets come from the in-editor library (click
+the CRT). A preset must audibly improve its source: quieter or "ringing" output counts as worse.
+
+Done (commit "Hamlo plug-ins: preset library, SIMPLE pages ..."): shared PresetScreen library, no corner bolts,
+Mag without reels, Revolution ADVANCED GENERATE = SIMPLE's generator, Shirota and Verb SIMPLE pages, Echo
+`scoreKeepDry` + Verb KEEP DRY on for new instances, Verb shimmer presets no longer sing. Rack pins in
+`Assets/Presets/HamloRack/Design/native-contract.json` follow these trees.
+
+Next, measured by `tools/PresetAudit` (README there; material `out/rack-complete/material-v2` is local):
+1. Loudness: 25..60 % of Comp / Mag / RedWall / Udarnik / Fader genre presets move level > 3 dB
+   (Comp down to -11, RedWall up to +13, Fader "Keys Level" down to -23). Owner did not choose this yet.
+2. Shirota: 8 drum-bus presets peak +1..+4 dBFS (Break Panorama, Rear Room, Center Anchor).
+3. Mag: 808 distortion presets leave a noise/hum tail about -28 dB after the sound.
+4. Verb small rooms (Kick Room, Drum Warehouse, Reverse Break): metallic peak +13..16 dB at 6.7..7 kHz on drums.
+5. Zastava: many gate presets never close on sustained material (bit-exact pass-through).
+6. Owner listening in FL of everything above; HamloRack rebuild after any Plugins/ change needs a commit and
+   new `source_tree` pins (git rev-parse HEAD:Plugins/<Name>).
+
+---
+
 # Current local rack integration / 2026-11-22
 
 Read `../docs/hamlorack/RACK_COMPLETE.md` and the final bank receipt first.
