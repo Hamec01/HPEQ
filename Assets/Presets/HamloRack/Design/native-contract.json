@@ -2690,10 +2690,10 @@
       "version": "0.5.1"
     },
     "HamloShirota": {
-      "imported_tree": "6cbe9b01024bd68f8bb47dde789ee99971aab93c",
+      "imported_tree": "bd5d287d2f3f042de40b3dad590d7e45bd1df51a",
       "source_checkout": "HamloShirota",
       "source_commit": "ea316b0ea17763303188d06dce14dd9e8e3ffd37",
-      "source_tree": "6cbe9b01024bd68f8bb47dde789ee99971aab93c",
+      "source_tree": "bd5d287d2f3f042de40b3dad590d7e45bd1df51a",
       "version": "0.2.0"
     },
     "HamloUdarnik": {
