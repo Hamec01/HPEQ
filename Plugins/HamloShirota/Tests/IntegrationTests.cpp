@@ -73,13 +73,32 @@ public:
             }
         }
         beginTest("Actual integrated binaural impulse equals the independent embedded filter for all profiles and both sides");
-        juce::AudioBuffer<float> impulse(2,4096);impulse.clear();impulse.setSample(0,512,.5f);impulse.setSample(1,512,.5f);
+        // first run used a 0.5 impulse: profile 2's strongest tap took the output over -0.3 dBFS, where the output
+        // ceiling (owner 2026-11-30) now acts. The test is about the filter, so the impulse stays under the ceiling.
+        juce::AudioBuffer<float> impulse(2,4096);impulse.clear();impulse.setSample(0,512,.25f);impulse.setSample(1,512,.25f);
         std::vector<float> bank(3*72*2*512);std::memcpy(bank.data(),ShirotaHrtf::production_bin,bank.size()*4);
         for(int profile=0;profile<3;++profile)for(int direction:{90,270})
         {
             auto convolver=instance(2);convolver->setParameterValue("v2PositionOn",1);convolver->setParameterValue("v2Source",1);convolver->setParameterValue("v2Position",direction==270?-90:90);convolver->setParameterValue("v2Profile",profile);const auto actual=render(*convolver,impulse);double error=0,reference=0;
-            for(int ear=0;ear<2;++ear)for(int i=0;i<4096;++i){const int tap=i-512-64;const double expected=tap>=0&&tap<512?.5*bank[static_cast<size_t>(((profile*72+direction/5)*2+ear)*512+tap)]:0;error+=std::pow(actual.getSample(ear,i)-expected,2);reference+=expected*expected;}
+            for(int ear=0;ear<2;++ear)for(int i=0;i<4096;++i){const int tap=i-512-64;const double expected=tap>=0&&tap<512?.25*bank[static_cast<size_t>(((profile*72+direction/5)*2+ear)*512+tap)]:0;error+=std::pow(actual.getSample(ear,i)-expected,2);reference+=expected*expected;}
             expect(error/std::max(reference,1e-30)<1e-9,"Integrated FIR error <=-90dB");
+        }
+        beginTest("Output ceiling: a wide drum bus never leaves -0.3 dBFS, independent of the block size");
+        {
+            auto loud=hamlo::test::drums(2.);loud.applyGain(.89f/juce::jmax(1e-9f,loud.getMagnitude(0,loud.getNumSamples()))); // -1 dBFS
+            auto blocks=[&](int block)
+            {
+                auto q=instance(1);q->setParameterValue("v2Width",4);q->setParameterValue("v2HighWidth",4);q->setParameterValue("v2Generate",1.5f);
+                q->prepareToPlay(48000,256);auto out=loud;juce::MidiBuffer midi;
+                for(int pos=0;pos<out.getNumSamples();pos+=block){juce::AudioBuffer<float> part(out.getArrayOfWritePointers(),2,pos,juce::jmin(block,out.getNumSamples()-pos));q->processBlock(part,midi);}
+                return out;
+            };
+            const auto y=blocks(127);
+            expect(y.getMagnitude(0,y.getNumSamples())<=.96605088f+1e-6f,"no sample over -0.3 dBFS");
+            auto open=instance(1);open->setParameterValue("v2Width",4);open->setParameterValue("v2HighWidth",4);open->setParameterValue("v2Generate",1.5f);open->setParameterValue("v2Output",-24);
+            // the same chain 24 dB lower stays under the ceiling: scaled back up, it shows the over the ceiling removed
+            const auto quiet=render(*open,loud);expect(quiet.getMagnitude(0,quiet.getNumSamples())*15.848932f>1.f,"without the ceiling this drum bus would go over 0 dBFS");
+            for(int block:{1,64,4096})expect(hamlo::test::bitExact(blocks(block),y),"ceiling result does not depend on the block size");
         }
     }
 };

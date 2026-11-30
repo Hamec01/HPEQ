@@ -13,6 +13,7 @@ void V2Integrated::prepare(double fs,int block)
     spatial.prepare(fs,block);motion.prepare(fs);steps=std::max(1,static_cast<int>(std::ceil(.02*fs)));
     dryDelay.prepare(static_cast<int>(std::lround(.0025*fs)));for(auto& c:dry)c.assign(static_cast<size_t>(block),0);
     mix.reset(1);gain.reset(1);mono.reset(0);started=false;hasPath=false;
+    release=1-std::exp(-1/(.06*fs));clearCeiling();
 }
 void V2Integrated::targets(const v2::Controls& c,bool on) noexcept
 {
@@ -47,5 +48,23 @@ void V2Integrated::process(float* l,float* r,int n,double bpm) noexcept
         const float right=m==0?ptrs[1][i]:(m==1?r[i]:ptrs[1][i]+m*(r[i]-ptrs[1][i]));
         const float mid=.5f*(left+right);l[i]=(left+mn*(mid-left))*g;r[i]=(right+mn*(mid-right))*g;
     }
+    // Output ceiling (owner 2026-11-30: wide presets must not push the output over the threshold).
+    // The V2 path already uses the whole fixed 2.5 ms latency, so the ceiling has no look-ahead: on the first
+    // sample over -0.3 dBFS the linked stereo gain drops at once to what that sample needs and recovers over
+    // 60 ms. No over can pass; below the ceiling (gain 1) the samples are untouched, bit for bit.
+    constexpr double ceiling=0.96605088; // -0.3 dBFS
+    double minGain=1;
+    for(int i=0;i<n;++i)
+    {
+        const double peak=std::max(std::abs(static_cast<double>(l[i])),std::abs(static_cast<double>(r[i])));
+        if(ceilingGain==1&&peak<=ceiling)continue;
+        const double needed=peak>ceiling?ceiling/peak:1.;
+        ceilingGain=needed<ceilingGain?needed:std::min(needed,ceilingGain+release*(1-ceilingGain));
+        if(ceilingGain>1-1e-7)ceilingGain=1;
+        if(ceilingGain==1)continue;
+        minGain=std::min(minGain,ceilingGain);
+        l[i]=static_cast<float>(l[i]*ceilingGain);r[i]=static_cast<float>(r[i]*ceilingGain);
+    }
+    ceilingReduction=20*std::log10(std::max(minGain,1e-6));
 }
 }
