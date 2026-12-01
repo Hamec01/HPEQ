@@ -29,6 +29,7 @@ VersionInfoCopyright=Copyright (C) 2026 HamloProd
 PrivilegesRequired=admin
 OutputBaseFilename=HamloUdarnik_VST3_Setup_{#MyAppVersion}
 DefaultDirName={commoncf64}\VST3\HamloUdarnik.vst3
+UsePreviousAppDir=no
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible
