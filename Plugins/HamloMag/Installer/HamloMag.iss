@@ -17,7 +17,7 @@
 #endif
 #define RuntimeRequiredVersion GetFileVersion(VCRedistFile)
 [Setup]
-AppId={{E9BC4BF4-3B9D-44BA-819D-C72CA0344A9F}
+AppId={{7A31623E-66E4-4EEA-8C32-238A2C0F2FB3}
 AppName=HamloMag
 AppVersion={#MyAppVersion}
 AppVerName=HamloMag {#MyAppVersion}
@@ -29,7 +29,6 @@ VersionInfoCopyright=Copyright (C) 2026 HamloProd
 PrivilegesRequired=admin
 OutputBaseFilename=HamloMag_VST3_Setup_{#MyAppVersion}
 DefaultDirName={commoncf64}\VST3\HamloMag.vst3
-UsePreviousAppDir=no
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible

@@ -17,7 +17,7 @@
 #endif
 #define RuntimeRequiredVersion GetFileVersion(VCRedistFile)
 [Setup]
-AppId={{BA5C24E0-CEBE-4D6B-AF66-6D6D805517E1}
+AppId={{7A31623E-66E4-4EEA-8C32-238A2C0F2FB3}
 AppName=HamloZastava
 AppVersion={#MyAppVersion}
 AppVerName=HamloZastava {#MyAppVersion}
@@ -29,7 +29,6 @@ VersionInfoCopyright=Copyright (C) 2026 HamloProd
 PrivilegesRequired=admin
 OutputBaseFilename=HamloZastava_VST3_Setup_{#MyAppVersion}
 DefaultDirName={commoncf64}\VST3\HamloZastava.vst3
-UsePreviousAppDir=no
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible

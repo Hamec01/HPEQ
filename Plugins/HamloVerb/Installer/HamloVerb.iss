@@ -17,7 +17,7 @@
 #endif
 #define RuntimeRequiredVersion GetFileVersion(VCRedistFile)
 [Setup]
-AppId={{584C3D86-FDC8-4113-831D-90F0DA86E5B6}
+AppId={{7A31623E-66E4-4EEA-8C32-238A2C0F2FB3}
 AppName=HamloVerb
 AppVersion={#MyAppVersion}
 AppVerName=HamloVerb {#MyAppVersion}
@@ -29,7 +29,6 @@ VersionInfoCopyright=Copyright (C) 2026 HamloProd
 PrivilegesRequired=admin
 OutputBaseFilename=HamloVerb_VST3_Setup_{#MyAppVersion}
 DefaultDirName={commoncf64}\VST3\HamloVerb.vst3
-UsePreviousAppDir=no
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible

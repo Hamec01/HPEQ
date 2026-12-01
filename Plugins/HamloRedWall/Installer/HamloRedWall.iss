@@ -17,7 +17,7 @@
 #endif
 #define RuntimeRequiredVersion GetFileVersion(VCRedistFile)
 [Setup]
-AppId={{DB23D8D5-5B07-4C3C-9C65-F6A9B975D9C4}
+AppId={{7A31623E-66E4-4EEA-8C32-238A2C0F2FB3}
 AppName=HamloRedWall
 AppVersion={#MyAppVersion}
 AppVerName=HamloRedWall {#MyAppVersion}
@@ -29,7 +29,6 @@ VersionInfoCopyright=Copyright (C) 2026 HamloProd
 PrivilegesRequired=admin
 OutputBaseFilename=HamloRedWall_VST3_Setup_{#MyAppVersion}
 DefaultDirName={commoncf64}\VST3\HamloRedWall.vst3
-UsePreviousAppDir=no
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible
