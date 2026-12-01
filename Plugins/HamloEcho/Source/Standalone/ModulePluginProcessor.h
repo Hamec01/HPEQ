@@ -64,6 +64,21 @@ public:
     // owner 2026-11-30: a new instance (no project state, no program chosen) starts with KEEP DRY on; projects keep theirs
     bool startKeepDryIfFresh();
 
+    // SIMPLE / ADVANCED (owner 2026-12-01). Both pages edit the same Note Score; QUICK's separate recipe is retired.
+    // startMove: write a QUICK move into the score as a starting point (MIX stays; a dry MIX opens to 35 %).
+    void startMove(int style);
+    // TIME on SIMPLE: every enabled echo and the loop x2 (slower) or x0.5 (faster); synced divisions stay synced.
+    // canScaleTime is false when one of them would leave its range or has no synced division at that length.
+    bool canScaleTime(double factor) const;
+    void scaleTime(double factor);
+    // a 0.2.2 state with QUICK on: its effective score (bit-identical audio, as EDIT IN NOTE SCORE did); a clean
+    // preset label stays clean. Returns true when it converted.
+    bool retireQuick();
+    // the editor page: 0 = SIMPLE, 1 = ADVANCED. New instances open SIMPLE; projects reopen where they were
+    // (projects from before this have no page: QUICK on -> SIMPLE, otherwise ADVANCED, the page they showed).
+    int editorPage() const noexcept { return editorPageValue.load(std::memory_order_relaxed); }
+    void setEditorPage(int page) noexcept { editorPageValue.store(page == 0 ? 0 : 1, std::memory_order_relaxed); }
+
 private:
     dsp::FxSlotParams currentSlot(bool active) const noexcept;
     dsp::Transport currentTransport() noexcept;
@@ -91,6 +106,7 @@ private:
     std::atomic<bool> restorePending{false};
     juce::CriticalSection stateWriter;
     std::atomic<bool> freshInstance{false};
+    std::atomic<int> editorPageValue{0};
     std::atomic<float> scoreMeter{-120};
     std::atomic<bool> hasRetiringTail{false};
     juce::AudioBuffer<float> dry;

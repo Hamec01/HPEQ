@@ -1,5 +1,6 @@
 #include "UI/ScorePanel.h"
 #include "Standalone/QuickControls.h"
+#include "Core/ModulePresets.h"
 #include <algorithm>
 
 namespace hpeq::ui
@@ -36,7 +37,7 @@ ScorePanel::ScorePanel(standalone::ModulePluginProcessor& p):processor(p),canvas
     const char* groups[]{"VOCAL","DRUMS","SAMPLES","SYNTH","ATMOSPHERE"};
     for(int i=0;i<6;++i)
     {
-        auto& button=tabs[static_cast<size_t>(i)];canvas.addAndMakeVisible(button);button.setButtonText(pages[i]);button.setBounds(32+186*(i==5?0:i+1),234,178,30);
+        auto& button=tabs[static_cast<size_t>(i)];canvas.addAndMakeVisible(button);button.setButtonText(pages[i]);button.setBounds(32+223*juce::jmin(i,4),234,215,30);
         button.onClick=[this,i]{selectPage(i);};
     }
     for(int i=0;i<5;++i)
@@ -88,33 +89,56 @@ ScorePanel::ScorePanel(standalone::ModulePluginProcessor& p):processor(p),canvas
     canvas.addAndMakeVisible(detailTap);detailTap.setBounds(685,288,400,30);
     for(int t=0;t<8;++t)detailTap.addItem("Reflection "+juce::String(t+1)+" details",t+1);
     detailTap.setSelectedId(1);detailTap.onChange=[this]{selectedTap=detailTap.getSelectedId()-1;showPage(page);};
-    canvas.addAndMakeVisible(loadStart);loadStart.setBounds(820,94,170,28);loadStart.onClick=[this]{if(onLoadStart)onLoadStart();};
+    canvas.addAndMakeVisible(loadStart);loadStart.setBounds(945,130,185,26);loadStart.onClick=[this]{if(onLoadStart)onLoadStart();};
     loadStart.setTooltip("Load the first preset matching the current genre and category. Filtering alone does not load a recipe.");
     canvas.addAndMakeVisible(power);power.setBounds(1040,94,90,28);power.setClickingTogglesState(true);power.setButtonText("BYPASS");
     powerLink=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(processor.valueTreeState(),"bypass",power);
     for(int i=0;i<8;++i)
     {
         auto& b=quickMoves[static_cast<size_t>(i)];canvas.addAndMakeVisible(b);
-        b.setButtonText(standalone::quickName(i));b.setBounds(45+137*i,290,130,32);
-        b.setTooltip(standalone::quickDescription(i));b.onClick=[this,i]{auto* param=processor.parameter("quickStyle");param->beginChangeGesture();processor.setParameterValue("quickStyle",i);param->endChangeGesture();canvas.repaint();};
+        b.setButtonText(standalone::quickName(i));b.setBounds(45+137*i,182,130,34);
+        b.setTooltip(juce::String(standalone::quickDescription(i))+" Starts a new echo: replaces the current one (MIX stays).");
+        b.onClick=[this,i]{processor.startMove(i);startedMove=i;showPage(page);};
     }
-    add("quickTime",5,{85,390,270,270});add("quickMotion",5,{455,390,270,270});add("quickSpace",5,{825,390,270,270});
-    add("quickSync",5,{105,678,230,60});
-    add("scoreMix",5,{75,810,650,95},juce::Slider::LinearHorizontal);
-    add("scoreOutput",5,{975,880,150,60},juce::Slider::LinearHorizontal);
-    canvas.addAndMakeVisible(expandQuick);expandQuick.setBounds(418,710,346,38);
-    expandQuick.setTooltip("Transfer this exact move into the full Note Score editor. Mix and the running sound are retained. Full-page tabs without this button restore your stored detailed score.");
-    expandQuick.onClick=[this]{processor.expandQuickToScore();lastQuick=false;showPage(0);};
-    lastQuick=processor.parameterValue("quickEnabled")>.5;showPage(lastQuick?5:0);startTimerHz(10);
+    // SIMPLE (owner 2026-12-01): pick a preset or a move, then five knobs. They are the Note Score's own controls,
+    // so ADVANCED shows the same sound in detail.
+    const char* simpleKnobs[]{"scoreFeedback","scoreHighCut","scoreSpaceMix","scoreWidth","scoreMix"};
+    const char* simpleNames[]{"REPEATS","TONE","SPACE","WIDTH","MIX"};
+    for(int i=0;i<5;++i)add(simpleKnobs[i],kSimple,{45+183*(i+1),286,173,236},juce::Slider::RotaryHorizontalVerticalDrag,-1,simpleNames[i]);
+    for(auto& c:controls)if(c->page==kSimple&&c->id=="scoreHighCut"&&c->slider)
+    {
+        c->slider->setTextValueSuffix({});
+        c->slider->textFromValueFunction=[](double hz){return hz>=19999?juce::String("OPEN"):juce::String(hz/1000,1)+" kHz";};
+        c->slider->valueFromTextFunction=[](const juce::String& t){const double v=t.getDoubleValue();return t.containsIgnoreCase("open")?20000.:v<100?v*1000:v;};
+        c->slider->setTooltip("TONE: darker echoes to the left (high cut), OPEN = full brightness. The dry signal is not filtered.");
+        c->slider->updateText();
+    }
+    add("scoreDuck",kSimple,{45,566,250,58},juce::Slider::LinearHorizontal,-1,"DUCK (QUIETER WHILE YOU PLAY)");
+    add("scoreOutput",kSimple,{315,566,250,58},juce::Slider::LinearHorizontal,-1,"ECHO LEVEL");
+    add("scoreFreeze",kSimple,{600,566,160,58},juce::Slider::RotaryHorizontalVerticalDrag,-1,"FREEZE");
+    add("scoreKeepDry",kSimple,{785,566,160,58},juce::Slider::RotaryHorizontalVerticalDrag,-1,"KEEP DRY");
+    add("scoreRouting",kSimple,{970,566,160,58},juce::Slider::RotaryHorizontalVerticalDrag,-1,"INSERT / SEND");
+    for(auto* b:{&fasterBtn,&slowerBtn})canvas.addAndMakeVisible(*b);
+    fasterBtn.setBounds(53,446,80,30);slowerBtn.setBounds(137,446,80,30);
+    fasterBtn.setTooltip("Every echo and the repeat loop twice as fast (1/4 -> 1/8). Synced echoes stay in time.");
+    slowerBtn.setTooltip("Every echo and the repeat loop twice as slow (1/8 -> 1/4). Synced echoes stay in time.");
+    fasterBtn.onClick=[this]{processor.scaleTime(.5);};slowerBtn.onClick=[this]{processor.scaleTime(2);};
+    for(auto* b:{&simpleBtn,&advancedBtn}){canvas.addAndMakeVisible(*b);b->setClickingTogglesState(false);}
+    simpleBtn.setBounds(820,94,100,28);advancedBtn.setBounds(924,94,110,28);
+    simpleBtn.setTooltip("Presets, moves and five knobs: the fast way to a good echo.");
+    advancedBtn.setTooltip("Every echo of the same sound in detail: notes, timing, actions, bands, space and glitch.");
+    simpleBtn.onClick=[this]{selectPage(kSimple);};advancedBtn.onClick=[this]{selectPage(lastAdvancedPage);};
+    showPage(processor.editorPage()==0?kSimple:0);startTimerHz(10);
 }
 ScorePanel::~ScorePanel(){stopTimer();powerLink.reset();controls.clear();setLookAndFeel(nullptr);}
-void ScorePanel::add(juce::String id,int targetPage,juce::Rectangle<int> bounds,juce::Slider::SliderStyle style,int tap)
+void ScorePanel::add(juce::String id,int targetPage,juce::Rectangle<int> bounds,juce::Slider::SliderStyle style,int tap,juce::String caption)
 {
     const auto& specs=standalone::scoreParameterSpecs();const auto found=std::find_if(specs.begin(),specs.end(),[&](const auto& s){return s.id==id;});
     jassert(found!=specs.end());if(found==specs.end())return;
     auto c=std::make_unique<Control>();c->id=id;c->page=targetPage;c->tap=tap;c->bounds=bounds;
     juce::String title=found->name;if(title.startsWith("Score "))title=title.substring(6);
     if(tap>=0)title=title.fromFirstOccurrenceOf(" ",false,false).fromFirstOccurrenceOf(" ",false,false);
+    if(caption.isNotEmpty())title=caption;
     c->caption.setText(title.toUpperCase(),juce::dontSendNotification);c->caption.setFont(juce::Font(steel::monoFont(12)));
     c->caption.setColour(juce::Label::textColourId,steel::stencil);c->caption.setJustificationType(juce::Justification::centred);
     const int labelHeight=tap>=0&&targetPage==0?14:20;
@@ -195,32 +219,68 @@ juce::String ScorePanel::help(const juce::String& id) const
 }
 void ScorePanel::showPage(int next)
 {
-    page=next;
-    for(auto& c:controls){const bool common=c->page<0&&(page!=5||c->id=="scoreFreeze"||c->id=="scoreRouting"||c->id=="scoreMixLock"||c->id=="scoreKeepDry");const bool visible=common||(c->page==page&&(page!=4||c->tap<0||c->tap==selectedTap));c->caption.setVisible(visible);if(c->slider)c->slider->setVisible(visible);if(c->combo)c->combo->setVisible(visible);}
-    for(int i=0;i<6;++i)tabs[static_cast<size_t>(i)].setToggleState(i==page,juce::dontSendNotification);
-    for(int i=0;i<8;++i){auto& b=quickMoves[static_cast<size_t>(i)];b.setVisible(page==5);b.setToggleState(i==juce::roundToInt(processor.parameterValue("quickStyle")),juce::dontSendNotification);}expandQuick.setVisible(page==5);
-    for(auto& b:categories)b.setVisible(page!=5);
-    fillMode.setVisible(page!=5);fillStep.setVisible(page!=5);fillNotes.setVisible(page!=5);
+    page=next;const bool simple=page==kSimple;
+    if(!simple)lastAdvancedPage=page;
+    canvas.setBounds(0,0,1180,stageHeight());resized();
+    for(auto& c:controls)
+    {
+        // page -1: ADVANCED's shared strip (all five tabs); SOURCE / NOTE LABELS only on REFLECTIONS, where notes are
+        const bool noteRow=c->id=="scoreSource"||c->id=="scoreOctaves";
+        const bool common=c->page<0&&!simple&&(!noteRow||page==0);
+        const bool visible=common||(c->page==page&&(page!=4||c->tap<0||c->tap==selectedTap));
+        c->caption.setVisible(visible);if(c->slider)c->slider->setVisible(visible);if(c->combo)c->combo->setVisible(visible);
+    }
+    for(int i=0;i<6;++i){auto& t=tabs[static_cast<size_t>(i)];t.setVisible(!simple&&i!=kSimple);t.setToggleState(i==page,juce::dontSendNotification);}
+    for(int i=0;i<8;++i){auto& b=quickMoves[static_cast<size_t>(i)];b.setVisible(simple);b.setToggleState(i==startedMove,juce::dontSendNotification);}
+    for(auto* b:{&fasterBtn,&slowerBtn})b->setVisible(simple);
+    simpleBtn.setToggleState(simple,juce::dontSendNotification);advancedBtn.setToggleState(!simple,juce::dontSendNotification);
+    for(auto& b:categories)b.setVisible(!simple);
+    loadStart.setVisible(!simple);
+    fillMode.setVisible(page==0);fillStep.setVisible(page==0);fillNotes.setVisible(page==0);
     for(int t=0;t<8;++t){tapSelectors[static_cast<size_t>(t)].setVisible(page==0);tapSelectors[static_cast<size_t>(t)].setToggleState(t==selectedTap,juce::dontSendNotification);}
     detailTap.setVisible(page==4);canvas.repaint();
+    if(onStageChanged)onStageChanged();
 }
 void ScorePanel::selectPage(int p)
 {
-    const int next=juce::jlimit(0,5,p);processor.setQuickEnabled(next==5);lastQuick=next==5;showPage(next);
+    const int next=juce::jlimit(0,kSimple,p);
+    processor.retireQuick(); // a 0.2.2 QUICK project: its score, same sound
+    processor.setEditorPage(next==kSimple?0:1);showPage(next);
 }
 juce::Rectangle<float> ScorePanel::contentBounds() const
 {
-    return juce::Rectangle<float>(0,0,1180,980).withSizeKeepingCentre(1180,980).transformedBy(canvas.getTransform());
+    return juce::Rectangle<float>(0,0,1180,static_cast<float>(stageHeight())).transformedBy(canvas.getTransform());
 }
 void ScorePanel::resized()
 {
-    const float scale=juce::jmin(getWidth()/1180.f,getHeight()/980.f);
-    canvas.setTransform(juce::AffineTransform::scale(scale).translated((getWidth()-1180*scale)*.5f,(getHeight()-980*scale)*.5f));
+    const float h=static_cast<float>(stageHeight());
+    const float scale=juce::jmin(getWidth()/1180.f,getHeight()/h);
+    canvas.setTransform(juce::AffineTransform::scale(scale).translated((getWidth()-1180*scale)*.5f,(getHeight()-h*scale)*.5f));
 }
+juce::String ScorePanel::simpleTimeText() const
+{
+    const auto& labels=standalone::scoreParameterSpecs()[standalone::scoreparam::FeedbackSync].choices;
+    const auto timeOf=[&](const juce::String& sync,const juce::String& ms)
+    {const int d=juce::roundToInt(processor.parameterValue(sync));return d>0?labels[d]:juce::String(processor.parameterValue(ms),0)+" ms";};
+    for(int t=1;t<=8;++t)if(processor.parameterValue("tap"+juce::String(t)+"On")>.5)
+        return timeOf("tap"+juce::String(t)+"Sync","tap"+juce::String(t)+"Time");
+    return timeOf("scoreFeedbackSync","scoreFeedbackMs");
+}
+juce::String ScorePanel::simpleDescription() const
+{
+    if(startedMove>=0)return juce::String(standalone::quickName(startedMove))+": "+standalone::quickDescription(startedMove);
+    const int program=processor.getCurrentProgram();
+    const auto& bank=hpeq::presets::factoryModulePresets(processor.getSpec().type);
+    if(program<=0||program>static_cast<int>(bank.size()))return "Clean start: pick a preset (screen, top left) or a move, then raise MIX.";
+    const auto& preset=bank[static_cast<size_t>(program-1)];
+    const juce::String name(preset.name),note(preset.note);
+    return note.isNotEmpty()?note:name; // the notes start with the preset's own name
+}
+
 void ScorePanel::Canvas::paint(juce::Graphics& g)
 {
-    if(background.isNull())
-    {background=juce::Image(juce::Image::RGB,1180,980,true);juce::Graphics bg(background);steel::panel(bg,1180,980,4321);steel::nameplate(bg,{410,42,350,94},"HamloEcho","SCORE / STEREO","0421");}
+    if(background.isNull()||background.getHeight()!=getHeight())
+    {background=juce::Image(juce::Image::RGB,1180,getHeight(),true);juce::Graphics bg(background);steel::panel(bg,1180,static_cast<float>(getHeight()),4321);steel::nameplate(bg,{410,42,350,94},"HamloEcho","SCORE / STEREO","0421");}
     g.drawImageAt(background,0,0);owner.draw(g);
 }
 void ScorePanel::Canvas::mouseDown(const juce::MouseEvent& e){owner.keyboardClick(e.position);}
@@ -229,8 +289,28 @@ void ScorePanel::draw(juce::Graphics& g)
     const int source=juce::roundToInt(processor.parameterValue("scoreSource"));
     steel::lcdWindow(g,{820,43,310,38});steel::lcdText(g,{829,45,292,34},"WET "+juce::String(processor.scoreOutputDb(),1)+" dB",16);
     g.setColour(green());g.setFont(juce::Font(steel::monoFont(13)));
-    if(page!=5)g.drawText("MIDI "+juce::String(source)+" / "+juce::String(440*std::pow(2.,(source-69)/12.),2)+" Hz",32,209,240,20,juce::Justification::centred);
-    else g.drawText("QUICK NOTE SCORE   /   Choose a move, shape it, then raise MIX.",45,174,1090,40,juce::Justification::centred);
+    if(page==0)g.drawText("MIDI "+juce::String(source)+" / "+juce::String(440*std::pow(2.,(source-69)/12.),2)+" Hz",32,209,240,20,juce::Justification::centred);
+    if(page==kSimple)
+    {
+        g.setColour(steel::stencilDim);g.setFont(juce::Font(steel::monoFont(13)));
+        g.drawText("1   PICK A PRESET (SCREEN, TOP LEFT)  OR  START FROM A MOVE",45,154,1090,22,juce::Justification::centredLeft);
+        g.setColour(green());g.setFont(juce::Font(steel::monoFont(14)));
+        g.drawFittedText(simpleDescription(),45,222,1090,34,juce::Justification::centred,2);
+        g.setColour(steel::stencilDim);g.setFont(juce::Font(steel::monoFont(13)));
+        g.drawText("2   SHAPE IT",45,262,1090,20,juce::Justification::centredLeft);
+        g.setColour(juce::Colour(0xff101813).withAlpha(.65f));g.fillRoundedRectangle({32,282,1115,250},8);
+        // TIME: what the first echo plays on, and x2 / x0.5 for the whole echo
+        g.setColour(steel::stencil);g.setFont(juce::Font(steel::monoFont(12)));g.drawText("TIME",45,286,183,20,juce::Justification::centred);
+        steel::lcdWindow(g,{58,340,154,60});steel::lcdText(g,{62,342,146,56},simpleTimeText(),22);
+        g.setColour(steel::stencilDim);g.setFont(juce::Font(steel::monoFont(11)));g.drawText("FIRST ECHO",45,404,183,18,juce::Justification::centred);
+        g.drawHorizontalLine(548,32,1147);
+        g.setFont(juce::Font(steel::monoFont(12)));
+        g.drawText("ADVANCED shows this same sound in detail: every echo's note, time, level, pan and action, bands, space, glitch.",45,650,1090,20,juce::Justification::centred);
+        g.setColour(steel::stencilDim);g.drawHorizontalLine(718,32,1147);
+        g.setFont(juce::Font(steel::monoFont(13)));g.setColour(green());
+        g.drawText("HOST "+juce::String(processor.getHostBpm(),1)+" BPM",38,726,1100,23,juce::Justification::centred);
+        return;
+    }
     if(page==0)
     {
         for(int t=0;t<8;++t)
@@ -252,18 +332,15 @@ void ScorePanel::draw(juce::Graphics& g)
         if(page==2){const char* titles[]{"LOW","MID","HIGH"};for(int b=0;b<3;++b)g.drawText(titles[b],65+365*b,401,135,28,juce::Justification::centred);}
         if(page==3)g.drawText("ROOM: discrete space   /   PLATE: dense short loops   /   CLOUD: expanded field",55,735,1070,30,juce::Justification::centred);
         if(page==4)g.drawFittedText("TEXTURE CAPTURE: "+juce::String(processor.parameterValue("scoreGlitchMs"),0)+" ms\nREPEAT: paired fragments  /  STUTTER: x4",65,655,530,105,juce::Justification::centred,3);
-        if(page==5)
-        {
-            const int style=juce::roundToInt(processor.parameterValue("quickStyle"));
-            g.setColour(green());g.drawFittedText(standalone::quickDescription(style),60,338,1060,40,juce::Justification::centred,2);
-            g.setColour(steel::stencilDim);g.setFont(juce::Font(steel::monoFont(12)));
-            g.drawText("RHYTHM",85,665,270,20,juce::Justification::centred);g.drawText("REPEATS + MOVEMENT",455,665,270,20,juce::Justification::centred);g.drawText("AMOUNT + DECAY",825,665,270,20,juce::Justification::centred);
-            g.drawText("Full tabs recall your stored score. EDIT transfers this move without changing its sound.",45,758,1090,20,juce::Justification::centred);
-        }
     }
     g.setColour(steel::stencilDim);g.drawHorizontalLine(797,32,1147);
     g.setFont(juce::Font(steel::monoFont(13)));g.setColour(green());
-    g.drawText("HOST "+juce::String(processor.getHostBpm(),1)+" BPM   |   PITCH CAPTURE: MIN 80 ms   |   DRY / HOST LATENCY: 0 samples",38,948,1100,23,juce::Justification::centred);
+    const char* hints[]{"REFLECTIONS: up to 8 echoes. Click a key to set the selected echo's note (pitch).",
+                        "LOOP / COLOR: how the echoes repeat - feedback, loop time, pitch step and tape colour.",
+                        "FREQUENCY BANDS: low / mid / high echo at their own time, level and pan.",
+                        "SPACE: a room, plate or cloud after, inside or before the echoes.",
+                        "GLITCH / DETAILS: repeat, reverse, stutter and tape stop; one echo's fragment and filters."};
+    g.drawText("HOST "+juce::String(processor.getHostBpm(),1)+" BPM   |   "+juce::String(hints[juce::jlimit(0,4,page)]),38,948,1100,23,juce::Justification::centred);
 }
 void ScorePanel::drawKeyboard(juce::Graphics& g)
 {
@@ -291,10 +368,11 @@ void ScorePanel::keyboardClick(juce::Point<float> p)
 }
 void ScorePanel::timerCallback()
 {
-    const bool quick=processor.parameterValue("quickEnabled")>.5;
-    if(quick!=lastQuick){lastQuick=quick;showPage(quick?5:0);}
-    for(int i=0;i<8;++i)quickMoves[static_cast<size_t>(i)].setToggleState(i==juce::roundToInt(processor.parameterValue("quickStyle")),juce::dontSendNotification);
-    for(auto& c:controls)if(c->id=="quickTime"&&c->slider)c->slider->updateText();
+    // a preset loaded (here or from the host) ends "started from a move"
+    const int program=processor.getCurrentProgram();
+    if(startedMove>=0&&(program!=lastProgram||!processor.presetModified())){startedMove=-1;showPage(page);}
+    lastProgram=program;
+    if(page==kSimple){fasterBtn.setEnabled(processor.canScaleTime(.5));slowerBtn.setEnabled(processor.canScaleTime(2));}
     const bool fl=processor.parameterValue("scoreOctaves")<.5;
     if(fl!=lastFl){lastFl=fl;for(auto& c:controls)if(c->slider&&(c->id=="scoreSource"||c->id.endsWith("Note")))c->slider->updateText();}
     for(int i=0;i<5;++i){const juce::String names[]{"Vocal","Drums","Samples / Keys","Synth","Atmosphere / FX"};categories[static_cast<size_t>(i)].setToggleState(category==names[i],juce::dontSendNotification);}

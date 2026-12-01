@@ -56,25 +56,31 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
             p->readTempo = [this] { return processor.getHostBpm(); };
             installPanel(std::move(p));
     }
+    processor.retireQuick(); // owner 2026-12-01: QUICK's separate recipe becomes the score it plays (same sound)
     scorePanel=std::make_unique<ui::ScorePanel>(processor);addChildComponent(*scorePanel);
+    scorePanel->onStageChanged=[this]{if(presets!=nullptr)resized();};
     scorePanel->onCategory=[this](juce::String group)
     {presets->setFilter(presets->genre()==ui::PresetScreen::kFactory?juce::String("All"):presets->genre(),group.isEmpty()?juce::String("All"):group);};
     scorePanel->onLoadStart=[this]
     {for(int program:presets->filtered())if(program>=8){processor.setCurrentProgram(program);processor.updateHostDisplay(juce::AudioProcessorListener::ChangeDetails().withProgramChanged(true));break;}};
-    modeSelector.addItem("LEGACY ENGINE",1);modeSelector.addItem("NOTE SCORE",2);
+    // the engine choice shows only on the classic engine (old projects, the Classic presets): SIMPLE / ADVANCED
+    // replace it on the Note Score
+    modeSelector.addItem("CLASSIC ENGINE",1);modeSelector.addItem("NOTE SCORE",2);
+    modeSelector.setTooltip("Classic engine: the original HamloEcho delay (old projects and Classic presets). NOTE SCORE: the current engine with SIMPLE / ADVANCED.");
     modeSelector.setColour(juce::ComboBox::backgroundColourId,juce::Colour(0xff102016));
     modeSelector.setColour(juce::ComboBox::textColourId,juce::Colour(0xff76f6a0));
     modeLink=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(processor.valueTreeState(),"echoMode",modeSelector);
-    addAndMakeVisible(modeSelector);
+    addChildComponent(modeSelector);
     // Hamlo line (2026-10-29): the preset screen top left, as on HamloComp / HamloUdarnik / HamloRedWall / HamloMag
     processor.startKeepDryIfFresh();
     presets = std::make_unique<ui::PresetScreen>();
     {
         std::vector<ui::PresetScreen::Entry> entries;
-        entries.push_back({0,{},{},"Default","Clean start: Mix / feedback / space / glitch / pitch = 0"});
+        entries.push_back({0,"Init","Clean","Default","Clean start: Mix / feedback / space / glitch / pitch = 0"});
         const auto& bank=hpeq::presets::factoryModulePresets(processor.getSpec().type);
+        // the presets without a genre are HPEQ's originals on the classic engine: "Classic", not "Factory"
         for (int i = 1; i < processor.getNumPrograms(); ++i)
-        {const auto& p=bank[static_cast<size_t>(i-1)];entries.push_back({i,p.genre,p.group,p.name,p.note});}
+        {const auto& p=bank[static_cast<size_t>(i-1)];const juce::String genre(p.genre);entries.push_back({i,genre.isEmpty()?juce::String("Classic"):genre,p.group,p.name,p.note});}
         presets->setEntries(std::move(entries));
     }
     presets->onSelect = [this](int program)
@@ -86,6 +92,7 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
     };
     addAndMakeVisible(*presets);
     presets->setCurrent(processor.getCurrentProgram(), false);
+    presets->setFilter("All","All"); // owner 2026-12-01: the library opens on every preset, not the current one's genre
 
     const auto& spec = processor.getSpec();
     setResizable(true, true);
@@ -137,14 +144,15 @@ void ModulePluginEditor::setImmediate(const juce::String& id, double value)
 void ModulePluginEditor::timerCallback()
 {
     selectSoftwareRenderer();
-    const int mode=processor.parameterValue("echoMode")>.5?1:0;
+    // views: 0 classic engine, 1 SIMPLE, 2 ADVANCED
+    const int mode=processor.parameterValue("echoMode")>.5?(scorePanel->isSimple()?1:2):0;
     if(mode!=shownMode)
     {
-        shownMode=mode;panel->setVisible(mode==0);scorePanel->setVisible(mode==1);
-        const int height=mode==1?980:760;
+        shownMode=mode;panel->setVisible(mode==0);scorePanel->setVisible(mode!=0);modeSelector.setVisible(mode==0);
+        const int height=mode==2?980:760;
         setResizeLimits(885,juce::roundToInt(height*.75),2360,height*2);
         float scale=getWidth()/1180.f;
-        if(mode==1)if(const auto* display=juce::Desktop::getInstance().getDisplays().getPrimaryDisplay())scale=juce::jmin(scale,(display->userArea.getHeight()-160)/980.f);
+        if(mode==2)if(const auto* display=juce::Desktop::getInstance().getDisplays().getPrimaryDisplay())scale=juce::jmin(scale,(display->userArea.getHeight()-160)/980.f);
         scale=juce::jmax(.75f,scale);
         setSize(juce::roundToInt(1180*scale),juce::roundToInt(height*scale));resized();
     }
@@ -190,7 +198,7 @@ void ModulePluginEditor::resized()
         }
 }
 
-juce::Component* ModulePluginEditor::getPanel() noexcept{return shownMode==1?static_cast<juce::Component*>(scorePanel.get()):panel.get();}
+juce::Component* ModulePluginEditor::getPanel() noexcept{return shownMode>=1?static_cast<juce::Component*>(scorePanel.get()):panel.get();}
 void ModulePluginEditor::selectScorePage(int page){if(scorePanel!=nullptr)scorePanel->selectPage(page);}
 
 } // namespace hpeq::standalone

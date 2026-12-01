@@ -13,9 +13,14 @@ public:
     void resized() override;
     juce::Rectangle<float> contentBounds() const override;
     juce::String helpKeyAt(juce::Point<float>) const override{return {};}
+    // pages 0..4: ADVANCED's tabs (REFLECTIONS .. GLITCH / DETAILS); kSimple: the SIMPLE page (owner 2026-12-01)
+    static constexpr int kSimple=5;
     void selectPage(int p);
+    bool isSimple() const noexcept {return page==kSimple;}
+    int stageHeight() const noexcept {return page==kSimple?760:980;}
     std::function<void(juce::String)> onCategory;
     std::function<void()> onLoadStart;
+    std::function<void()> onStageChanged; // SIMPLE <-> ADVANCED: the stage height changed
 private:
     class HardwareLook final:public juce::LookAndFeel_V4
     {
@@ -44,7 +49,9 @@ private:
         std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> sliderLink;
         std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> comboLink;
     };
-    void add(juce::String id,int page,juce::Rectangle<int>,juce::Slider::SliderStyle style=juce::Slider::RotaryHorizontalVerticalDrag,int tap=-1);
+    void add(juce::String id,int page,juce::Rectangle<int>,juce::Slider::SliderStyle style=juce::Slider::RotaryHorizontalVerticalDrag,int tap=-1,juce::String caption={});
+    juce::String simpleTimeText() const;
+    juce::String simpleDescription() const;
     void showPage(int);
     void draw(juce::Graphics&);
     void drawKeyboard(juce::Graphics&);
@@ -58,7 +65,8 @@ private:
     std::array<juce::TextButton,6> tabs;
     std::array<juce::TextButton,5> categories;
     std::array<juce::TextButton,8> quickMoves;
-    juce::TextButton expandQuick{"EDIT IN NOTE SCORE"};
+    juce::TextButton simpleBtn{"SIMPLE"},advancedBtn{"ADVANCED"},fasterBtn{"FASTER"},slowerBtn{"SLOWER"};
+    int startedMove=-1,lastAdvancedPage=0,lastProgram=-1;
     std::array<juce::TextButton,8> tapSelectors;
     juce::TextButton loadStart{"LOAD START"},power{"ON"};
     juce::TextButton fillNotes{"FILL NOTES"};
@@ -68,7 +76,7 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> powerLink;
     juce::TooltipWindow tooltip;
     int page=0,selectedTap=0;
-    bool lastFl=true,lastQuick=false;
+    bool lastFl=true;
     juce::String category;
 };
 }

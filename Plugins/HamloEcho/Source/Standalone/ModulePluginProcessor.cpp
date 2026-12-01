@@ -288,6 +288,7 @@ void ModulePluginProcessor::getStateInformation(juce::MemoryBlock& destination)
     auto state=parameters.copyState();state.setProperty("selectedProgram",getCurrentProgram(),nullptr);
     state.setProperty("recipeHash",juce::String::toHexString(static_cast<juce::int64>(loadedHash.load(std::memory_order_relaxed))),nullptr);
     state.setProperty("scoreSchema",1,nullptr);
+    state.setProperty("editorPage",editorPage(),nullptr);
     if (auto xml = state.createXml())
         copyXmlToBinary(*xml, destination);
 }
@@ -305,6 +306,8 @@ void ModulePluginProcessor::setStateInformation(const void* data, int size)
                 if(!state.getChildWithProperty("id",spec.id).isValid())
                 {juce::ValueTree child("PARAM");child.setProperty("id",spec.id,nullptr);child.setProperty("value",spec.defaultValue,nullptr);state.addChild(child,-1,nullptr);}
             parameters.replaceState(state);
+            editorPageValue.store(state.hasProperty("editorPage")?(static_cast<int>(state.getProperty("editorPage"))==0?0:1)
+                                                                 :(parameterValue("quickEnabled")>.5?0:1),std::memory_order_relaxed);
             currentProgram.store(juce::jlimit(0,getNumPrograms()-1,static_cast<int>(state.getProperty("selectedProgram",0))),std::memory_order_relaxed);
             const auto baseline=state.getProperty("recipeHash").toString();
             uint64_t savedHash=baseline.isNotEmpty()?static_cast<uint64_t>(baseline.getHexValue64()):parameterHash();
@@ -361,6 +364,79 @@ void ModulePluginProcessor::expandQuickToScore()
     for(int i=0;i<scoreparam::BaseCount;++i)if(r.applies[static_cast<size_t>(i)])
         parameter(scoreParameterSpecs()[static_cast<size_t>(i)].id)->setValueNotifyingHost(r.normalised[static_cast<size_t>(i)]);
     setParameterValue("quickEnabled",0);bulkRevision.fetch_add(1,std::memory_order_release);
+}
+
+void ModulePluginProcessor::startMove(int style)
+{
+    style=juce::jlimit(0,7,style);
+    // the beat each move starts on: ECHO / TAPE / REVERSE 1/4, BOUNCE 1/8 D, NOTE FALL / RISE / TEXTURE 1/8, CLOUD 1/2
+    constexpr int division[]{8,8,6,5,5,8,5,10};
+    const auto r=quickRecipe(style,quickTimeForDivision(division[style]),.5f,.3f,true);
+    const juce::ScopedLock lock(stateWriter);bulkRevision.fetch_add(1,std::memory_order_acq_rel);
+    for(int i=0;i<scoreparam::BaseCount;++i)if(r.applies[static_cast<size_t>(i)])
+        parameter(scoreParameterSpecs()[static_cast<size_t>(i)].id)->setValueNotifyingHost(r.normalised[static_cast<size_t>(i)]);
+    setParameterValue("quickEnabled",0);setParameterValue("quickStyle",style);
+    if(parameterValue("scoreMix")<.05)setParameterValue("scoreMix",.35);
+    bulkRevision.fetch_add(1,std::memory_order_release);
+}
+
+namespace
+{
+// beats of the sync choices {"Free","1/32","1/16","1/16 D","1/8 T","1/8","1/8 D","1/4 T","1/4","1/4 D","1/2","1/1"}
+constexpr double kDivisionBeats[]{0,.125,.25,.375,1./3,.5,.75,2./3,1,1.5,2,4};
+int scaledDivision(int division,double factor)
+{
+    if(division<=0||division>11)return -1;
+    for(int i=1;i<12;++i)if(std::abs(kDivisionBeats[i]-kDivisionBeats[division]*factor)<1e-9)return i;
+    return -1;
+}
+struct TimeItem {juce::String sync,ms;double minimum,maximum;bool needed;};
+}
+
+static std::vector<TimeItem> timeItems(const ModulePluginProcessor& p)
+{
+    std::vector<TimeItem> items;
+    items.push_back({"scoreFeedbackSync","scoreFeedbackMs",20,4000,p.parameterValue("scoreFeedback")>1e-4});
+    for(int t=1;t<=8;++t)if(p.parameterValue("tap"+juce::String(t)+"On")>.5)
+        items.push_back({"tap"+juce::String(t)+"Sync","tap"+juce::String(t)+"Time",1,4000,true});
+    return items;
+}
+
+bool ModulePluginProcessor::canScaleTime(double factor) const
+{
+    bool any=false;
+    for(const auto& item:timeItems(*this))
+    {
+        const int sync=juce::roundToInt(parameterValue(item.sync));
+        const double ms=parameterValue(item.ms)*factor;
+        const bool ok=sync>0?scaledDivision(sync,factor)>0:ms>=item.minimum-1e-6&&ms<=item.maximum+1e-6;
+        if(!ok&&item.needed)return false;
+        any=any||(ok&&item.needed);
+    }
+    return any;
+}
+
+void ModulePluginProcessor::scaleTime(double factor)
+{
+    if(!canScaleTime(factor))return;
+    const juce::ScopedLock lock(stateWriter);bulkRevision.fetch_add(1,std::memory_order_acq_rel);
+    for(const auto& item:timeItems(*this))
+    {
+        const int sync=juce::roundToInt(parameterValue(item.sync));
+        if(sync>0){if(const int d=scaledDivision(sync,factor);d>0)setParameterValue(item.sync,d);}
+        else if(const double ms=parameterValue(item.ms)*factor;ms>=item.minimum-1e-6&&ms<=item.maximum+1e-6)
+            setParameterValue(item.ms,juce::jlimit(item.minimum,item.maximum,ms));
+    }
+    bulkRevision.fetch_add(1,std::memory_order_release);
+}
+
+bool ModulePluginProcessor::retireQuick()
+{
+    if(parameterValue("quickEnabled")<.5)return false;
+    const bool clean=!presetModified();
+    expandQuickToScore();
+    if(clean)loadedHash.store(parameterHash(),std::memory_order_relaxed);
+    return true;
 }
 
 int ModulePluginProcessor::getNumPrograms()

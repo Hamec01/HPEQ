@@ -1,4 +1,4 @@
-// HamloEcho_Snapshot <out.png> [program] [score] [page] [width] [library]: the page (the editor with the preset screen) at its design size.
+// HamloEcho_Snapshot <out.png> [program] [score] [page: 0..4 ADVANCED tabs, 5 SIMPLE] [width] [library]: the page (the editor with the preset screen) at its design size.
 
 #include <memory>
 
@@ -19,7 +19,7 @@ int main(int argc, char* argv[])
     std::unique_ptr<juce::AudioProcessorEditor> e(p.createEditor());
     const int width=argc>5?juce::String(argv[5]).getIntValue():p.getSpec().editorWidth;
     e->setSize(width,juce::roundToInt(width*(score?980.f:760.f)/1180.f));
-    if(auto* editor=dynamic_cast<hpeq::standalone::ModulePluginEditor*>(e.get()))if(score&&argc>4)editor->selectScorePage(juce::String(argv[4]).getIntValue());
+    if(auto* editor=dynamic_cast<hpeq::standalone::ModulePluginEditor*>(e.get()))if(score&&argc>4){const int page=juce::String(argv[4]).getIntValue();editor->selectScorePage(page);e->setSize(width,juce::roundToInt(width*(page==5?760.f:980.f)/1180.f));}
     if(argc>6&&juce::String(argv[6]).getIntValue()!=0)if(auto* editor=dynamic_cast<hpeq::standalone::ModulePluginEditor*>(e.get()))editor->getPresetScreen().openLibrary();
     const auto image = e->createComponentSnapshot(e->getLocalBounds(), true, 1.0f);
     juce::File out = juce::File::getCurrentWorkingDirectory().getChildFile(argv[1]);
