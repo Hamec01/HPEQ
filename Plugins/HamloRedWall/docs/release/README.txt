@@ -1,4 +1,4 @@
-HamloRedWall 0.3.0 - limiter, VST3, Windows x64 (HamloProd)
+HamloRedWall 0.4.0 - limiter, VST3, Windows x64 (HamloProd)
 
 Controls
   LOUDNESS   pushes the signal into the limiter (0 .. -30 dB threshold): louder, never over LIMIT
@@ -14,6 +14,10 @@ Controls
   DRIVE      harmonics before the limiter, mostly odd, oversampled: edge and presence (0 = off)
   TUBE       warmth and weight: even harmonics and softly rounded peaks - fatter, never a higher peak (0 = off)
   ENGINE     V2 (true peak on a finer grid) or CLASSIC (exactly the limiter of HPEQ); older projects open in CLASSIC
+  TWO STAGE  ON: a slow stage takes the body of the music, a fast look-ahead stage only the short peaks - cleaner
+             bass, less ducking, a little louder (0.4.0; OFF = the one-stage limiter, older projects open OFF)
+  ATTACK     TWO STAGE: how fast the slow stage reacts (1 .. 1000 ms; short = denser, long = punchier)
+  TRANSIENTS TWO STAGE: channel link of the fast stage (0 = a hit on one side leaves the other); LINK sets the slow stage
   ON         the lamp switch; off = the dry signal (20 ms crossfade)
 
 Presets: the screen top left. GENRE and GROUP (click to choose), the arrows step through the presets of
@@ -26,7 +30,8 @@ genre's tempo. Their LOUDNESS assumes tracks around -18 dBFS RMS (mixes -14).
 Factory presets (the DAW's program list): Default, Safe Ceiling, Streaming -1 dBTP, Loud Master, Soft Clip Push,
 Drum Peak Catcher, Broadcast -2 dB (these six run CLASSIC), and the v2 presets Clean V2 Master, Warm Master,
 Fat Loud Master, Streaming Warm -1 dBTP, Edge Push, Boom Bap Weight, Trap 808 Glue, Drum Bus Crunch, Drum Bus Thick,
-Vocal Presence, Keys Warmth, Parallel Smash.
+Vocal Presence, Keys Warmth, Parallel Smash; after the genre presets the 0.4.0 TWO STAGE presets Two Stage Clean
+Master, Two Stage Loud Master, Two Stage Punch Master, Two Stage Dense Master, Two Stage Drum Bus, Two Stage 808 Clean.
 
 Mono and stereo. Latency 11.4 ms at 48 kHz (549 samples) (fixed, reported to the DAW).
 

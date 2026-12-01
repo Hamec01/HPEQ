@@ -272,7 +272,7 @@ public:
         beginTest("Programs: Default, the 6 HPEQ limiter presets (CLASSIC) and 12 v2 presets; Default restores");
         {
             HamloRedWallProcessor p;
-            expectEquals(p.getNumPrograms(), 219); // + the 200 genre presets
+            expectEquals(p.getNumPrograms(), 225); // + the 200 genre presets + 6 TWO STAGE (0.4.0)
             for (int i = 1; i <= 6; ++i)
             {
                 p.setCurrentProgram(i);
@@ -288,7 +288,7 @@ public:
         }
 
         beginTest("Every program at MIX 100 %: drums +12 dB stay under its LIMIT (sample peak); a parallel one (MIX < 100 %) passes the dry part by design");
-        for (int i = 1; i < 219; ++i) // with the 200 genre presets
+        for (int i = 1; i < 225; ++i) // with the 200 genre presets and the 6 TWO STAGE ones
         {
             HamloRedWallProcessor p;
             p.setCurrentProgram(i);
@@ -336,7 +336,7 @@ public:
                 expectEquals(static_cast<int>(groups[genre].size()), 10, genre);
             }
             HamloRedWallProcessor p;
-            const int first = p.getNumPrograms() - 200;
+            const int first = 19; // the first genre preset (18 factory presets before; 0.4.0 appended 6 after the genre ones)
             expect(p.getProgramName(first).startsWith("Boom Bap / Kick / "), p.getProgramName(first));
             p.setCurrentProgram(first);
             expect(!p.programModified());
@@ -355,7 +355,7 @@ public:
                 auto& screen = editor->getPresetScreen();
                 const auto expectedBounds = juce::Rectangle<float>(56.0f, 20.0f, 336.0f, 116.0f).toNearestInt();
                 expect(screen.getBounds() == expectedBounds, screen.getBounds().toString());
-                const int first = p.getNumPrograms() - 200;
+                const int first = 19; // the first genre preset (18 factory presets before; 0.4.0 appended 6 after the genre ones)
                 screen.setFilter("Trap", "Kick");
                 const auto kicks = screen.filtered();
                 expectEquals(static_cast<int>(kicks.size()), 6);
@@ -376,7 +376,7 @@ public:
             expectEquals(q.getCurrentProgram(), p.getNumPrograms() - 1);
         }
 
-        beginTest("Page: 1180 x 820, resizable; knobs, STYLE, levers and ON write the parameters; host changes come back");
+        beginTest("Page: 1180 x 940, resizable; knobs, STYLE, levers and ON write the parameters; host changes come back");
         {
             HamloRedWallProcessor p;
             std::unique_ptr<juce::AudioProcessorEditor> e(p.createEditor());

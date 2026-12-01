@@ -30,6 +30,19 @@ namespace hamlo::dsp
 // HamloRedWall v2 engine (slot kLimEngine 1, docs/REDWALL_V2.md); everything else as above:
 //   TRUE PEAK on an 8x grid (fractions 1/8 .. 7/8, the same 16-tap Kaiser sinc, the same 8-sample delay)
 //   (an asymmetric AUTO-release hold was tried and dropped: +0.0 LU, bass THD 0.22 -> 0.40 %, docs/reports)
+//
+// TWO STAGE (slot kLimTwoStage 1, docs/REDWALL_TWO_STAGE.md), after the pre-delay, before the look-ahead core:
+//   r_c = max(0, 20 log10(level_c / ceiling)) dB;  LINK: r'_c = l max(r_L, r_R) + (1 - l) r_c
+//   held_c = peak hold of r'_c (kTwoStageHoldMs)
+//   slow envelope e_c -> held_c: ATTACK one-pole when rising; falling: RELEASE x kTwoStageSlowReleaseScale
+//   (AUTO: 0.25 x .. 6 x of that by the same 0.3 s hold law as the core)
+//   s_c = 10^(-e_c / 20);  v_c *= s_c, level_c *= s_c  (a gain before the core, so LIMIT holds as before)
+//   the core then runs with TRANSIENTS as its link and its own release (kTwoStageFastReleaseMs)
+// TWO STAGE off: none of this runs (bit-identical).
+// Tuned in HamloRedWall_Lab (docs/REDWALL_TWO_STAGE.md section 4): the fast stage's release, the slow stage's peak
+// hold (20 ms covers a half period down to 25 Hz: 10 ms gave 13 % THD at 30 Hz) and its release relative to RELEASE.
+constexpr double kTwoStageFastReleaseMs = 1.0, kTwoStageHoldMs = 20.0, kTwoStageSlowReleaseScale = 0.25;
+
 class RedWallCore
 {
 public:
@@ -54,6 +67,8 @@ private:
         std::vector<long long> dequeIndex;
         int dequeHead = 0, dequeTail = 0;
         double released = 1.0, runningSum = 0.0, hold = 0.0;
+        double slowEnvelope = 0.0, slowHeld = 0.0, slowHoldFollower = 0.0; // TWO STAGE (dB, dB, 0..1)
+        int slowHoldLeft = 0;
     };
 
     double sampleRate = 48000.0;
@@ -61,6 +76,7 @@ private:
     int coreLookahead = -1;  // Le of the current state
     int preDelay = -1;       // P of the current state
     bool truePeak = false;
+    bool twoStage = false;
     long long counter = 0;
     int prePos = 0, corePos = 0;
     std::array<Channel, kMaxChannels> ch;

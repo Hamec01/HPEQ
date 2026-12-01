@@ -17,18 +17,19 @@ namespace hamlo::ui
 // TRUE PEAK / RELEASE / MONITOR levers, a green CRT with the scrolling gain-reduction history, a GAIN
 // REDUCTION needle meter, ON lamp and toggle. Design coordinates 1180 x 700, scaled to fit. HamloRedWall v2
 // (2026-10-28): the stage grew to 1180 x 820 for a bottom strip with the ENGINE lever and the DRIVE / TUBE knobs.
+// 0.4.0 (docs/REDWALL_TWO_STAGE.md): 1180 x 940, a second strip with the TWO STAGE lever, ATTACK and TRANSIENTS.
 class HamloRedWallPanel final : public juce::Component, public HelpTarget, private juce::Timer
 {
 public:
     // Threshold is labelled LOUDNESS (push), Ceiling LIMIT; Output is the gain after the limiter.
     // Mix = the module's mix; Drive and Tube sit in the strip
-    enum Param { Threshold, Ceiling, Release, Lookahead, Link, Output, Mix, Style, Drive, Tube, NumKnobs };
-    enum Switch { TruePeak, AutoRelease, Monitor, Engine, NumSwitches }; // Engine in the strip
+    enum Param { Threshold, Ceiling, Release, Lookahead, Link, Output, Mix, Style, Drive, Tube, Attack, Transients, NumKnobs };
+    enum Switch { TruePeak, AutoRelease, Monitor, Engine, TwoStage, NumSwitches }; // Engine and TwoStage in the strips
 
     struct Values
     {
-        std::array<double, NumKnobs> knobs { 0.0, -1.0, 60.0, 2.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0 };
-        std::array<int, NumSwitches> switches { 1, 1, 0, 1 };
+        std::array<double, NumKnobs> knobs { 0.0, -1.0, 60.0, 2.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 150.0, 1.0 };
+        std::array<int, NumSwitches> switches { 1, 1, 0, 1, 0 };
         bool on = true;
     };
 

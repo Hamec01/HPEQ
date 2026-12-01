@@ -16,7 +16,7 @@ int main(int argc, char* argv[])
     if (argc < 2)
         return 2;
     hamlo::redwall::HamloRedWallProcessor p;
-    p.setCurrentProgram(argc > 2 ? juce::String(argv[2]).getIntValue() : p.getNumPrograms() - 200);
+    p.setCurrentProgram(argc > 2 ? juce::String(argv[2]).getIntValue() : 19 /* the first genre preset (0.4.0 appended six after them) */);
     std::unique_ptr<juce::AudioProcessorEditor> e(p.createEditor());
     auto* editor = dynamic_cast<hamlo::redwall::HamloRedWallEditor*>(e.get());
     if (editor == nullptr)

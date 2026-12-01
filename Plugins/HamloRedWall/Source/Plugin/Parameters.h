@@ -44,10 +44,14 @@ inline const std::vector<ParameterSpec>& parameterSpecs()
         // the colour stage before the limiter (DSP/RedWallColour.h); 0 = no colour, a state without them loads at 0
         { "drive", "Drive", 0.0f, 1.0f, 0.0f, 1.0f, "", {}, s::kLimDrive },
         { "tube", "Tube", 0.0f, 1.0f, 0.0f, 1.0f, "", {}, s::kLimTube },
+        // 0.4.0, docs/REDWALL_TWO_STAGE.md: the two-stage law; OFF = the one-stage limiter above, bit-identical
+        { "twoStage", "Two Stage", 0.0f, 1.0f, 0.0f, 1.0f, "", { "Off", "On" }, s::kLimTwoStage },
+        { "attackMs", "Attack", 1.0f, 1000.0f, 150.0f, 0.3f, "ms", {}, s::kLimAttackMs },
+        { "transientLink", "Transients", 0.0f, 1.0f, 1.0f, 1.0f, "", {}, s::kLimTransientLink },
     };
     return specs;
 }
 
 constexpr const char* kStateTag = "HamloRedWall";
-constexpr int kEditorWidth = 1180, kEditorHeight = 820; // 700 + the ENGINE / DRIVE / TUBE strip
+constexpr int kEditorWidth = 1180, kEditorHeight = 940; // 700 + the ENGINE / DRIVE / TUBE and TWO STAGE / ATTACK / TRANSIENTS strips
 } // namespace hamlo::redwall

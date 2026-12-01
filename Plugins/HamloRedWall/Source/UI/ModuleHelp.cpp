@@ -25,6 +25,9 @@ const std::map<juce::String, Table>& tables()
             { "drive", { "DRIVE", "Blends in harmonics before the limiter (mostly odd, oversampled): edge and presence. The amount follows LOUDNESS and LIMIT." } },
             { "tube", { "TUBE", "Warmth and weight: even harmonics and softly rounded peaks against the body of the music - fatter, a lower crest factor, never a higher peak." } },
             { "engine", { "ENGINE", "V2: true peak on a finer grid. CLASSIC: exactly the HPEQ limiter (older projects open in CLASSIC)." } },
+            { "twoStage", { "TWO STAGE", "ON: a slow stage takes the body of the music (ATTACK, RELEASE), a fast look-ahead stage only the short peaks - cleaner bass, less ducking, a little louder. OFF: the one-stage limiter." } },
+            { "attackMs", { "ATTACK", "TWO STAGE: how fast the slow stage reacts. Short = it rides the hits too (denser, more ducking); long = hits go to the fast stage (punchier, the body untouched)." } },
+            { "transientLink", { "TRANSIENTS", "TWO STAGE: channel link of the fast stage. 0 % = a hit on one side does not duck the other; LINK then sets the slow stage." } },
             { "monitor", { "MONITOR", "NORMAL; UNITY = hear it at the input level (judge the tone, not the loudness); DELTA = hear only what is removed." } },
         } },
     };

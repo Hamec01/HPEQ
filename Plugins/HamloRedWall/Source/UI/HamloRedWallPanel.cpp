@@ -6,13 +6,13 @@ namespace hamlo::ui
 {
 namespace
 {
-constexpr float kW = 1180.0f, kH = 820.0f; // design stage (700 + the ENGINE / DRIVE / TUBE strip)
+constexpr float kW = 1180.0f, kH = 940.0f; // design stage (700 + the ENGINE / DRIVE / TUBE and TWO STAGE / ATTACK / TRANSIENTS strips)
 constexpr float kPi = juce::MathConstants<float>::pi;
 constexpr float kKnobY = 253.0f, kLabelY = 160.0f, kReadoutY = 337.0f;
 constexpr float kSwitchDialX = 66.0f, kSwitchDialW = 230.0f;
-constexpr float kStripTop = 688.0f, kStripKnobY = 740.0f, kStripKnobScale = 0.6f;
+constexpr float kStripTop = 688.0f, kStripKnobY = 740.0f, kStripKnobScale = 0.6f, kStripStep = 118.0f;
 constexpr int kRowKnobs = 8, kRowSwitches = 3; // the top row and the left column; the rest sit in the strip
-float switchTop(int i) { return i < kRowSwitches ? 372.0f + static_cast<float>(i) * 88.0f : kStripTop; }
+float switchTop(int i) { return i < kRowSwitches ? 372.0f + static_cast<float>(i) * 88.0f : kStripTop + kStripStep * static_cast<float>(i - kRowSwitches); }
 bool inStrip(int knob) { return knob >= kRowKnobs; }
 const juce::Rectangle<float> kCrtBezel { 331.0f, 385.0f, 404.0f, 238.0f };
 const juce::Rectangle<float> kCrtScreen { 349.0f, 403.0f, 368.0f, 182.0f };
@@ -29,18 +29,19 @@ struct MapInfo
 constexpr std::array<MapInfo, HamloRedWallPanel::NumKnobs> kMaps { { { 0.0, -30.0, false }, { -20.0, 0.0, false }, { 1.0, 1000.0, true },
                                                                       { 0.1, 10.0, true }, { 0.0, 1.0, false }, { -24.0, 0.0, false },
                                                                       { 0.0, 1.0, false }, { 0.0, 2.0, false }, { 0.0, 1.0, false },
-                                                                      { 0.0, 1.0, false } } };
+                                                                      { 0.0, 1.0, false }, { 1.0, 1000.0, true }, { 0.0, 1.0, false } } };
 constexpr float kKnobScale = 0.84f; // eight knobs share the 1068 px row
 float knobScaleFor(int knob) { return inStrip(knob) ? kStripKnobScale : kKnobScale; }
 // the strip knobs: the title left of the knob, the readout right of it
-juce::Rectangle<float> stripLabel(juce::Point<float> c) { return { c.x - 172.0f, c.y - 16.0f, 120.0f, 32.0f }; }
+juce::Rectangle<float> stripLabel(juce::Point<float> c) { return { c.x - 212.0f, c.y - 16.0f, 160.0f, 32.0f }; } // fits TRANSIENTS
 juce::Rectangle<float> stripReadout(juce::Point<float> c) { return { c.x + 54.0f, c.y - 16.0f, 96.0f, 32.0f }; }
-constexpr std::array<const char*, HamloRedWallPanel::NumKnobs> kLabels { "Loudness", "Limit", "Release", "Lookahead", "Link", "Output", "Mix", "Style", "Drive", "Tube" };
+constexpr std::array<const char*, HamloRedWallPanel::NumKnobs> kLabels { "Loudness", "Limit", "Release", "Lookahead", "Link", "Output", "Mix", "Style", "Drive", "Tube", "Attack", "Transients" };
 const std::array<juce::StringArray, HamloRedWallPanel::NumSwitches> kSwitchOptions { juce::StringArray { "Off", "On" },
                                                                                      juce::StringArray { "Manual", "Auto" },
                                                                                      juce::StringArray { "Normal", "Unity", "Delta" },
-                                                                                     juce::StringArray { "Classic", "V2" } };
-constexpr std::array<const char*, HamloRedWallPanel::NumSwitches> kSwitchLabels { "True Peak", "Release", "Monitor", "Engine" };
+                                                                                     juce::StringArray { "Classic", "V2" },
+                                                                                     juce::StringArray { "Off", "On" } };
+constexpr std::array<const char*, HamloRedWallPanel::NumSwitches> kSwitchLabels { "True Peak", "Release", "Monitor", "Engine", "Two Stage" };
 } // namespace
 
 const juce::StringArray& HamloRedWallPanel::styleNames()
@@ -51,19 +52,20 @@ const juce::StringArray& HamloRedWallPanel::styleNames()
 
 const char* HamloRedWallPanel::keyFor(Param p)
 {
-    static constexpr const char* keys[] { "thresholdDb", "ceilingDb", "releaseMs", "lookaheadMs", "link", "outputDb", "mix", "style", "drive", "tube" };
+    static constexpr const char* keys[] { "thresholdDb", "ceilingDb", "releaseMs", "lookaheadMs", "link", "outputDb", "mix", "style", "drive", "tube",
+                                          "attackMs", "transientLink" };
     return keys[p];
 }
 
 const char* HamloRedWallPanel::keyFor(Switch s)
 {
-    static constexpr const char* keys[] { "truePeak", "autoRelease", "monitor", "engine" };
+    static constexpr const char* keys[] { "truePeak", "autoRelease", "monitor", "engine", "twoStage" };
     return keys[s];
 }
 
 double HamloRedWallPanel::defaultFor(Param p)
 {
-    static constexpr double d[] { 0.0, 0.0, 60.0, 2.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0 }; // = defaultModule(Limiter), mix 100 %; no colour
+    static constexpr double d[] { 0.0, 0.0, 60.0, 2.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 150.0, 1.0 }; // = defaultModule(Limiter), mix 100 %; no colour
     return d[p];
 }
 
@@ -73,9 +75,9 @@ juce::String HamloRedWallPanel::format(Param p, double v)
     {
         case Threshold: return (v < 0.0 ? "+" + juce::String(-v, 1) : juce::String(0.0, 1)) + " dB"; // the push
         case Ceiling: case Output: return juce::String(v, 1) + " dB";
-        case Release: return juce::String(juce::roundToInt(v)) + " ms";
+        case Release: case Attack: return juce::String(juce::roundToInt(v)) + " ms";
         case Lookahead: return juce::String(v, 2) + " ms";
-        case Link: case Mix: case Drive: case Tube: return juce::String(juce::roundToInt(v * 100.0)) + " %";
+        case Link: case Mix: case Drive: case Tube: case Transients: return juce::String(juce::roundToInt(v * 100.0)) + " %";
         case Style: return styleNames()[juce::jlimit(0, 2, juce::roundToInt(v))];
         case NumKnobs: break;
     }
@@ -88,6 +90,8 @@ HamloRedWallPanel::HamloRedWallPanel()
         centres[static_cast<size_t>(i)] = { 56.0f + (static_cast<float>(i) + 0.5f) * (1068.0f / kRowKnobs), kKnobY };
     centres[Drive] = { 560.0f, kStripKnobY };
     centres[Tube] = { 930.0f, kStripKnobY };
+    centres[Attack] = { 560.0f, kStripKnobY + kStripStep };
+    centres[Transients] = { 930.0f, kStripKnobY + kStripStep };
     grMeter.bezel = { 751.0f, 385.0f, 248.0f, 238.0f };
     grMeter.min = -20.0f;
     grMeter.max = 0.0f;
@@ -197,10 +201,13 @@ void HamloRedWallPanel::renderStatic(juce::Graphics& g) const
         steel::engraved(g, styleNames()[k], { p.x - 46.0f, p.y + 2.0f, 92.0f, 16.0f }, 10.5f, steel::stencilDim);
     }
     // the strip: an engraved groove across the panel
-    g.setColour(juce::Colours::black);
-    g.drawHorizontalLine(juce::roundToInt(kStripTop - 14.0f), 56.0f, kW - 56.0f);
-    g.setColour(juce::Colours::white.withAlpha(0.07f));
-    g.drawHorizontalLine(juce::roundToInt(kStripTop - 15.0f), 56.0f, kW - 56.0f);
+    for (const float top : { kStripTop, kStripTop + kStripStep })
+    {
+        g.setColour(juce::Colours::black);
+        g.drawHorizontalLine(juce::roundToInt(top - 14.0f), 56.0f, kW - 56.0f);
+        g.setColour(juce::Colours::white.withAlpha(0.07f));
+        g.drawHorizontalLine(juce::roundToInt(top - 15.0f), 56.0f, kW - 56.0f);
+    }
     for (int i = 0; i < NumSwitches; ++i)
     {
         const float top = switchTop(i);
@@ -468,7 +475,7 @@ void HamloRedWallPanel::editReadout(Param p)
     typing->setJustification(juce::Justification::centred);
     typing->setColour(juce::TextEditor::backgroundColourId, juce::Colour(0xff120b04));
     typing->setColour(juce::TextEditor::textColourId, juce::Colour(0xffffb347));
-    const bool percent = p == Link || p == Mix || p == Drive || p == Tube;
+    const bool percent = p == Link || p == Mix || p == Drive || p == Tube || p == Transients;
     const double shown = percent ? values.knobs[static_cast<size_t>(p)] * 100.0 : p == Threshold ? -values.knobs[Threshold] : values.knobs[static_cast<size_t>(p)];
     typing->setText(juce::String(shown, p == Lookahead ? 2 : 1), false);
     typing->selectAll();

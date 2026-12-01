@@ -29,6 +29,20 @@ const std::vector<Preset>& factoryPresets()
         // genre presets (docs/GENRE_PRESETS.md): Boom Bap, Trap, Techno, DnB x 50, in groups, LOUDNESS calibrated
         // on the material by HamloRedWall_PresetLab
 #include "Plugin/GenrePresets.inc"
+        // 0.4.0 TWO STAGE (docs/REDWALL_TWO_STAGE.md), appended so every older program keeps its number; each one's
+        // ONE-stage twin (the same values, TWO STAGE off) is rendered against it by HamloRedWall_TwoStageRender
+        { "Two Stage Clean Master", 1.0f, { { "thresholdDb", -4 }, { "ceilingDb", -1 }, { "style", 0 }, { "truePeak", 1 }, { "autoRelease", 1 }, { "twoStage", 1 }, { "attackMs", 150 }, { "transientLink", 1 } },
+          "", "", "two stage: slow body + fast peaks, attack 150 ms; cleaner bass than one stage" },
+        { "Two Stage Loud Master", 1.0f, { { "thresholdDb", -7 }, { "ceilingDb", -0.5 }, { "style", 0 }, { "truePeak", 1 }, { "autoRelease", 1 }, { "twoStage", 1 }, { "attackMs", 200 }, { "transientLink", 1 } },
+          "", "", "two stage pushed 7 dB, attack 200 ms: loud without bass distortion" },
+        { "Two Stage Punch Master", 1.0f, { { "thresholdDb", -6 }, { "ceilingDb", -1 }, { "style", 0 }, { "truePeak", 1 }, { "autoRelease", 1 }, { "twoStage", 1 }, { "attackMs", 500 }, { "transientLink", 0.5 } },
+          "", "", "attack 500 ms: hits go to the fast stage, the body is not ducked" },
+        { "Two Stage Dense Master", 1.0f, { { "thresholdDb", -6 }, { "ceilingDb", -1 }, { "style", 0 }, { "truePeak", 1 }, { "autoRelease", 1 }, { "twoStage", 1 }, { "attackMs", 20 }, { "transientLink", 1 }, { "tube", 0.2 } },
+          "", "", "attack 20 ms: the slow stage rides the hits too - denser, glued, tube 20 %" },
+        { "Two Stage Drum Bus", 1.0f, { { "thresholdDb", -6 }, { "ceilingDb", -1 }, { "releaseMs", 40 }, { "style", 1 }, { "truePeak", 0 }, { "autoRelease", 1 }, { "twoStage", 1 }, { "attackMs", 300 }, { "transientLink", 0 } },
+          "", "", "drum bus: transients unlinked (a hit on one side keeps the other), attack 300 ms" },
+        { "Two Stage 808 Clean", 1.0f, { { "thresholdDb", -6 }, { "ceilingDb", -0.8 }, { "releaseMs", 120 }, { "style", 0 }, { "truePeak", 1 }, { "autoRelease", 1 }, { "twoStage", 1 }, { "attackMs", 100 }, { "transientLink", 1 } },
+          "", "", "808 / bass master: the slow stage holds the low end, no ripple on long notes" },
     };
     return list;
 }

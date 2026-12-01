@@ -93,6 +93,8 @@ void RedWallCore::reset() noexcept
         c.dequeHead = c.dequeTail = 0;
         c.released = 1.0;
         c.hold = 0.0;
+        c.slowEnvelope = c.slowHeld = c.slowHoldFollower = 0.0;
+        c.slowHoldLeft = 0;
         c.runningSum = coreLookahead > 0 ? static_cast<double>(coreLookahead) : 0.0;
     }
     counter = 0;
@@ -110,11 +112,13 @@ void RedWallCore::process(float* const* channels, int numChannels, int numSample
     const bool tp = p.values[slot::kLimTruePeak] > 0.5f;
     const int le = style == 1 ? std::max(1, lookahead / 4) : std::max(1, lookahead);
     const int pre = std::max(0, lookahead - le);
-    if (le != coreLookahead || pre != preDelay || tp != truePeak)
+    const bool two = p.values[slot::kLimTwoStage] > 0.5f;
+    if (le != coreLookahead || pre != preDelay || tp != truePeak || two != twoStage)
     {
         coreLookahead = le;
         preDelay = pre;
         truePeak = tp;
+        twoStage = two;
         reset();
     }
 
@@ -126,7 +130,14 @@ void RedWallCore::process(float* const* channels, int numChannels, int numSample
     const bool autoRelease = p.values[slot::kLimAutoRelease] > 0.5f;
     const int monitor = static_cast<int>(std::lround(std::clamp(p.values[slot::kLimMonitor], 0.0f, 2.0f)));
     const double releaseMs = std::max(1.0f, p.values[slot::kLimiterReleaseMs]) * (style == 1 ? 0.5 : 1.0);
-    const double releaseManual = coefficientFor(releaseMs, sampleRate);
+    const double releaseManual = two ? coefficientFor(kTwoStageFastReleaseMs, sampleRate) : coefficientFor(releaseMs, sampleRate);
+    // TWO STAGE: the slow stage's attack and release; the core's release is the fast one above (AUTO acts on the slow stage)
+    const double slowAttack = coefficientFor(std::clamp(static_cast<double>(p.values[slot::kLimAttackMs]), 1.0, 1000.0), sampleRate);
+    const double slowReleaseMs = releaseMs * kTwoStageSlowReleaseScale;
+    const double slowManual = coefficientFor(slowReleaseMs, sampleRate);
+    const double slowFast = coefficientFor(slowReleaseMs * 0.25, sampleRate), slowSlow = coefficientFor(slowReleaseMs * 6.0, sampleRate);
+    const int slowHoldSamples = std::max(1, static_cast<int>(std::lround(kTwoStageHoldMs * 1.0e-3 * sampleRate)));
+    const double fastLink = two ? std::clamp(static_cast<double>(p.values[slot::kLimTransientLink]), 0.0, 1.0) : link;
     const double releaseFast = coefficientFor(releaseMs * 0.25, sampleRate), releaseSlow = coefficientFor(releaseMs * 6.0, sampleRate);
     const double holdCoefficient = std::exp(-1.0 / (0.3 * sampleRate));
     const bool v2 = p.values[slot::kLimEngine] > 0.5f;
@@ -137,7 +148,7 @@ void RedWallCore::process(float* const* channels, int numChannels, int numSample
     float minGain = 1.0f, outPeak = 0.0f;
     for (int i = 0; i < numSamples; ++i)
     {
-        std::array<float, kMaxChannels> v {}, level {}, target {};
+        std::array<float, kMaxChannels> v {}, level {}, target {}, slowGain { 1.0f, 1.0f };
         for (int c = 0; c < numChannels; ++c)
         {
             auto& s = ch[static_cast<size_t>(c)];
@@ -186,6 +197,48 @@ void RedWallCore::process(float* const* channels, int numChannels, int numSample
         }
         if (preDelay > 0)
             prePos = (prePos + 1) % (preDelay + 1);
+        if (two)
+        {
+            std::array<double, kMaxChannels> need {};
+            double loudest = 0.0;
+            for (int c = 0; c < numChannels; ++c)
+            {
+                const float l = level[static_cast<size_t>(c)];
+                need[static_cast<size_t>(c)] = l > ceiling ? 20.0 * std::log10(static_cast<double>(l) / ceiling) : 0.0;
+                loudest = std::max(loudest, need[static_cast<size_t>(c)]);
+            }
+            for (int c = 0; c < numChannels; ++c)
+            {
+                auto& s = ch[static_cast<size_t>(c)];
+                const double r = link * loudest + (1.0 - link) * need[static_cast<size_t>(c)];
+                if (r >= s.slowHeld)
+                {
+                    s.slowHeld = r;
+                    s.slowHoldLeft = slowHoldSamples;
+                }
+                else if (s.slowHoldLeft > 0)
+                    --s.slowHoldLeft;
+                else
+                    s.slowHeld = r;
+                double coefficient = slowAttack;
+                if (s.slowHeld <= s.slowEnvelope)
+                {
+                    coefficient = slowManual;
+                    if (autoRelease)
+                    {
+                        const double reducing = s.slowEnvelope > 1.0 ? 1.0 : 0.0; // > 1 dB
+                        s.slowHoldFollower = reducing + holdCoefficient * (s.slowHoldFollower - reducing);
+                        coefficient = slowFast + (slowSlow - slowFast) * s.slowHoldFollower;
+                    }
+                }
+                s.slowEnvelope = s.slowHeld + coefficient * (s.slowEnvelope - s.slowHeld);
+                const float g = static_cast<float>(std::pow(10.0, -s.slowEnvelope / 20.0));
+                slowGain[static_cast<size_t>(c)] = g;
+                v[static_cast<size_t>(c)] *= g;
+                level[static_cast<size_t>(c)] *= g;
+                target[static_cast<size_t>(c)] = level[static_cast<size_t>(c)] > ceiling ? ceiling / level[static_cast<size_t>(c)] : 1.0f;
+            }
+        }
         float linkedTarget = 1.0f;
         for (int c = 0; c < numChannels; ++c)
             linkedTarget = std::min(linkedTarget, target[static_cast<size_t>(c)]);
@@ -193,7 +246,7 @@ void RedWallCore::process(float* const* channels, int numChannels, int numSample
         for (int c = 0; c < numChannels; ++c)
         {
             auto& s = ch[static_cast<size_t>(c)];
-            const float t = static_cast<float>(link * linkedTarget + (1.0 - link) * target[static_cast<size_t>(c)]);
+            const float t = static_cast<float>(fastLink * linkedTarget + (1.0 - fastLink) * target[static_cast<size_t>(c)]);
             // sliding minimum over the last Le + 1 targets
             while (s.dequeTail != s.dequeHead && s.dequeValue[static_cast<size_t>((s.dequeTail - 1 + dequeCapacity) % dequeCapacity)] >= t)
                 s.dequeTail = (s.dequeTail - 1 + dequeCapacity) % dequeCapacity;
@@ -205,7 +258,7 @@ void RedWallCore::process(float* const* channels, int numChannels, int numSample
             const double held = s.dequeValue[static_cast<size_t>(s.dequeHead)];
 
             double coefficient = releaseManual;
-            if (autoRelease)
+            if (autoRelease && !two) // TWO STAGE: AUTO acts on the slow stage, the core keeps its short release
             {
                 const double reducing = s.released < 0.8912509381337456 ? 1.0 : 0.0; // > 1 dB
                 s.hold = reducing + holdCoefficient * (s.hold - reducing);
@@ -223,7 +276,7 @@ void RedWallCore::process(float* const* channels, int numChannels, int numSample
                     s.runningSum += s.averaged[static_cast<size_t>(k)];
             }
             const float gain = static_cast<float>(std::min(1.0, s.runningSum / le));
-            minGain = std::min(minGain, gain);
+            minGain = std::min(minGain, gain * slowGain[static_cast<size_t>(c)]); // TWO STAGE: both stages (1 otherwise)
 
             const float delayed = s.audio[static_cast<size_t>((corePos + 1) % ring)];
             s.audio[static_cast<size_t>(corePos)] = v[static_cast<size_t>(c)];

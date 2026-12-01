@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(HamloRedWall VERSION 0.3.0 LANGUAGES C CXX)
+project(HamloRedWall VERSION 0.4.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -109,7 +109,8 @@ target_link_libraries(HamloRedWall
 add_executable(HamloRedWall_Tests
     Tests/TestMain.cpp
     Tests/LimiterTests.cpp
-    Tests/PluginTests.cpp)
+    Tests/PluginTests.cpp
+    Tests/TwoStageTests.cpp)
 target_compile_definitions(HamloRedWall_Tests PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
 target_link_libraries(HamloRedWall_Tests
     PRIVATE
@@ -152,6 +153,19 @@ target_link_libraries(HamloRedWall_Snapshot
 add_executable(HamloRedWall_Lab Tests/LabMain.cpp)
 target_compile_definitions(HamloRedWall_Lab PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
 target_link_libraries(HamloRedWall_Lab
+    PRIVATE
+        HamloRedWall_Shared
+        HamloRedWall_Assets
+        juce::juce_audio_utils
+        juce::juce_dsp
+        juce::juce_audio_formats
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_warning_flags)
+
+# 0.4.0: the TWO STAGE presets against their ONE-stage twins on the material (docs/REDWALL_TWO_STAGE.md).
+add_executable(HamloRedWall_TwoStageRender EXCLUDE_FROM_ALL Tests/TwoStageRenderMain.cpp)
+target_compile_definitions(HamloRedWall_TwoStageRender PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+target_link_libraries(HamloRedWall_TwoStageRender
     PRIVATE
         HamloRedWall_Shared
         HamloRedWall_Assets

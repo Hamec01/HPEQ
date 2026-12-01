@@ -10,6 +10,15 @@ HamloComp and HamloUdarnik; developed separately from here, improvements carried
 - **Plug-in**: the IDs and identity of HPEQ's HamloRedWall module VST3 (HamloProd / BBLB / HmRw), so its projects open
   here; MIX, ON, 6 presets, mono and stereo, a fixed latency of 488 samples at 48 kHz (`Source/Plugin/`).
 
+## 0.4.0: two-stage limiting (2026-12-01)
+
+TWO STAGE (off by default; older projects open with it off) adds a slow stage with its own **ATTACK** before the
+look-ahead core, which then takes only the short peaks with a 1 ms release; **TRANSIENTS** links the fast stage apart
+from LINK. Measured on drive-D material against the one-stage limiter in the same run: bass THD 0.23 % -> 0.000 %
+(30 / 40 / 50 Hz), IMD -57.8 -> -125.7 dB, pumping -7.6 dB / 65 ms -> -7.2 dB / 50 ms, loudness for a 6 dB push
+4.17 -> 4.47 LU (target 4.5 and +0.4 LU: not met). Six TWO STAGE presets appended after the genre presets. Design,
+targets and every tuning step: [docs/REDWALL_TWO_STAGE.md](docs/REDWALL_TWO_STAGE.md).
+
 ## Build
 
 ```

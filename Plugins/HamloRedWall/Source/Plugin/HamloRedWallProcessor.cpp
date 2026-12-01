@@ -169,14 +169,17 @@ void HamloRedWallProcessor::setStateInformation(const void* data, int size)
     if (auto xml = getXmlFromBinary(data, size))
         if (xml->hasTagName(parameters.state.getType().toString()))
         {
-            // a state from before the v2 engine is CLASSIC (it sounds as it did)
-            bool hasEngine = false;
+            // a state from before the v2 engine is CLASSIC (it sounds as it did); any other parameter the state does
+            // not carry (DRIVE / TUBE before v2, TWO STAGE / ATTACK / TRANSIENTS before 0.4.0) takes its default, so an
+            // older project loads with them off whatever this instance had before
+            juce::StringArray present;
             for (auto* e : xml->getChildWithTagNameIterator("PARAM"))
-                hasEngine = hasEngine || e->getStringAttribute("id") == "engine";
+                present.add(e->getStringAttribute("id"));
             parameters.replaceState(juce::ValueTree::fromXml(*xml));
             currentProgram = juce::jlimit(0, static_cast<int>(factoryPresets().size()), static_cast<int>(xml->getIntAttribute("program", 0)));
-            if (!hasEngine)
-                setParameterValue("engine", 0.0);
+            for (const auto& spec : parameterSpecs())
+                if (!present.contains(spec.id))
+                    setParameterValue(spec.id, juce::String(spec.id) == "engine" ? 0.0 : static_cast<double>(spec.defaultValue));
         }
 }
 
