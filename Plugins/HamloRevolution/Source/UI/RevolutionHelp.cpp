@@ -26,6 +26,7 @@ juce::String revolutionHelp(const juce::String& key)
         { "simpleGenerate", "GENERATE: a new pattern (a new seed). Unlinked, it also takes the hits and timing the plug-in heard "
                             "from the input." },
         { "advancedPage", "ADVANCED: the full editor. It shows exactly what SIMPLE wrote, to change by hand." },
+        { "shaperPage", "HALF-TIME / SHAPER: host-synced half-time, and drawn shapes for volume, filter, pan, width, crush, stutter and tape speed." },
         { "simpleRise", "RISE: a riser for a transition, made from the last 1 / 2 / 4 bars this track played - preview it, then drag the WAV "
                         "into the DAW." },
         { "simpleFill2", "FILL: a fill (chops, a roll into the downbeat, a reverse or a tape stop) made from the last bars - preview, drag "

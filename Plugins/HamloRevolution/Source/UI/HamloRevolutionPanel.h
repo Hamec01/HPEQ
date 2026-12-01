@@ -85,6 +85,7 @@ public:
     std::function<void(int target)> onSceneCopyTo;
     std::function<void()> onSceneClear;
     std::function<void()> onSimple; // R4: back to the SIMPLE page
+    std::function<void()> onShaper; // R19: the HALF-TIME / SHAPER page
     std::function<void()> onGenerateAll; // GENERATE / NEW SEED: the processor's full generator (as SIMPLE)
     std::function<void(int lane)> onLevelLaneGenerate; // GEN on SHAPE A / B, THROW A / B
     std::function<Status()> readStatus; // polled at 30 Hz

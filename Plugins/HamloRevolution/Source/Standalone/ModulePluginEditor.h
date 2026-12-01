@@ -6,6 +6,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 
 #include "Standalone/ModulePluginProcessor.h"
+#include "UI/HamloRevolutionShaperPage.h"
 #include "UI/HamloRevolutionSimplePage.h"
 #include "UI/HamloRevolutionTransitionPage.h"
 #include "UI/PresetScreen.h"
@@ -26,6 +27,7 @@ public:
     juce::Component* getPanel() noexcept { return panel.get(); }
     ui::HamloRevolutionSimplePage* getSimplePage() noexcept { return simplePage.get(); } // R4: HamloRevolution only
     ui::HamloRevolutionTransitionPage* getTransitionPage() noexcept { return transitionPage.get(); } // RISE / FILL
+    ui::HamloRevolutionShaperPage* getShaperPage() noexcept { return shaperPage.get(); }             // R19 HALF-TIME / SHAPER
 
 bool isInterestedInFileDrag(const juce::StringArray& files) override {return sampleBar&&sampleBar->isInterestedInFileDrag(files);}
     void filesDropped(const juce::StringArray& files,int,int) override {if(sampleBar)sampleBar->filesDropped(files,0,0);}
@@ -51,6 +53,8 @@ private:
     std::unique_ptr<ui::HamloRevolutionSimplePage> simplePage;
     std::unique_ptr<ui::HamloRevolutionTransitionPage> transitionPage;
     std::function<void()> refreshTransition;
+    std::unique_ptr<ui::HamloRevolutionShaperPage> shaperPage;
+    void installShaperPage();
     std::unique_ptr<juce::TooltipWindow> tooltips; // R6: HamloRevolution's help
     juce::RangedAudioParameter* activeGesture = nullptr;
 

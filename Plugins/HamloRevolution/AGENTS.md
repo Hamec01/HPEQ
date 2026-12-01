@@ -6,7 +6,19 @@
 
 ---
 
-## Current checkpoint: Revolution R18 / 0.5.1 whole-sample chop, BARS 8 / 16 (2026-11-20)
+## Current checkpoint: Revolution R19 / 0.6.0 HALF-TIME and SHAPER (2026-12-01)
+
+Owner (via the session that started this one): Revolution should do what a host-synced half-time plug-in does and at
+least half of what a drawn-shape modulation multi-effect does, with ~50 reference-quality presets; old presets kept.
+New SHAPER page after the sequencer (docs/SHAPER_HALFTIME.md): HALF-TIME (1/2, 1/4, 1/8, 2X; 1/4 .. 2 bars on the
+host's bar; TAPE / KEEP PITCH; SMOOTH, TAPE colour, MIX) and seven 64-point drawn-shape modules (VOLUME, FILTER, PAN,
+WIDTH, CRUSH, STUTTER, TAPE speed) with RATE / CURVE / DEPTH. 44 appended parameters (half*, shp*, after bypass and the
+throw sources), shapes in a SHAPER state element, page mode "shaper". 51 presets, genre "Shaper", programs 225 .. 275
+after the unchanged 225. Everything off = old output bit-exact. Tests "Shaper R19" (Tests/ShaperTests.cpp); offline
+renders on drive-D material in D:/HamloProd VST/_compare/shaper-r19 (HamloRevolution_ShaperRender). Build dir:
+D:/HamloProd VST/_build/revolution. No pluginval / validator in this pass. Owner's FL listening next.
+
+## Historical checkpoint: Revolution R18 / 0.5.1 whole-sample chop, BARS 8 / 16 (2026-11-20)
 
 Owner in FL with 0.5.0: SAMPLE CHOP should re-cut the whole sample (no such choice), and BARS needs 1-2-4-8-16.
 SAMPLE CHOP (41) now opens on EDIT / WHOLE SAMPLE (fillBeats kWholeLoop; every bar re-cut from its own audio, the last

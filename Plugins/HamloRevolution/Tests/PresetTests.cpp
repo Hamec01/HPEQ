@@ -71,10 +71,10 @@ public:
 
     void runTest() override
     {
-        beginTest("225 programs; unique names; HPEQ's 24 where they were");
+        beginTest("225 programs + the R19 SHAPER presets after them; unique names; HPEQ's 24 where they were");
         {
             auto p = std::make_unique<ModulePluginProcessor>(ModuleKind::Revolution);
-            expectEquals(p->getNumPrograms(), 1 + kLegacy + 200);
+            expectEquals(p->getNumPrograms(), 1 + kLegacy + 200 + static_cast<int>(ModulePluginProcessor::shaperPresets().size())); // R19: appended
             std::set<juce::String> names;
             for (int i = 1; i < p->getNumPrograms(); ++i)
                 names.insert(p->getProgramName(i));

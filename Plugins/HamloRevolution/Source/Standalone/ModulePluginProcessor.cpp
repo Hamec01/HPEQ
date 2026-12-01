@@ -23,6 +23,16 @@ namespace
 {
 constexpr double kBypassRampSeconds = 0.02;
 const juce::Identifier kRevolutionTag { "REVOLUTION" };
+const juce::Identifier kShaperTag { "SHAPER" };
+// R19: the HALF-TIME / SHAPER parameters in the order shaperSettings() reads them
+constexpr const char* kShaperIds[] {
+    "halfOn", "halfSpeed", "halfLength", "halfMode", "halfSmooth", "halfTape", "halfMix",
+    "shpVolOn", "shpVolRate", "shpVolDepth", "shpVolCurve", "shpFltOn", "shpFltRate", "shpFltDepth", "shpFltCurve",
+    "shpPanOn", "shpPanRate", "shpPanDepth", "shpPanCurve", "shpWidOn", "shpWidRate", "shpWidDepth", "shpWidCurve",
+    "shpCruOn", "shpCruRate", "shpCruDepth", "shpCruCurve", "shpStuOn", "shpStuRate", "shpStuDepth", "shpStuCurve",
+    "shpTapOn", "shpTapRate", "shpTapDepth", "shpTapCurve",
+    "shpFltType", "shpFltLow", "shpFltHigh", "shpFltRes", "shpCruDrive", "shpStuSlice", "shpStuDecay", "shpMix", "shpOutput" };
+constexpr int kShaperIdCount = static_cast<int>(sizeof(kShaperIds) / sizeof(kShaperIds[0]));
 }
 
 ModulePluginProcessor::ModulePluginProcessor(ModuleKind moduleKind,bool offline)
@@ -48,6 +58,15 @@ ModulePluginProcessor::ModulePluginProcessor(ModuleKind moduleKind,bool offline)
     {
         resetScenes({ revolution::generate({}, 1, revolution::Musical), {}, 1 });
         if(!offline){follower=std::make_unique<Follower>(*this);samplePlayer=std::make_unique<RevolutionSample>();}
+        shaper = std::make_unique<dsp::RevolutionShaper>();
+        static_assert(kShaperIdCount <= 48);
+        for (int i = 0; i < kShaperIdCount; ++i)
+        {
+            shaperRaw[static_cast<size_t>(i)] = parameters.getRawParameterValue(kShaperIds[i]);
+            jassert(shaperRaw[static_cast<size_t>(i)] != nullptr);
+        }
+        shaperRawCount = kShaperIdCount;
+        resetShapes();
         for(const auto& spec:getSpec().parameters)parameters.addParameterListener(spec.id,this);
         parameters.addParameterListener("bypass",this);
     }
@@ -367,6 +386,11 @@ void ModulePluginProcessor::prepareToPlay(double sampleRate, int expectedBlockSi
     snapshot.mix.slots[0] = currentSlot(isModuleOn());
     engine.publish(snapshot);
     engine.update();
+    if (shaper != nullptr)
+    {
+        shaper->prepare(sampleRate);
+        shaperWasOn = false;
+    }
     if (kind == ModuleKind::Revolution)
     {
         // RISE / FILL: 66 s of input (R18: 16 bars down to 59 BPM)
@@ -485,6 +509,18 @@ void ModulePluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce:
         captureSequence.fetch_add(1);
     }
 
+    // R19: the SHAPER chain after the sequencer (and before the bypass ramp, so ON / bypass cover it too)
+    shaper::Settings shaping;
+    bool shapingOn = false;
+    if (shaper != nullptr)
+    {
+        shaping = shaperSettings();
+        shapingOn = shaping.anyOn();
+        if (shapingOn && !shaperWasOn)
+            shaper->reset(); // its histories start from now, not from audio heard long ago
+        shaperWasOn = shapingOn;
+    }
+
     for (int start = 0; start < samples; start += maximumBlockSize)
     {
         const int count = juce::jmin(maximumBlockSize, samples - start);
@@ -506,6 +542,8 @@ void ModulePluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce:
         // can draw from continuous history instead of newly-cleared memory.
         wetAlign.process(wet, wet, channels, count, extraWetDelay);
         dryAlign.process(dryPointers, dryPointers, channels, count, fixedLatency);
+        if (shapingOn)
+            shaper->process(wet, channels, count, shaping, chunkTransport);
 
         for (int i = 0; i < count; ++i)
         {
@@ -807,9 +845,18 @@ void ModulePluginProcessor::getStateInformation(juce::MemoryBlock& destination)
                     writeScene(*child, getScene(s));
                 }
             // HPDG Link: on / off and which HPDG (its instance id, kept in HPDG's project too)
-            e->setAttribute("mode", getPage() == Page::Advanced ? "advanced" : "simple"); // TRANSITION reopens on SIMPLE
+            e->setAttribute("mode", getPage() == Page::Advanced ? "advanced" : getPage() == Page::Shaper ? "shaper" : "simple"); // TRANSITION reopens on SIMPLE
             e->setAttribute("hpdgLink", hpdgLink.isConnected() ? 1 : 0);
             e->setAttribute("hpdgId", juce::String::toHexString(static_cast<juce::int64>(hpdgLink.getInstanceId())));
+        }
+        if (kind == ModuleKind::Revolution)
+        {
+            // R19: the SHAPER's drawn shapes
+            while (auto* old = xml->getChildByName(kShaperTag))
+                xml->removeChildElement(old, true);
+            auto* e = xml->createNewChildElement(kShaperTag);
+            for (int m = 0; m < shaper::kModules; ++m)
+                e->setAttribute(shaper::moduleKey(m), shaper::toText(getShape(m)));
         }
         copyXmlToBinary(*xml, destination);
     }
@@ -850,7 +897,10 @@ void ModulePluginProcessor::setStateInformation(const void* data, int size)
                         return state;
                     };
                     // a state from before R4 has no mode: its pattern is hand-made, ADVANCED shows it
-                    setPage(e->getStringAttribute("mode", "advanced") == "simple" ? Page::Simple : Page::Advanced);
+                    {
+                        const auto mode = e->getStringAttribute("mode", "advanced");
+                        setPage(mode == "simple" ? Page::Simple : mode == "shaper" ? Page::Shaper : Page::Advanced);
+                    }
                     if (e->getIntAttribute("hpdgLink", 0) != 0)
                         hpdgLink.connect(static_cast<std::uint64_t>(e->getStringAttribute("hpdgId").getHexValue64()));
                     else
@@ -865,6 +915,26 @@ void ModulePluginProcessor::setStateInformation(const void* data, int size)
                 }
             while (auto* old = xml->getChildByName(kRevolutionTag))
                 xml->removeChildElement(old, true);
+            if (kind == ModuleKind::Revolution)
+            {
+                // R19: the shapes (a state from before R19 has none: the defaults)
+                resetShapes();
+                if (const auto* sh = xml->getChildByName(kShaperTag))
+                    for (int m = 0; m < shaper::kModules; ++m)
+                    {
+                        shaper::Shape shape {};
+                        if (shaper::fromText(sh->getStringAttribute(shaper::moduleKey(m)), shape))
+                            setShape(m, shape);
+                    }
+            }
+            while (auto* old = xml->getChildByName(kShaperTag))
+                xml->removeChildElement(old, true);
+            // R19: a state from before R19 has no half* / shp* parameters: they load off / neutral
+            std::vector<juce::String> missingR19;
+            if (kind == ModuleKind::Revolution)
+                for (const auto& spec : getSpec().parameters)
+                    if (isAppendedR19(spec.id) && xml->getChildByAttribute("id", spec.id) == nullptr)
+                        missingR19.push_back(spec.id);
             // GLITCH 2: a state saved before it has no glitchEngine: its GLITCH steps are the legacy actions
             const bool knowsGlitchEngine = kind == ModuleKind::Revolution && xml->getChildByAttribute("id", "glitchEngine") != nullptr;
             const bool knowsSourceA = xml->getChildByAttribute("id", "throwASource") != nullptr;
@@ -876,6 +946,10 @@ void ModulePluginProcessor::setStateInformation(const void* data, int size)
             {
                 if (!knowsSourceA) setParameterValue("throwASource", 0);
                 if (!knowsSourceB) setParameterValue("throwBSource", 0);
+                for (const auto& id : missingR19)
+                    for (const auto& spec : getSpec().parameters)
+                        if (spec.id == id)
+                            setParameterValue(id, spec.defaultValue);
             }
         }
 }
@@ -900,7 +974,7 @@ void ModulePluginProcessor::setParameterValue(const juce::String& id, double act
 
 int ModulePluginProcessor::getNumPrograms()
 {
-    const int genre = kind == ModuleKind::Revolution ? static_cast<int>(revolution::genrePresets().size()) : 0;
+    const int genre = kind == ModuleKind::Revolution ? static_cast<int>(revolution::genrePresets().size() + shaperPresets().size()) : 0;
     return 1 + static_cast<int>(presets::factoryModulePresets(getSpec().type).size()) + genre;
 }
 
@@ -912,10 +986,20 @@ const revolution::GenrePreset* ModulePluginProcessor::genrePresetFor(int program
     return &revolution::genrePresets()[static_cast<size_t>(program - first)];
 }
 
+const ModulePluginProcessor::ShaperPreset* ModulePluginProcessor::shaperPresetFor(int program) const
+{
+    const int first = 1 + static_cast<int>(presets::factoryModulePresets(getSpec().type).size()) + static_cast<int>(revolution::genrePresets().size());
+    if (kind != ModuleKind::Revolution || program < first || program >= first + static_cast<int>(shaperPresets().size()))
+        return nullptr;
+    return &shaperPresets()[static_cast<size_t>(program - first)];
+}
+
 const juce::String ModulePluginProcessor::getProgramName(int index)
 {
     if (const auto* g = genrePresetFor(index))
         return g->name;
+    if (const auto* sp = shaperPresetFor(index))
+        return sp->name;
     const auto& list = presets::factoryModulePresets(getSpec().type);
     if (index <= 0 || index > static_cast<int>(list.size()))
         return "Default";
@@ -924,6 +1008,19 @@ const juce::String ModulePluginProcessor::getProgramName(int index)
 
 void ModulePluginProcessor::setCurrentProgram(int index)
 {
+    if (kind == ModuleKind::Revolution)
+        resetShapes(); // R19: every program starts from the default shapes (a SHAPER preset then draws its own)
+    if (const auto* sp = shaperPresetFor(index))
+    {
+        // R19: a SHAPER recipe - defaults, a clean sequencer, the recipe's modules and shapes, the SHAPER page
+        currentProgram = index;
+        for (const auto& spec : getSpec().parameters)
+            setParameterValue(spec.id, spec.defaultValue);
+        neutralSequencer();
+        sp->apply(*this);
+        setPage(Page::Shaper);
+        return;
+    }
     if (const auto* g = genrePresetFor(index))
     {
         // R6: a SIMPLE recipe - defaults, the recipe, SIMPLE shown, the generator run (HPDG's beat when linked)
@@ -963,6 +1060,79 @@ void ModulePluginProcessor::setCurrentProgram(int index)
         const int character = juce::roundToInt(parameterValue("character"));
         resetScenes({ revolution::generate({}, static_cast<std::uint64_t>(seed), character), {}, seed });
     }
+}
+
+void ModulePluginProcessor::resetShapes()
+{
+    for (int m = 0; m < shaper::kModules; ++m)
+        setShape(m, shaper::defaultShape(m));
+}
+
+shaper::Shape ModulePluginProcessor::getShape(int module) const
+{
+    const juce::ScopedLock lock(revolutionLock);
+    return shapes[static_cast<size_t>(juce::jlimit(0, shaper::kModules - 1, module))];
+}
+
+void ModulePluginProcessor::setShape(int module, const shaper::Shape& shape)
+{
+    const juce::ScopedLock lock(revolutionLock);
+    const auto m = static_cast<size_t>(juce::jlimit(0, shaper::kModules - 1, module));
+    for (int i = 0; i < shaper::kPoints; ++i)
+    {
+        const float v = std::isfinite(shape[static_cast<size_t>(i)]) ? juce::jlimit(0.0f, 1.0f, shape[static_cast<size_t>(i)]) : 0.0f;
+        shapes[m][static_cast<size_t>(i)] = v;
+        shapeSlots[m][static_cast<size_t>(i)].store(v, std::memory_order_relaxed);
+    }
+    editRevision.fetch_add(1, std::memory_order_relaxed);
+}
+
+shaper::Settings ModulePluginProcessor::shaperSettings() const noexcept
+{
+    shaper::Settings s;
+    if (shaperRawCount != kShaperIdCount)
+        return s;
+    const auto v = [this](int i) { return static_cast<double>(shaperRaw[static_cast<size_t>(i)]->load(std::memory_order_relaxed)); };
+    const auto c = [&v](int i) { return static_cast<int>(std::lround(v(i))); };
+    s.halfOn = c(0) != 0;
+    s.speed = c(1);
+    s.length = c(2);
+    s.halfMode = c(3);
+    s.smooth = v(4);
+    s.tape = v(5);
+    s.halfMix = v(6);
+    for (int m = 0; m < shaper::kModules; ++m)
+    {
+        const int b = 7 + 4 * m;
+        s.on[static_cast<size_t>(m)] = c(b) != 0;
+        s.rate[static_cast<size_t>(m)] = c(b + 1);
+        s.depth[static_cast<size_t>(m)] = v(b + 2);
+        s.curve[static_cast<size_t>(m)] = c(b + 3);
+    }
+    s.filterType = c(35);
+    s.filterLow = v(36);
+    s.filterHigh = v(37);
+    s.filterRes = v(38);
+    s.crushDrive = v(39);
+    s.slice = c(40);
+    s.stutterDecay = v(41);
+    s.mix = v(42);
+    s.outputDb = v(43);
+    for (int m = 0; m < shaper::kModules; ++m)
+        for (int i = 0; i < shaper::kPoints; ++i)
+            s.shapes[static_cast<size_t>(m)][static_cast<size_t>(i)] = shapeSlots[static_cast<size_t>(m)][static_cast<size_t>(i)].load(std::memory_order_relaxed);
+    return s;
+}
+
+void ModulePluginProcessor::neutralSequencer()
+{
+    for (const char* id : { "timeOn", "glitchOn", "motionOn", "shapeAOn", "shapeBOn", "throwAOn", "throwBOn" })
+        setParameterValue(id, 0);
+    setParameterValue("mix", 1);
+    RevolutionState clean;
+    clean.pattern = {};
+    clean.seed = 1;
+    resetScenes(clean);
 }
 
 } // namespace hpeq::standalone

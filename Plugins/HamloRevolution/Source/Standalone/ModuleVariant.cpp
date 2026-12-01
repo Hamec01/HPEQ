@@ -250,7 +250,7 @@ ModuleSpec makeRevolution()
                                                           "1/8D", "1/4", "1/4D", "1/2", "1 Bar", "2 Bars", "4 Bars" };
     const std::initializer_list<const char*> notes { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
     // R8: the page is 1180 x 1080; the editor opens at 75 % (885 x 810)
-    return { ModuleKind::Revolution, FxType::MonstaFx, "HamloRevolution", 885, 930, 13,
+    ModuleSpec spec { ModuleKind::Revolution, FxType::MonstaFx, "HamloRevolution", 885, 930, 13,
              { knob("mix", "Mix", 0, 1, 1, -1),
                rate,
                steps,
@@ -326,6 +326,47 @@ ModuleSpec makeRevolution()
                choice("glitchEngine", "Glitch Engine", 0, s::kGlitchEngine, { "Legacy", "Block" }),
                choice("throwASource", "Throw A Source", 0, s::kThrowASource, { "Chain", "Input" }),
                choice("throwBSource", "Throw B Source", 0, s::kThrowBSource, { "Chain", "Input" }) } };
+    // R19 (docs/SHAPER_HALFTIME.md): HALF-TIME and the SHAPER modules, appended after bypass and the throw sources in
+    // the host's list (createParameterLayout); the processor reads them, not the slot. Every one off / neutral.
+    const auto rates = { "1/16", "1/8", "1/4", "1/2", "1 Bar", "2 Bars", "4 Bars", "1/8T", "1/4T" };
+    spec.parameters.push_back(choice("halfOn", "Half-Time", 0, kPageOnly, { "Off", "On" }));
+    spec.parameters.push_back(choice("halfSpeed", "Half-Time Speed", 0, kPageOnly, { "1/2", "1/4", "1/8", "2X" }));
+    spec.parameters.push_back(choice("halfLength", "Half-Time Length", 2, kPageOnly, { "1/4", "1/2", "1 Bar", "2 Bars" }));
+    spec.parameters.push_back(choice("halfMode", "Half-Time Mode", 0, kPageOnly, { "Tape", "Keep Pitch" }));
+    spec.parameters.push_back(knob("halfSmooth", "Half-Time Smooth", 0, 1, 0.15f, kPageOnly));
+    spec.parameters.push_back(knob("halfTape", "Half-Time Tape", 0, 1, 0, kPageOnly));
+    spec.parameters.push_back(knob("halfMix", "Half-Time Mix", 0, 1, 1, kPageOnly));
+    static constexpr const char* modules[] { "Vol", "Flt", "Pan", "Wid", "Cru", "Stu", "Tap" };
+    static constexpr const char* names[] { "Volume", "Filter", "Pan", "Width", "Crush", "Stutter", "Tape" };
+    static constexpr int rateDefaults[] { 2, 4, 4, 4, 4, 4, 6 }, curveDefaults[] { 1, 2, 2, 2, 1, 0, 2 };
+    for (int m = 0; m < 7; ++m)
+    {
+        const juce::String id = juce::String("shp") + modules[m], name = juce::String("Shaper ") + names[m];
+        auto on = choice("x", "x", 0, kPageOnly, { "Off", "On" });
+        on.id = id + "On";
+        on.name = name;
+        auto shapeRate = choice("x", "x", rateDefaults[m], kPageOnly, rates);
+        shapeRate.id = id + "Rate";
+        shapeRate.name = name + " Rate";
+        auto depth = knob("x", "x", 0, 1, 1, kPageOnly);
+        depth.id = id + "Depth";
+        depth.name = name + " Depth";
+        auto curve = choice("x", "x", curveDefaults[m], kPageOnly, { "Step", "Linear", "Smooth" });
+        curve.id = id + "Curve";
+        curve.name = name + " Curve";
+        for (auto* p : { &on, &shapeRate, &depth, &curve })
+            spec.parameters.push_back(*p);
+    }
+    spec.parameters.push_back(choice("shpFltType", "Shaper Filter Type", 0, kPageOnly, { "Low Pass", "High Pass", "Band Pass" }));
+    spec.parameters.push_back(knob("shpFltLow", "Shaper Filter Low", 20, 20000, 200, kPageOnly, 0.25f, "Hz"));
+    spec.parameters.push_back(knob("shpFltHigh", "Shaper Filter High", 20, 20000, 8000, kPageOnly, 0.25f, "Hz"));
+    spec.parameters.push_back(knob("shpFltRes", "Shaper Filter Resonance", 0, 1, 0.3f, kPageOnly));
+    spec.parameters.push_back(knob("shpCruDrive", "Shaper Crush Drive", 0, 1, 0.3f, kPageOnly));
+    spec.parameters.push_back(choice("shpStuSlice", "Shaper Stutter Slice", 2, kPageOnly, { "1/4", "1/8", "1/16", "1/32", "1/64" }));
+    spec.parameters.push_back(knob("shpStuDecay", "Shaper Stutter Decay", 0, 1, 0, kPageOnly));
+    spec.parameters.push_back(knob("shpMix", "Shaper Mix", 0, 1, 1, kPageOnly));
+    spec.parameters.push_back(knob("shpOutput", "Shaper Output", -12, 12, 0, kPageOnly, 1.0f, "dB"));
+    return spec;
 }
 
 float transformed(float value, ValueTransform transform) noexcept
@@ -342,6 +383,11 @@ float transformed(float value, ValueTransform transform) noexcept
     return value;
 }
 } // namespace
+
+bool isAppendedR19(const juce::String& id)
+{
+    return id.startsWith("half") || id.startsWith("shp");
+}
 
 const ModuleSpec& moduleSpec(ModuleKind kind)
 {
@@ -375,7 +421,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout(Module
     for (const auto& p : moduleSpec(kind).parameters)
     {
         // New controls follow the existing host bypass parameter as well as the old DSP controls.
-        if (p.id == "throwASource" || p.id == "throwBSource")
+        if (p.id == "throwASource" || p.id == "throwBSource" || isAppendedR19(p.id))
             continue;
         const juce::ParameterID id { p.id, 1 };
         if (!p.choices.isEmpty())
@@ -393,6 +439,18 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout(Module
     {
         layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID { "throwASource", 1 }, "Throw A Source", juce::StringArray { "Chain", "Input" }, 0));
         layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID { "throwBSource", 1 }, "Throw B Source", juce::StringArray { "Chain", "Input" }, 0));
+        // R19: HALF-TIME and SHAPER after them (the old parameters keep their places)
+        for (const auto& p : moduleSpec(kind).parameters)
+        {
+            if (!isAppendedR19(p.id))
+                continue;
+            const juce::ParameterID id { p.id, 1 };
+            if (!p.choices.isEmpty())
+                layout.add(std::make_unique<juce::AudioParameterChoice>(id, p.name, p.choices, juce::roundToInt(p.defaultValue)));
+            else
+                layout.add(std::make_unique<juce::AudioParameterFloat>(id, p.name, juce::NormalisableRange<float>(p.minimum, p.maximum, p.interval, p.skew),
+                                                                       p.defaultValue, juce::AudioParameterFloatAttributes {}.withLabel(p.unit)));
+        }
     }
     return layout;
 }

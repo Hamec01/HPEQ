@@ -22,6 +22,7 @@ const juce::Point<float> kLinkLamp { 1110.0f, 52.0f };
 const juce::Rectangle<float> kLinkLcd { 800.0f, 88.0f, 340.0f, 44.0f };
 const juce::Rectangle<float> kBold { 960.0f, 250.0f, 180.0f, 38.0f };
 const juce::Rectangle<float> kAdvanced { 960.0f, 196.0f, 180.0f, 44.0f };
+const juce::Rectangle<float> kShaper { 440.0f, 110.0f, 320.0f, 40.0f }; // R19
 juce::Rectangle<float> genreRect(int g) { return { 60.0f + 166.0f * static_cast<float>(g), 196.0f, 150.0f, 44.0f }; }
 juce::Rectangle<float> fillRect(int f) { return { 60.0f + 96.0f * static_cast<float>(f), 556.0f, 86.0f, 40.0f }; }
 juce::Rectangle<float> targetRect(int t) { return { 640.0f + 126.0f * static_cast<float>(t), 556.0f, 114.0f, 40.0f }; }
@@ -142,6 +143,7 @@ void HamloRevolutionSimplePage::paint(juce::Graphics& g)
         crtButton(g, genreRect(i), name, values.genre == i);
     }
     crtButton(g, kAdvanced, "ADVANCED", false);
+    crtButton(g, kShaper, "HALF-TIME / SHAPER", false);
 
     for (int k = 0; k < NumKnobs; ++k)
     {
@@ -221,6 +223,8 @@ juce::String HamloRevolutionSimplePage::helpKeyAt(juce::Point<float> local) cons
         return "connect";
     if (kAdvanced.contains(d))
         return "advancedPage";
+    if (kShaper.contains(d))
+        return "shaperPage";
     if (d.getDistanceFrom(kGenerate) <= 38.0f)
         return "simpleGenerate";
     if (kLock.contains(d))
@@ -332,6 +336,12 @@ void HamloRevolutionSimplePage::mouseDown(const juce::MouseEvent& e)
     }
     if (kAdvanced.contains(d))
         return pressAdvanced();
+    if (kShaper.contains(d))
+    {
+        if (onShaper)
+            onShaper();
+        return;
+    }
     if (d.getDistanceFrom(kGenerate) <= 38.0f)
         return pressGenerate();
     if (kLock.contains(d))

@@ -109,6 +109,7 @@ const juce::Rectangle<float> kTargetWindow { 88.0f, kRowY[2] + 66.0f, 84.0f, 20.
 juce::Rectangle<float> shapeTargetWindow(int lane) { return { 88.0f, kRowY[static_cast<size_t>(lane)] + 66.0f, 84.0f, 20.0f }; }
 juce::Rectangle<float> bandTag(int lane) { return { 122.0f, kRowY[static_cast<size_t>(lane)] + 39.0f, 52.0f, 14.0f }; }
 const juce::Rectangle<float> kSimpleButton { 40.0f, 1030.0f, 160.0f, 36.0f }; // R4
+const juce::Rectangle<float> kShaperButton { 210.0f, 1030.0f, 160.0f, 36.0f }; // R19
 const juce::Rectangle<float> kStretchWindow { 88.0f, kRowY[0] + 66.0f, 84.0f, 20.0f };
 const juce::Point<float> kListen { 410.0f, 124.0f };
 constexpr std::array<const char*, 3> kStretchNames { "TAPE", "RHYTHM", "CLEAN" };
@@ -690,6 +691,7 @@ void HamloRevolutionPanel::renderStatic(juce::Graphics& g) const
         g.drawHorizontalLine(juce::roundToInt(y) - 1, 20.0f, kW - 20.0f);
         engraved(g, "BANDS", { 700.0f, kFooterY - 10.0f, 90.0f, 20.0f }, 14.0f, stencil, juce::Justification::centredRight);
         crtButton(g, kSimpleButton, "SIMPLE", false);
+        crtButton(g, kShaperButton, "SHAPER", false);
     }
     lcdWindow(g, kStretchWindow);
     engraved(g, "STRETCH", { kStretchWindow.getX(), kStretchWindow.getBottom() + 2.0f, kStretchWindow.getWidth(), 14.0f }, 10.0f);
@@ -1193,6 +1195,8 @@ void HamloRevolutionPanel::mouseDown(const juce::MouseEvent& e)
     const auto d = toDesign(e.position);
     if (kSimpleButton.contains(d) && onSimple)
         return onSimple();
+    if (kShaperButton.contains(d) && onShaper)
+        return onShaper();
     if (d.getDistanceFrom(kLamp) <= 26.0f)
     {
         values.on = !values.on;
@@ -1393,6 +1397,8 @@ juce::String HamloRevolutionPanel::helpKeyAt(juce::Point<float> local) const
     // R6: the rest of the page
     if (kSimpleButton.contains(d))
         return "simplePage";
+    if (kShaperButton.contains(d))
+        return "shaperPage";
     if (kStatusLcd.contains(d))
         return "scene";
     if (kStretchWindow.contains(d))

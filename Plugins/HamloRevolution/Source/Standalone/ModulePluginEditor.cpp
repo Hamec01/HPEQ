@@ -198,8 +198,14 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
                 processor.setPage(ModulePluginProcessor::Page::Simple);
                 applyPage();
             };
+            page->onShaper = [this]
+            {
+                processor.setPage(ModulePluginProcessor::Page::Shaper);
+                applyPage();
+            };
             installSimplePage();
             installTransitionPage();
+            installShaperPage();
             tooltips = std::make_unique<juce::TooltipWindow>(this, 600);
             break;
         }
@@ -228,6 +234,8 @@ ModulePluginEditor::ModulePluginEditor(ModulePluginProcessor& owner)
         for (int i = 1; i < processor.getNumPrograms(); ++i)
             if (const auto* g = processor.genrePresetFor(i)) // R6: genre / group / name / what it is for
                 entries.push_back({ i, g->genre, g->group, g->name, g->note });
+            else if (const auto* sp = processor.shaperPresetFor(i)) // R19
+                entries.push_back({ i, "Shaper", sp->group, sp->name, sp->note });
             else
                 entries.push_back({ i, {}, {}, processor.getProgramName(i), {} });
         presets->setEntries(std::move(entries));
@@ -313,6 +321,8 @@ void ModulePluginEditor::timerCallback()
         if (refreshTransition)
             refreshTransition();
     }
+    else if (shaperPage != nullptr && shaperPage->isVisible())
+        shaperPage->repaint();
     else if (refreshPanel)
         refreshPanel();
     if (presets != nullptr)
@@ -335,11 +345,14 @@ void ModulePluginEditor::applyPage()
         return;
     const auto page = processor.getPage();
     const bool simple = page == ModulePluginProcessor::Page::Simple, transition = page == ModulePluginProcessor::Page::Transition && transitionPage != nullptr;
-    const bool advanced = !simple && !transition;
+    const bool shaping = page == ModulePluginProcessor::Page::Shaper && shaperPage != nullptr;
+    const bool advanced = !simple && !transition && !shaping;
     if (simplePage->isVisible() == simple && (panel == nullptr || panel->isVisible() == advanced)
-        && (transitionPage == nullptr || transitionPage->isVisible() == transition))
+        && (transitionPage == nullptr || transitionPage->isVisible() == transition) && (shaperPage == nullptr || shaperPage->isVisible() == shaping))
         return;
     simplePage->setVisible(simple);
+    if (shaperPage != nullptr)
+        shaperPage->setVisible(shaping);
     if (panel != nullptr)
         panel->setVisible(advanced);
     if (transitionPage != nullptr)
@@ -377,6 +390,11 @@ void ModulePluginEditor::installSimplePage()
     };
     sp->onGenerate = [this] { processor.generateSimple(true); };
     sp->onBold=[this]{processor.makeBold();if(refreshSimple)refreshSimple();};
+    sp->onShaper = [this]
+    {
+        processor.setPage(ModulePluginProcessor::Page::Shaper);
+        applyPage();
+    };
     sp->onTransition = [this](int kind) { openTransition(kind); };
     sp->onAdvanced = [this]
     {
@@ -574,6 +592,22 @@ void ModulePluginEditor::installTransitionPage()
     }
 }
 
+void ModulePluginEditor::installShaperPage()
+{
+    shaperPage = std::make_unique<ui::HamloRevolutionShaperPage>(processor);
+    shaperPage->onSimple = [this]
+    {
+        processor.setPage(ModulePluginProcessor::Page::Simple);
+        applyPage();
+    };
+    shaperPage->onAdvanced = [this]
+    {
+        processor.setPage(ModulePluginProcessor::Page::Advanced);
+        applyPage();
+    };
+    addChildComponent(*shaperPage);
+}
+
 void ModulePluginEditor::openTransition(int kind)
 {
     if (transitionPage == nullptr)
@@ -617,6 +651,8 @@ void ModulePluginEditor::resized()
         simplePage->setBounds(content);
     if (transitionPage != nullptr)
         transitionPage->setBounds(content);
+    if (shaperPage != nullptr)
+        shaperPage->setBounds(content);
     if (presets != nullptr && panel != nullptr)
         if (auto* target = dynamic_cast<ui::HelpTarget*>(panel.get()))
             presets->placeOnStage(target->contentBounds().translated(static_cast<float>(panel->getX()),static_cast<float>(panel->getY())));

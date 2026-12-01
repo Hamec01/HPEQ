@@ -1,6 +1,7 @@
 #pragma once
 
 #include <atomic>
+#include <functional>
 #include <vector>
 
 #include <juce_audio_processors/juce_audio_processors.h>
@@ -11,6 +12,7 @@
 #include "DSP/TransitionRender.h"
 #include "DSP/DelayLine.h"
 #include "DSP/LayerEngine.h"
+#include "DSP/RevolutionShaper.h"
 #include "DSP/Ramp.h"
 #include "Link/HamloLinkClient.h"
 #include "Standalone/ModuleVariant.h"
@@ -91,7 +93,7 @@ public:
     // R4: the SIMPLE page. Its settings are the simple* parameters; GENERATE writes the shown scene and the lane
     // parameters from the generator (Core/RevolutionSimple). Linked to HPDG, a new HPDG pattern regenerates (not when
     // LOCK is on); a 4 Hz message-thread timer looks for one.
-    enum class Page { Simple, Advanced, Transition };
+    enum class Page { Simple, Advanced, Transition, Shaper };
     Page getPage() const noexcept { return static_cast<Page>(page.load()); }
     void setPage(Page p) noexcept { page.store(static_cast<int>(p)); }
 
@@ -142,6 +144,25 @@ public:
     // R6: the genre preset a program number loads (programs after Default and HPEQ's), else nullptr
     const revolution::GenrePreset* genrePresetFor(int program) const;
 
+    // R19 (docs/SHAPER_HALFTIME.md): the SHAPER page - HALF-TIME and seven drawn-shape modules after the sequencer.
+    // Their knobs are the half* / shp* parameters; the drawn shapes are plug-in state (saved, made by the presets).
+    shaper::Shape getShape(int module) const;
+    void setShape(int module, const shaper::Shape&);
+    shaper::Settings shaperSettings() const noexcept; // the parameters and shapes as the audio thread reads them
+    const dsp::RevolutionShaper* shaperEngine() const noexcept { return shaper.get(); }
+    // R19: the SHAPER presets, after the genre presets (genre "Shaper")
+    struct ShaperPreset
+    {
+        const char* group;
+        const char* name;
+        const char* note;
+        std::function<void(ModulePluginProcessor&)> apply;
+    };
+    static const std::vector<ShaperPreset>& shaperPresets();
+    const ShaperPreset* shaperPresetFor(int program) const;
+    // a clean sequencer (all lanes off, no events) for the SHAPER presets: the chain hears the input as it is
+    void neutralSequencer();
+
 RevolutionSample* sampleWorkspace() noexcept {return samplePlayer.get();}
     std::uint64_t sampleRevision() const noexcept;
     bool renderSample(const juce::File&,int tailSeconds);
@@ -181,6 +202,14 @@ private:
     int sceneParameterIndex = -1;
     hamlo::link::Client hpdgLink;
     std::atomic<int> page { 0 };
+    // R19 SHAPER
+    std::unique_ptr<dsp::RevolutionShaper> shaper;
+    shaper::Shapes shapes;                                     // revolutionLock
+    std::array<std::array<std::atomic<float>, shaper::kPoints>, shaper::kModules> shapeSlots {};
+    std::array<std::atomic<float>*, 48> shaperRaw {};          // the half* / shp* parameters in spec order
+    int shaperRawCount = 0;
+    bool shaperWasOn = false;
+    void resetShapes();
     // RISE / FILL: the input ring and the position of its newest block (a seqlock: odd while the audio thread writes)
     juce::AudioBuffer<float> captureRing;
     std::atomic<long long> captureWritten { 0 };

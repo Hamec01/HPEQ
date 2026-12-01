@@ -63,6 +63,8 @@ struct ModuleSpec
 };
 
 const ModuleSpec& moduleSpec(ModuleKind);
+// R19: HamloRevolution's HALF-TIME / SHAPER parameters ("half*", "shp*"), placed last in the host's list
+bool isAppendedR19(const juce::String& id);
 juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout(ModuleKind);
 dsp::FxSlotParams makeSlot(ModuleKind, const std::vector<std::atomic<float>*>& values, bool active) noexcept;
 int maximumLatencySamples(ModuleKind, double sampleRate) noexcept;

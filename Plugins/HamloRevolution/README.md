@@ -1,4 +1,23 @@
-# HamloRevolution 0.4.0
+# HamloRevolution 0.6.0
+
+**0.6.0 (R19): HALF-TIME and SHAPER.** A new page (SIMPLE: **HALF-TIME / SHAPER**; ADVANCED: **SHAPER**) after the
+sequencer:
+
+* **HALF-TIME** - host-synced half speed of the incoming audio: SPEED 1/2, 1/4, 1/8 or 2X, LENGTH 1/4 .. 2 bars on the
+  host's bar grid, TAPE (pitch down) or KEEP PITCH (grains), SMOOTH restarts, TAPE colour, MIX. Zero latency.
+* **SHAPER** - seven drawn-shape modules, each with its own RATE (1/16 .. 4 bars, triplets), STEP / LINEAR / SMOOTH
+  curve, DEPTH and a 64-point shape you draw (GRID 4 / 8 / 16 / 32 or FREE) or fill from SINE, TRIANGLE, SAW, SQUARE,
+  PUMP, GATE, RANDOM, RAMP, STOP: VOLUME (trance gate, sidechain pump), FILTER (LP / HP / BP sweep), PAN, WIDTH, CRUSH
+  (bits, sample rate, drive), STUTTER (slice repeats 1/4 .. 1/64, decay), TAPE (speed: tape stop, brake, drag).
+* **51 new presets** (genre "Shaper": Half-Time, Gate / Pump, Filter, Stutter / Glitch, Tape / Speed, Lo-Fi / Crush,
+  Space / Pan), after the 225 old programs, which are unchanged.
+
+Everything new is off by default: old projects and all 225 old programs render bit-for-bit as before. Measured in
+`Tests/ShaperTests.cpp`; details, numbers and limits in [docs/SHAPER_HALFTIME.md](docs/SHAPER_HALFTIME.md).
+
+---
+
+## Earlier: 0.4.0
 
 DRUM FILL now has **AUTO COMPOSE**:filtered kick,snare and hat slices get independent
 new rhythms. A formula informed by597owner-reference fills balances density,
