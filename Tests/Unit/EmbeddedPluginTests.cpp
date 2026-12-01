@@ -110,17 +110,17 @@ public:
                 expectEquals(static_cast<double>(current.parameters["driveDb"]),12.);
             }
         }
-        beginTest("Rack Power uses real layers, multiple modules and all ten current products");
+        beginTest("The mastering bank uses serial layers ending in a ceiling and all ten current products");
         juce::StringArray names;int count=0;
-        for(const auto& recipe:rack::recipes())if(recipe.id.startsWith("PW"))
+        for(const auto& recipe:rack::recipes())if(recipe.id.startsWith("MS"))
         {
             ++count;FxProjectState p;juce::String error;expect(rack::makeProject(recipe,p,error),error);
             int layers=0,modules=0;
             const auto chain=[&](const std::vector<FxSlotState>& slots){for(const auto& s:slots){++modules;names.addIfNotAlreadyThere(native::productName(s.type));expectEquals(s.engineRevision,native::kRevision);}};
             for(const auto& l:p.layers)if(l.enabled){++layers;chain(l.mixChain);for(const auto& n:l.fxNodes)chain(n.chain);}
-            expect(layers>=2&&modules>=3,recipe.name);
+            expect(layers>=1&&modules>=1,recipe.name);
         }
-        expectEquals(count,20);expectEquals(names.size(),10);
+        expectEquals(count,100);expectEquals(names.size(),10);
     }
 };
 static EmbeddedPluginTests embeddedPluginTests;

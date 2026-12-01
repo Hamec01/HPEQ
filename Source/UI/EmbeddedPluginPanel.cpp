@@ -6,7 +6,7 @@ namespace hpeq::ui
 EmbeddedPluginPanel::EmbeddedPluginPanel()
 {
     addAndMakeVisible(viewport);viewport.setViewedComponent(&content,false);
-    viewport.setScrollBarsShown(true,false);startTimerHz(10);
+    viewport.setScrollBarsShown(false,false);startTimerHz(10);
 }
 EmbeddedPluginPanel::~EmbeddedPluginPanel()
 {
@@ -23,7 +23,14 @@ void EmbeddedPluginPanel::detach()
         if(runtime->kind()==FxType::Gain)native::installFaderActionBridge(runtime->referenceProcessor(),{});
         runtime->referenceProcessor().removeListener(this);
     }
-    if(editor)editor->removeComponentListener(this);
+    if(editor)
+    {
+        editor->removeComponentListener(this);
+        // JUCE 8: the owner of an editor tells its processor before deleting it; ~AudioProcessorEditor does not.
+        // Without this the processor kept a dangling active editor, so opening the same module again created
+        // nothing ("Preparing the original plug-in editor..." until a preset replaced the processor).
+        editor->getAudioProcessor()->editorBeingDeleted(editor.get());
+    }
     editor.reset();runtime.reset();
     for(auto& flag:changed)flag.store(false);
     synchronizing=false;
@@ -31,7 +38,9 @@ void EmbeddedPluginPanel::detach()
 void EmbeddedPluginPanel::refresh()
 {
     const auto next=readRuntime?readRuntime():nullptr;
-    if(next==runtime)return;
+    // the same processor and its editor is up: nothing to do. The same processor without an editor (it could
+    // not be created yet) is tried again on the next tick instead of waiting for a preset to swap the processor.
+    if(next==runtime&&(editor!=nullptr||runtime==nullptr))return;
     detach();runtime=next;
     if(!runtime){repaint();return;}
     auto& processor=runtime->referenceProcessor();
@@ -53,12 +62,11 @@ void EmbeddedPluginPanel::resized()
     if(!editor||getWidth()<=0||getHeight()<=0)return;
     if(layingOut)return;const juce::ScopedValueSetter<bool> guard(layingOut,true);
     viewport.setBounds(getLocalBounds());
-    const int width=juce::jmax(1,getWidth()-viewport.getScrollBarThickness());
-    const float fit=std::min(static_cast<float>(width)/designWidth,static_cast<float>(getHeight())/designHeight);
-    // Keep ordinary pages fitted. Tall original workbenches scroll instead of
-    // shrinking all labels and controls below a useful reading size.
-    const float scale=fit>=.65f?fit:std::min(1.f,static_cast<float>(width)/designWidth);
-    content.setSize(width,juce::jmax(getHeight(),static_cast<int>(std::ceil(designHeight*scale))));
+    // Owner 2026-12-01: the whole plug-in shows at once, whatever the rack window size; the user never has to
+    // enlarge the rack or scroll to reach a control (before: below 65 % it scrolled at full width).
+    const int width=getWidth();
+    const float scale=std::min({static_cast<float>(width)/designWidth,static_cast<float>(getHeight())/designHeight,1.5f});
+    content.setSize(width,getHeight());
     editor->setTransform(juce::AffineTransform::scale(scale).translated(
         .5f*(width-designWidth*scale),.5f*juce::jmax(0.f,getHeight()-designHeight*scale)));
 }

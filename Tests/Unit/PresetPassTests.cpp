@@ -249,9 +249,9 @@ public:
             expect(previous&&next,"Preset arrows missing");
             if(previous&&next)
             {
-                next->onClick();expect(plugin->getProject().rackPresetId=="PW001");
-                next->onClick();expect(plugin->getProject().rackPresetId=="PW002");
-                previous->onClick();expect(plugin->getProject().rackPresetId=="PW001");
+                next->onClick();expect(plugin->getProject().rackPresetId=="MS001");
+                next->onClick();expect(plugin->getProject().rackPresetId=="MS002");
+                previous->onClick();expect(plugin->getProject().rackPresetId=="MS001");
             }
             const auto& f = presets::factoryPresets()[3];
             plugin->loadPreset(f.data, f.size, f.name);

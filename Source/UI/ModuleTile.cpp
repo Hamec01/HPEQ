@@ -32,7 +32,10 @@ juce::Image renderThumbnail(FxType type)
 {
     auto plugin=native::create(type);
     std::unique_ptr<juce::AudioProcessorEditor> editor(plugin.processor->createEditorIfNeeded());
-    return editor?editor->createComponentSnapshot(editor->getLocalBounds(),true,.24f):juce::Image{};
+    if(!editor)return {};
+    auto image=editor->createComponentSnapshot(editor->getLocalBounds(),true,.24f);
+    plugin.processor->editorBeingDeleted(editor.get()); // JUCE 8: the owner clears the active editor
+    return image;
 }
 } // namespace
 

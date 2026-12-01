@@ -214,7 +214,7 @@ FxPluginEditor::FxPluginEditor(FxPluginProcessor& p)
     finalTrim.setSliderStyle(juce::Slider::LinearHorizontal);finalTrim.setTextBoxStyle(juce::Slider::TextBoxRight,false,68,22);finalTrim.setTextValueSuffix(" dB");
     finalTrim.setTooltip("After every effect and Master limiter. Positive trim can exceed a limiter's ceiling.");
     finalTrim.setComponentID("finalTrim");clipReset.setComponentID("outputClip");
-    clipReset.setTooltip("Final output true-peak overload since reset. Click to reset peaks; integrated loudness is retained.");
+    clipReset.setTooltip("Output true-peak overload since the last reset: OK = below 0 dBTP, CLIP +x.x = the highest overload. It is a meter: click to reset it (integrated loudness is kept). If it turns red again at once, the output really clips - lower Final Trim or add a ceiling.");
     clipReset.onClick=[this]{processor.resetOutputPeak();};
     for(auto* c:std::initializer_list<juce::Component*>{&macroButton,&finalTrimLabel,&finalTrim,&clipReset,&keyStatus})addAndMakeVisible(c);
     finalTrimAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(apvts,params::finalTrim.getParamID(),finalTrim);
@@ -505,8 +505,10 @@ void FxPluginEditor::showDifference(bool difference)
 void FxPluginEditor::timerCallback()
 {
     selectSoftwareRenderer();
-    const bool clipped=processor.getOutputLoudness().truePeakDbtp()>0;
+    // owner 2026-12-01 "CLIP does not work": it is the overload meter and its reset; it now says how much it clips
+    const double overload=processor.getOutputLoudness().truePeakDbtp();const bool clipped=overload>0;
     clipReset.setColour(juce::TextButton::buttonColourId,clipped?colours::danger:colours::panelRaised);
+    clipReset.setButtonText(clipped?"CLIP +"+juce::String(overload,1):"OK");
     keyStatus.setText(processor.externalKeyEnabled()?"SC bus: active":"SC bus: off",juce::dontSendNotification);
     keyStatus.setTooltip("External key input supplied by the DAW. Select External SC on each HamloComp that should follow it.");
     analysis->update();
@@ -569,7 +571,7 @@ void FxPluginEditor::resized()
 
     auto controls=area.removeFromTop(32);macroButton.setBounds(controls.removeFromLeft(86).reduced(2));
     finalTrimLabel.setBounds(controls.removeFromLeft(80));finalTrim.setBounds(controls.removeFromLeft(240).reduced(2));
-    clipReset.setBounds(controls.removeFromLeft(58).reduced(2));keyStatus.setBounds(controls.removeFromLeft(150).reduced(4,0));
+    clipReset.setBounds(controls.removeFromLeft(86).reduced(2));keyStatus.setBounds(controls.removeFromLeft(150).reduced(4,0));
     area.removeFromTop(4);
 
     auto strip = area.removeFromTop(104);

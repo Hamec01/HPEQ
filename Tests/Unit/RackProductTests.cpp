@@ -19,8 +19,8 @@ public:
     RackProductTests():UnitTest("HamloRack product","HPEQ"){}
     void runTest() override
     {
-        beginTest("270 executable recipes preserve all native controls and exact state");
-        const auto& bank=rack::recipes();expectEquals(static_cast<int>(bank.size()),270);
+        beginTest("100 mastering recipes preserve all native controls and exact state");
+        const auto& bank=rack::recipes();expectEquals(static_cast<int>(bank.size()),100);
         for(const auto& recipe:bank)
         {
             FxProjectState project;juce::String error;
@@ -31,8 +31,9 @@ public:
             if(restored)expect(tree.isEquivalentTo(toValueTree(*restored)),recipe.id+" state changes on reload");
             if(recipe.category=="Master")
             {
-                expect(project.masterRoute&&project.routing==LayerRouting::Serial);
-                expect(project.layers.back().mixChain.back().type==FxType::Limiter);
+                expect(project.masterRoute&&project.routing==LayerRouting::Serial,recipe.id);
+                const LayerState* last=nullptr;for(const auto& l:project.layers)if(l.enabled)last=&l;
+                expect(last!=nullptr&&last->name=="Ceiling"&&!last->mixChain.empty()&&last->mixChain.back().type==FxType::Limiter,recipe.id+" ends in its ceiling");
             }
         }
 
@@ -174,11 +175,13 @@ public:
 
         beginTest("rack factory load, native editor, undo and explicit Fader Match actions");
         auto processor=std::make_unique<FxPluginProcessor>();processor->prepareToPlay(48000,256);
-        expect(processor->loadRackPreset(0));
+        // the first preset whose first layer has whole-layer modules (mastering presets may start with an EQ-only layer)
+        int first=0;for(int i=0;i<static_cast<int>(bank.size());++i){FxProjectState p;juce::String e;if(rack::makeProject(bank[static_cast<size_t>(i)],p,e)&&!p.layers[0].mixChain.empty()){first=i;break;}}
+        expect(processor->loadRackPreset(first));
         auto editor=std::make_unique<FxPluginEditor>(*processor);editor->selectMix(0);
         expect(editor->getInspector().wantsLargeView());
         expect(processor->getUndoManager().undo());expect(processor->getProject().rackPresetId.isEmpty());
-        expect(processor->getUndoManager().redo());expect(processor->getProject().rackPresetId==bank.front().id);
+        expect(processor->getUndoManager().redo());expect(processor->getProject().rackPresetId==bank[static_cast<size_t>(first)].id);
 
         beginTest("Fader Match captures real stereo and Dual Mono audio, applies once and supports undo");
         double stereoProposal=0;

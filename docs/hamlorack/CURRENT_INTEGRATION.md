@@ -1,5 +1,19 @@
 # Current HamloRack integration
 
+## 0.3.0 (2026-12-01)
+
+- **Mastering bank:** the 250 task presets and 20 Rack Power chains are removed; 100 mastering presets replace them
+  ([MASTER_BANK.md](MASTER_BANK.md), [calibration](MASTER_BANK_CALIBRATION.md)).
+- **Module editors open at once:** the embedded panel now calls `editorBeingDeleted()` before deleting an original
+  editor (JUCE 8 leaves that to the owner). Before, the processor kept a dangling active editor and opening the same
+  module again showed "Preparing the original plug-in editor..." until a preset replaced the processor. Test
+  `RackEditorOpenTests`: every module of every preset opens its editor in a real editor window.
+- **Fitted:** an original editor is always scaled to fit the rack page (no scrolling, no resizing the rack).
+- **CLIP** shows the overload ("CLIP +x.x" / "OK"); it is a meter with a reset, as before.
+- Native pins follow HamloEcho 0.3.0, HamloRevolution 0.6.0 and HamloRedWall 0.4.0.
+
+The sections below describe 0.2.3 and stay as history.
+
 HamloRack **0.2.3**, 2026-11-24: sixteen assignable host macros, an external
 HamloComp key and final output trim/monitoring. Release qualification and artifact
 identity are in [CURRENT_VERIFICATION.json](CURRENT_VERIFICATION.json), with

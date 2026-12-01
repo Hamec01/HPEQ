@@ -10,6 +10,12 @@ namespace hpeq::rack
 {
 namespace
 {
+ChannelMode channelFor(const juce::String& name)
+{
+    for(auto mode:{ChannelMode::Stereo,ChannelMode::Left,ChannelMode::Right,ChannelMode::Mid,ChannelMode::Side,ChannelMode::LinkedStereo,ChannelMode::DualMono})
+        if(toString(mode)==name)return mode;
+    throw std::invalid_argument("Unknown rack channel: "+name.toStdString());
+}
 FxType typeFor(const juce::String& name)
 {
     for(auto type:{FxType::Compressor,FxType::Limiter,FxType::Reverb,FxType::Delay,
@@ -63,21 +69,17 @@ std::vector<FxSlotState> chain(const juce::var& list)
     return result;
 }
 }
+// Owner 2026-12-01: the 250 task presets and the 20 Rack Power chains are replaced by one mastering bank
+// (scripts/hamlorack/master_presets.py -> Assets/Presets/HamloRack/master.json, calibrated by HPEQ_RackMaster).
 const std::vector<Recipe>& recipes()
 {
     static const auto bank=[] {
         int size=0;
-        const auto* bytes=HpeqAssets::getNamedResource("recipes_json",size);
+        const auto* bytes=HpeqAssets::getNamedResource("master_json",size);
         const auto root=juce::JSON::parse(juce::String::fromUTF8(bytes,size));
-        if(root["format"].toString()!="HamloRackDesign"||root["presets"].size()!=250)
-            throw std::runtime_error("Embedded HamloRack bank is invalid");
+        if(root["format"].toString()!="HamloRackMaster"||!root["presets"].isArray()||root["presets"].size()==0)
+            throw std::runtime_error("Embedded HamloRack mastering bank is invalid");
         std::vector<Recipe> out;
-        int powerSize=0;const auto* powerBytes=HpeqAssets::getNamedResource("power_json",powerSize);
-        const auto power=juce::JSON::parse(juce::String::fromUTF8(powerBytes,powerSize));
-        if(power["format"].toString()!="HamloRackPower"||power["presets"].size()!=20)
-            throw std::runtime_error("Embedded Rack Power bank is invalid");
-        for(const auto& row:*power["presets"].getArray())
-            out.push_back({row["id"],"Rack Power / "+row["bank"].toString(),row["category"],row["name"],row["intent"],row["reject_if"],row["bpm"],row});
         for(const auto& row:*root["presets"].getArray())
             out.push_back({row["id"],row["bank"],row["category"],row["name"],row["intent"],row["reject_if"],row["bpm"],row});
         return out;
@@ -86,7 +88,7 @@ const std::vector<Recipe>& recipes()
 }
 juce::String bankSha256()
 {
-    int size=0;const auto* bytes=HpeqAssets::getNamedResource("recipes_json",size);
+    int size=0;const auto* bytes=HpeqAssets::getNamedResource("master_json",size);
     return juce::SHA256(bytes,static_cast<size_t>(size)).toHexString();
 }
 juce::String dspSourceSha256() { return HPEQ_RACK_DSP_SOURCE_SHA256; }
@@ -128,11 +130,20 @@ bool makeProject(const Recipe& recipe,FxProjectState& output,juce::String& error
                 FxProjectState one;if(!makeProject(sub,one,error,false))return false;
                 auto& layer=p.layers[static_cast<size_t>(i)];layer=std::move(one.layers[0]);
                 layer.name=(*layers)[i]["name"].toString();layer.mix=static_cast<float>((*layers)[i]["mix"]);
+                if(const auto channel=(*layers)[i]["channel"].toString();channel.isNotEmpty())layer.channel=channelFor(channel);
                 if(!std::isfinite(layer.mix)||layer.mix<0||layer.mix>1)throw std::invalid_argument("Invalid Power layer mix");
                 for(auto& n:layer.eqNodes)n.id=p.nextNodeId++;for(auto& n:layer.fxNodes)n.id=p.nextNodeId++;
             }
             p.referenceBpm=recipe.bpm;p.rackPresetId=recipe.id;
             p.outputTrimDb=static_cast<double>(recipe.data["output_trim_db"]);
+            if(const auto tubes=recipe.data["tubes"];tubes.isObject())
+            {
+                p.lenin=static_cast<bool>(tubes["lenin"]);p.stalin=static_cast<bool>(tubes["stalin"]);
+                p.leninMix=juce::jlimit(0.,1.,static_cast<double>(tubes.getProperty("lenin_mix",1.0)));
+                p.stalinMix=juce::jlimit(0.,1.,static_cast<double>(tubes.getProperty("stalin_mix",1.0)));
+            }
+            // a mastering chain ends in its ceiling layer: output gain and the tubes go before it, never after
+            if(p.routing==LayerRouting::Serial&&layers->getLast()["name"].toString()=="Ceiling")p.masterRoute=true;
             sanitize(p);output=std::move(p);error.clear();return true;
         }
         if(!recipe.data["eq"].isArray()||recipe.data["eq"].size()>kMaxEqNodesPerLayer
@@ -157,6 +168,7 @@ bool makeProject(const Recipe& recipe,FxProjectState& output,juce::String& error
                 const auto d=e["dynamic"];n.dynamic=true;
                 n.thresholdDb=d["threshold_db"];n.ratio=d["ratio"];n.attackMs=d["attack_ms"];
                 n.releaseMs=d["release_ms"];n.rangeDb=d["range_db"];
+                n.detect=d["detect"].toString()=="Voice"?1:0;
             }
             layer.eqNodes.push_back(std::move(n));
         }
@@ -172,6 +184,9 @@ bool makeProject(const Recipe& recipe,FxProjectState& output,juce::String& error
         for(const auto& z:*recipe.data["regions"].getArray())
         {
             FxNodeState n;n.id=p.nextNodeId++;n.lowHz=z["low_hz"];n.highHz=z["high_hz"];n.chain=chain(z["chain"]);
+            n.mix=static_cast<float>(static_cast<double>(z.getProperty("mix",1.0)));
+            if(!std::isfinite(n.mix)||n.mix<0||n.mix>1)throw std::invalid_argument("Invalid region mix");
+            if(const auto channel=z["channel"].toString();channel.isNotEmpty())n.channel=channelFor(channel);
             layer.fxNodes.push_back(std::move(n));
         }
         p.wetOnly=recipe.data["output_mode"].toString()=="wet_only";
@@ -180,7 +195,7 @@ bool makeProject(const Recipe& recipe,FxProjectState& output,juce::String& error
         p.inputTrimDb=static_cast<double>(recipe.data.getProperty("input_trim_db",0.0));
         p.rackPresetId=recipe.id;
         sanitize(p);
-        if(calibrated)
+        if(calibrated&&HpeqAssets::getNamedResource("calibration_json",*std::make_unique<int>(0).get())!=nullptr)
         {
             static const auto calibration=[] {int size=0;const auto* bytes=HpeqAssets::getNamedResource("calibration_json",size);
                 return bytes?juce::JSON::parse(juce::String::fromUTF8(bytes,size)):juce::var();}();

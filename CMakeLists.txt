@@ -64,7 +64,7 @@ endif()
 
 # --- Plugin -----------------------------------------------------------------------------------
 juce_add_plugin(HPEQ
-    VERSION 0.2.3
+    VERSION 0.3.0
     COMPANY_NAME "HamloProd"
     BUNDLE_ID com.hamloprod.hpeq
     IS_SYNTH FALSE
@@ -184,10 +184,7 @@ configure_file(${CMAKE_CURRENT_BINARY_DIR}/hpeq_factory_presets.txt.new ${CMAKE_
 juce_add_binary_data(HPEQ_Assets NAMESPACE HpeqAssets
                      SOURCES ${HPEQ_SCRATCH_PICTURES} ${HPEQ_HARDWARE_PICTURES} ${HPEQ_TUBE_PICTURES}
                              ${HPEQ_FACTORY_PRESETS} ${CMAKE_CURRENT_BINARY_DIR}/hpeq_factory_presets.txt
-                             Assets/Presets/HamloRack/Design/recipes.json
-                             Assets/Presets/HamloRack/calibration.json
-                             Assets/Presets/HamloRack/power.json
-                             Assets/Presets/HamloRack/browser-tags.json)
+                             Assets/Presets/HamloRack/master.json)
 
 target_link_libraries(HPEQ
     PUBLIC
@@ -355,6 +352,7 @@ add_executable(HPEQ_Tests
     Tests/Unit/RackNativeTests.cpp
     Tests/Unit/RackProductTests.cpp
     Tests/Unit/EmbeddedPluginTests.cpp
+    Tests/Unit/RackEditorOpenTests.cpp
     Tests/Unit/PresetBrowserTests.cpp
     Tests/Unit/PluginContractTests.cpp
     Tests/Unit/StateTests.cpp
@@ -413,6 +411,8 @@ target_link_libraries(HPEQ_Lab PRIVATE HPEQ)
 # RACK1 compatibility probe; the same renderer is used before/after native adapters.
 add_executable(HPEQ_RackLab Tests/Tools/RackLabMain.cpp)
 target_link_libraries(HPEQ_RackLab PRIVATE HPEQ)
+add_executable(HPEQ_RackMaster Tests/Tools/RackMasterMain.cpp)
+target_link_libraries(HPEQ_RackMaster PRIVATE HPEQ)
 add_executable(HPEQ_RackBank Tests/Tools/RackBankMain.cpp)
 target_include_directories(HPEQ_RackBank PRIVATE Tests)
 target_link_libraries(HPEQ_RackBank PRIVATE HPEQ)

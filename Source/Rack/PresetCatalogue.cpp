@@ -75,17 +75,17 @@ bool PresetCatalogue::writePreferences(const juce::var& data)
 }
 void PresetCatalogue::refresh()
 {
-    rows.clear();int size=0;const auto* bytes=HpeqAssets::getNamedResource("browsertags_json",size);
-    const auto tags=juce::JSON::parse(juce::String::fromUTF8(bytes,size));
+    rows.clear();
     const auto prefs=preferences();
     const auto& bank=recipes();
     for(size_t i=0;i<bank.size();++i)
     {
         const auto& recipe=bank[i];BrowserEntry row;
-        row.id=recipe.id;row.name=recipe.name;row.collection=row.id.startsWith("PW")?"Rack Power":"Task presets";
-        row.genre=recipe.data["bank"].toString();row.source=sourceGroup(recipe.category);
+        // the mastering bank (owner 2026-12-01): its own collection, genre and character words
+        row.id=recipe.id;row.name=recipe.name;row.collection=recipe.data["collection"].toString();
+        row.genre=recipe.data["genre"].toString();row.source="Mix / Master";
         row.description=recipe.intent;row.bpm=recipe.bpm;row.recipeIndex=static_cast<int>(i);
-        row.characters=juce::StringArray::fromTokens(tags[juce::Identifier(recipe.id)].toString(),",",{});row.characters.trim();row.characters.removeEmptyStrings();
+        if(const auto* words=recipe.data["characters"].getArray())for(const auto& w:*words)row.characters.addIfNotAlreadyThere(w.toString());
         modules(recipe.data,row.modules);rows.push_back(std::move(row));
     }
     for(const auto& file:presets::listFiles(folder,"*.hpeq"))

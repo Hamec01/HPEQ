@@ -2647,10 +2647,10 @@
       "version": "0.2.0"
     },
     "HamloEcho": {
-      "imported_tree": "f702365a84dbe519d635d898fb8c4fd3200cc03f",
+      "imported_tree": "46df329f5de795c5a62ae8f375670e5dc0aa941f",
       "source_checkout": "HamloEcho",
       "source_commit": "00dedb88cc3d4420fd6ba641ad7d710400e22c24",
-      "source_tree": "f702365a84dbe519d635d898fb8c4fd3200cc03f",
+      "source_tree": "46df329f5de795c5a62ae8f375670e5dc0aa941f",
       "version": "0.2.2"
     },
     "HamloFader": {
@@ -2676,17 +2676,17 @@
       "version": "0.2.2"
     },
     "HamloRedWall": {
-      "imported_tree": "f0e56a46d2cd705fd4a426a9f0809b8efcf8451d",
+      "imported_tree": "e8dcde84bded8ba6e371f1760e810b92e7e26bf0",
       "source_checkout": "HamloRedWall",
       "source_commit": "d3c9f9a47e94dfe258ebaa71db3de576c815ca94",
-      "source_tree": "f0e56a46d2cd705fd4a426a9f0809b8efcf8451d",
+      "source_tree": "e8dcde84bded8ba6e371f1760e810b92e7e26bf0",
       "version": "0.3.0"
     },
     "HamloRevolution": {
-      "imported_tree": "bf3224a2e3ee67a9a8f5a8eca77bd26ab1e7e591",
+      "imported_tree": "b21d6a16cefddf52082ce9a8ee548605b12fe63d",
       "source_checkout": "HamloRevolutionTransitions",
       "source_commit": "997f2e2156a588727eb14e47449928d5ca7bffb3",
-      "source_tree": "bf3224a2e3ee67a9a8f5a8eca77bd26ab1e7e591",
+      "source_tree": "b21d6a16cefddf52082ce9a8ee548605b12fe63d",
       "version": "0.5.1"
     },
     "HamloShirota": {
